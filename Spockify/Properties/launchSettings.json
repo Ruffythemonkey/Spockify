@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Spockify (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Spockify (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

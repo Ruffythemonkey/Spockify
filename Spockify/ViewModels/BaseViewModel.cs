@@ -1,0 +1,30 @@
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Microsoft.UI.Dispatching;
+using Spockify.Contracts.ViewModels;
+using System;
+
+namespace Spockify.ViewModels
+{
+	public abstract partial class BaseViewModel : ObservableObject, INavigationAware, IDisposable
+	{
+		[ObservableProperty]
+		public partial bool IsBussy { get; set; }
+
+
+		public bool _IsDispose;
+
+		public DispatcherQueue _dispatcher => App.MainWindow.DispatcherQueue;
+
+		protected BaseViewModel()
+		{
+			OnInitialization();
+		}
+
+		public virtual void Dispose() { }
+
+		public virtual void OnNavigatedTo(object? parameter) { }
+
+		public virtual void OnInitialization() { }
+
+	}
+}

@@ -1,0 +1,98 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.UI.Xaml;
+using Spockify.Services;
+using Spockify.ViewModels;
+using Spockify.Views;
+using System;
+using System.IO;
+
+// To learn more about WinUI, the WinUI project structure,
+// and more about our project templates, see: http://aka.ms/winui-project-info.
+
+namespace Spockify
+{
+	/// <summary>
+	/// Provides application-specific behavior to supplement the default Application class.
+	/// </summary>
+	public partial class App : Application
+	{
+		private static Window? _window;
+
+		/// <summary>
+		/// The Main Window :D
+		/// </summary>
+		public static Window MainWindow { get => _window!; }
+
+		public IHost Host { get; }
+
+
+		/// <summary>
+		/// Global NavigationSystem :-D
+		/// </summary>
+		public static NavigationService NavigationService { get; } = App.GetService<NavigationService>();
+
+		/// <summary>
+		/// Get Service From Host ;-D
+		/// </summary>
+		/// <typeparam name="T"></typeparam>
+		/// <returns></returns>
+		/// <exception cref="ArgumentException"></exception>
+		public static T GetService<T>() where T : class
+		{
+			if ((App.Current as App)!.Host.Services.GetService(typeof(T)) is not T service)
+			{
+				throw new ArgumentException($"{typeof(T)} needs to be registered in ConfigureServices within App.xaml.cs.");
+			}
+			return service;
+		}
+
+		/// <summary>
+		/// Initializes the singleton application object.  This is the first line of authored code
+		/// executed, and as such is the logical equivalent of main() or WinMain().
+		/// </summary>
+		public App()
+		{
+			InitializeComponent();
+			Host = Microsoft.Extensions.Hosting.Host.CreateDefaultBuilder()
+		.ConfigureServices((context, services) =>
+		{
+			services.AddSingleton<NavigationService>();
+			services.AddSingleton<ActivationService>();
+
+			services.AddSingleton<ShellPage>();
+			services.AddSingleton<ShellViewModel>();
+			services.AddSingleton<SearchPage>();
+			services.AddSingleton<SearchViewModel>();
+			services.AddSingleton<OptionsPage>();
+			services.AddSingleton<OptionsViewModel>();
+			services.AddSingleton<PlaylistPage>();
+			services.AddSingleton<PlaylistViewModel>();
+
+			//DatabaseContext Entity
+			services.AddDbContext<SpockifyDbContext>(options =>
+			{
+				var path = LocalDataAppPath.LocalDataFile("Data/spocky.db");
+				options.UseSqlite($"Data source={path}");
+			});
+
+		})
+		.Build();
+
+			//create database when not exist
+			Host.Services.GetService<SpockifyDbContext>()!.Database.EnsureCreated();
+
+		}
+
+		/// <summary>
+		/// Invoked when the application is launched.
+		/// </summary>
+		/// <param name="args">Details about the launch request and process.</param>
+		protected override void OnLaunched(LaunchActivatedEventArgs args)
+		{
+			_window = new MainWindow();
+			App.GetService<ActivationService>().Init();
+		}
+	}
+}
