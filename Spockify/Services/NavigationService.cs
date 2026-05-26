@@ -35,6 +35,9 @@ namespace Spockify.Services
 
         public bool CanGoBack => _frame?.CanGoBack ?? false;
 
+		public void SetMainFrame(Frame frame)
+			=> _frame = frame;
+
 		public void GoBack()
 		{
             if (CanGoBack)

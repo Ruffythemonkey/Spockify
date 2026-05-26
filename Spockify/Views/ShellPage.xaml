@@ -7,6 +7,7 @@
 	xmlns:i="using:Microsoft.Xaml.Interactivity"
 	xmlns:local="using:Spockify.Views"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	Loaded="Page_Loaded"
 	mc:Ignorable="d">
 
 	<Grid>
@@ -34,18 +35,23 @@
 
 			<AutoSuggestBox
 				xmlns:b="using:Spockify.Behavior"
+				IsEnabled="False"
+				x:Name="FindBox"
+				x:Uid="FindBox"
 				Grid.Column="1"
 				Width="400"
 				HorizontalAlignment="Center"
 				VerticalAlignment="Center"
-				x:Uid="FindBox"
-				QueryIcon="Find">
+				QueryIcon="Find"
+				Text="{x:Bind ViewModel.SearchBox, Mode=TwoWay}">
 				<i:Interaction.Behaviors>
 					<b:NonClientPassthroughBehavior />
 				</i:Interaction.Behaviors>
 			</AutoSuggestBox>
 
 		</Grid>
+
+		<Frame x:Name="navFrame" Grid.Row="1" />
 
 		<TextBlock
 			Grid.Row="2"

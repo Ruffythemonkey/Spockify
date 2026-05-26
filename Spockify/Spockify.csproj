@@ -65,6 +65,22 @@
 
 
   <ItemGroup>
+    <None Update="searchscriptv2.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+
+
+  <ItemGroup>
+    <Page Update="Controls\EnviromentLoadingControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+
+
+
+  <ItemGroup>
     <Page Update="Views\PlaylistPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>

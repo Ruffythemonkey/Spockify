@@ -2,6 +2,8 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.UI.Xaml;
+using Spockify.Extensions;
+using Spockify.Models;
 using Spockify.Services;
 using Spockify.ViewModels;
 using Spockify.Views;
@@ -27,6 +29,7 @@ namespace Spockify
 
 		public IHost Host { get; }
 
+		public static AppSettings Settings { get; } = AppSettingsExtensions.GetSettings;
 
 		/// <summary>
 		/// Global NavigationSystem :-D
@@ -60,6 +63,7 @@ namespace Spockify
 		{
 			services.AddSingleton<NavigationService>();
 			services.AddSingleton<ActivationService>();
+			services.AddSingleton<EnviromentsService>();
 
 			services.AddSingleton<ShellPage>();
 			services.AddSingleton<ShellViewModel>();

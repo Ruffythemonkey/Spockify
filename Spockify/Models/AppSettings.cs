@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.UI.Xaml;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -10,7 +11,9 @@ namespace Spockify.Models
 	{
 		public event PropertyChangedEventHandler? PropertyChanged;
 
-
+		public ElementTheme ElementTheme
+		{ get; set => SetProperty(ref field, value); }
+		= ElementTheme.Default;
 
 		private void SetProperty<T>(ref T field, T value, Action? onChanged = null, [CallerMemberName] string propertyName = "")
 		{
