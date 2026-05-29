@@ -10,9 +10,20 @@
 
 	<Grid>
 		<ListView ItemsSource="{x:Bind ViewModel.YTMusicRequests}">
+			<ListView.ItemContainerStyle>
+				<Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+					<Setter Property="Padding" Value="12" />
+				</Style>
+			</ListView.ItemContainerStyle>
 			<ListView.ItemTemplate>
 				<DataTemplate xmlns:model="using:Spockify.Models" x:DataType="model:YTMusicRequest">
-					<Image Source="{x:Bind thumbnail}" Width="120" Height="120" />
+					<StackPanel Orientation="Horizontal" Spacing="12">
+						<Image
+							Width="64"
+							Height="64"
+							Source="{x:Bind thumbnail}" />
+						<TextBlock Style="{StaticResource BodyLargeTextBlockStyle}" Text="{x:Bind title}" />
+					</StackPanel>
 				</DataTemplate>
 			</ListView.ItemTemplate>
 		</ListView>

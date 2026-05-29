@@ -20,6 +20,8 @@
 	  <PublishTrimmed>true</PublishTrimmed>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="ContentDialogs\CreatePlaylistContentControl.xaml" />
+    <None Remove="Controls\Sideboard.xaml" />
     <None Remove="Views\PlaylistPage.xaml" />
     <None Remove="Views\SearchPage.xaml" />
   </ItemGroup>
@@ -41,6 +43,7 @@
 
   <ItemGroup>
 	  <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+	  <PackageReference Include="CommunityToolkit.WinUI.Extensions" Version="8.2.251219" />
 	  <PackageReference Include="dlpprovider" Version="1.0.9.9" />
 	  <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.8" />
 	  <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.8" />
@@ -65,6 +68,12 @@
 
 
   <ItemGroup>
+    <Page Update="Control\Sideboard.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="ContentDialogs\CreatePlaylistContentControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <None Update="searchscriptv2.js">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

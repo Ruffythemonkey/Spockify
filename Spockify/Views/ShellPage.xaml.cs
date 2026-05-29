@@ -33,6 +33,7 @@ namespace Spockify.Views
 		{
 			ContentDialogs.EnviromentLoadingContentDialog envUpgrade = new();
 			await envUpgrade.ContentDialog.ShowAsync();
+
 			//TODO: Hier muss noch geschaut werden ob das Enviroment bei einem Fehler geladen ist
 			FindBox.IsEnabled = true;
 		}

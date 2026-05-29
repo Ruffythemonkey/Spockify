@@ -1,3 +1,4 @@
+using CommunityToolkit.WinUI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Spockify.Services;
@@ -27,12 +28,11 @@ public sealed partial class EnviromentLoadingContentDialog : Page
 			{
 				field = new ContentDialog()
 				{
-					PrimaryButtonText = "OK",
+
 					XamlRoot = App.MainWindow.Content.XamlRoot,
 					RequestedTheme = App.Settings.ElementTheme,
 					Content = this,
 					IsPrimaryButtonEnabled = false,
-					
 				};
 			}
 			field.Loaded += EnviromentLoadingContentDialog_Loaded;
@@ -53,7 +53,7 @@ public sealed partial class EnviromentLoadingContentDialog : Page
 			EnviromentsService service = App.GetService<EnviromentsService>();
 			await service.YtDlp();
 			await service.UpgradeNodeJs();
-			
+
 			ContentDialog.Hide();
 		}
 		catch (Exception ex)
@@ -66,7 +66,9 @@ public sealed partial class EnviromentLoadingContentDialog : Page
 		}
 		finally
 		{
+			ContentDialog.PrimaryButtonText = "OK".GetLocalized();
 			ContentDialog.IsPrimaryButtonEnabled = true;
+			ProgressRing.IsActive = false;
 		}
 	}
 }

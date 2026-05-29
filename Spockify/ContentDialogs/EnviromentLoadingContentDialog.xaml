@@ -19,7 +19,7 @@
 				IsClosable="False"
 				IsOpen="True"
 				Severity="Informational" />
-			<ProgressRing IsActive="True" />
+			<ProgressRing x:Name="ProgressRing" IsActive="True" />
 		</StackPanel>
 	</Grid>
 </Page>
