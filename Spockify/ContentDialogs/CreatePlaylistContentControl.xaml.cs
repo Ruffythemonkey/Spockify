@@ -83,7 +83,7 @@ public sealed partial class CreatePlaylistContentControl : Page, INotifyProperty
 				PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ImageIcon)));
 			}
 		}
-		catch (Exception ex)
+		catch (Exception)
 		{
 
 

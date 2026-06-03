@@ -22,6 +22,7 @@
   <ItemGroup>
     <None Remove="ContentDialogs\CreatePlaylistContentControl.xaml" />
     <None Remove="Controls\Sideboard.xaml" />
+    <None Remove="Controls\SongList.xaml" />
     <None Remove="Views\PlaylistPage.xaml" />
     <None Remove="Views\SearchPage.xaml" />
   </ItemGroup>
@@ -73,6 +74,9 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Update="ContentDialogs\CreatePlaylistContentControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Controls\SongList.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <None Update="searchscriptv2.js">
