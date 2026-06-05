@@ -12,10 +12,15 @@ namespace Spockify.Converters
 			var bmp = new BitmapImage();
 			if (value is byte[] bytes)
 			{
+
 				using MemoryStream ms = new MemoryStream(bytes);
 				ms.Position = 0;
 				bmp.SetSource(ms.AsRandomAccessStream());
+				return bmp;
 			}
+
+			//SvgImageSource svg = new(new Uri("ms-appx:///Assets/Note.svg"));
+			//return svg;
 			return bmp;
 		}
 

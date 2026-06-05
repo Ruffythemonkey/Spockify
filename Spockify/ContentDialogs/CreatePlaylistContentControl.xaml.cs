@@ -7,6 +7,7 @@ using System.ComponentModel;
 using Microsoft.Windows.Storage.Pickers;
 using CommunityToolkit.WinUI;
 using System.Linq;
+using Spockify.Services;
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
 
@@ -36,7 +37,15 @@ public sealed partial class CreatePlaylistContentControl : Page, INotifyProperty
 	public CreatePlaylistContentControl()
 	{
 		InitializeComponent();
+		ContentDialog?.Closing += ContentDialog_Closing;
+	}
 
+	//Save Playlist into Database
+	private void ContentDialog_Closing(ContentDialog sender, ContentDialogClosingEventArgs args)
+	{
+		ContentDialog.Closing -= ContentDialog_Closing;
+		var service = App.GetService<PlaylistService>();
+		_ = service.CreateAsync(PlaylistName, PlaylistDescription, Image);
 	}
 
 	public ContentDialog ContentDialog
@@ -54,7 +63,7 @@ public sealed partial class CreatePlaylistContentControl : Page, INotifyProperty
 					CloseButtonText = "Cancel".GetLocalized(),
 					PrimaryButtonStyle = App.Current.Resources["AccentButtonStyle"] as Style,
 				};
-				//bufix for content Dialogs see. https://github.com/microsoft/microsoft-ui-xaml/issues/424
+				//bugfix for content Dialogs see. https://github.com/microsoft/microsoft-ui-xaml/issues/424
 				//Maxwidth is not correct working
 				field.Resources["ContentDialogMaxWidth"] = 1080;
 			}

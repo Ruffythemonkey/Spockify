@@ -11,8 +11,6 @@ namespace Spockify.ViewModels
 	public partial class SearchViewModel(ShellViewModel shell) : BaseViewModel
 	{
 
-		SemaphoreSlim _searchSemaphore = new SemaphoreSlim(1);
-
 		CancellationTokenSource _searchTokenSource = new();
 
 		public ObservableCollection<YTMusicRequest> YTMusicRequests { get; set; } = [];

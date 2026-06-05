@@ -3,31 +3,13 @@
 	x:Class="Spockify.Views.SearchPage"
 	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:c="using:Spockify.Controls"
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 	xmlns:local="using:Spockify.Views"
-	xmlns:c="using:Spockify.Controls"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	mc:Ignorable="d">
 
 	<Grid>
-		<c:SongList ItemsSource="{x:Bind ViewModel.YTMusicRequests}"/>
-		<!--<ListView ItemsSource="{x:Bind ViewModel.YTMusicRequests}">
-			<ListView.ItemContainerStyle>
-				<Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
-					<Setter Property="Padding" Value="12" />
-				</Style>
-			</ListView.ItemContainerStyle>
-			<ListView.ItemTemplate>
-				<DataTemplate xmlns:model="using:Spockify.Models" x:DataType="model:YTMusicRequest">
-					<StackPanel Orientation="Horizontal" Spacing="12">
-						<Image
-							Width="64"
-							Height="64"
-							Source="{x:Bind thumbnail}" />
-						<TextBlock Style="{StaticResource BodyLargeTextBlockStyle}" Text="{x:Bind title}" />
-					</StackPanel>
-				</DataTemplate>
-			</ListView.ItemTemplate>
-		</ListView>-->
+		<c:SongList ItemsSource="{x:Bind ViewModel.YTMusicRequests}" />
 	</Grid>
 </Page>

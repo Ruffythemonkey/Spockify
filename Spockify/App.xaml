@@ -10,6 +10,10 @@
 				<XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
 				<!--  Other merged dictionaries here  -->
 			</ResourceDictionary.MergedDictionaries>
+			<SolidColorBrush
+				x:Key="BetterBlueViolet"
+				Opacity="0.5"
+				Color="#8A2BE2" />
 			<!--  Other app resources here  -->
 		</ResourceDictionary>
 	</Application.Resources>

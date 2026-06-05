@@ -20,7 +20,13 @@
 	  <PublishTrimmed>true</PublishTrimmed>
   </PropertyGroup>
   <ItemGroup>
+    <Content Remove="Assets\equilizer.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="Assets\equilizer.gif" />
     <None Remove="ContentDialogs\CreatePlaylistContentControl.xaml" />
+    <None Remove="Controls\CoverImage.xaml" />
+    <None Remove="Controls\PlayerControl.xaml" />
     <None Remove="Controls\Sideboard.xaml" />
     <None Remove="Controls\SongList.xaml" />
     <None Remove="Views\PlaylistPage.xaml" />
@@ -64,7 +70,9 @@
 
 
   <ItemGroup>
-    <Folder Include="Assets\" />
+    <EmbeddedResource Include="Assets\equilizer.gif">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
   </ItemGroup>
 
 
@@ -77,6 +85,12 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Update="Controls\SongList.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Controls\PlayerControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Controls\CoverImage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <None Update="searchscriptv2.js">

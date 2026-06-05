@@ -1,7 +1,10 @@
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.UI.Xaml.Controls;
 using Spockify.ContentDialogs;
+using Spockify.Models.DBEntity;
+using Spockify.Services;
 using System;
+using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -11,6 +14,9 @@ namespace Spockify.Controls;
 
 public sealed partial class Sideboard : UserControl
 {
+	public ObservableCollection<Playlist> Playlists { get => PlaylistService.Playlists; }
+	private PlaylistService PlaylistService { get => App.GetService<PlaylistService>(); }
+
 	public Sideboard()
 	{
 		InitializeComponent();
@@ -21,4 +27,9 @@ public sealed partial class Sideboard : UserControl
 		CreatePlaylistContentControl dialog = new();
 		await dialog.ContentDialog.ShowAsync();
 	}
+
+	[RelayCommand]
+	private async Task Remove(Playlist e) 
+	=> await PlaylistService.DeleteAsync(e);
+
 }

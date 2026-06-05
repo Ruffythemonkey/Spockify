@@ -64,7 +64,9 @@ namespace Spockify
 			services.AddSingleton<NavigationService>();
 			services.AddSingleton<ActivationService>();
 			services.AddSingleton<EnviromentsService>();
-
+			services.AddSingleton<PlaylistService>();
+	
+			//Pages
 			services.AddSingleton<ShellPage>();
 			services.AddSingleton<ShellViewModel>();
 			services.AddSingleton<SearchPage>();
@@ -80,6 +82,7 @@ namespace Spockify
 				var path = LocalDataAppPath.LocalDataFile("Data/spocky.db");
 				options.UseSqlite($"Data source={path}");
 			});
+
 
 		})
 		.Build();
