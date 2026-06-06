@@ -1,65 +1,147 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using CommunityToolkit.WinUI;
+using Microsoft.EntityFrameworkCore;
 using Spockify.Models.DBEntity;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace Spockify.Services;
 
-public class PlaylistService
+public class PlaylistService 
 {
-	private readonly SpockifyDbContext dbContext;
+	private readonly IDbContextFactory<SpockifyDbContext> dbFactory;
 
-	public PlaylistService(SpockifyDbContext dbContext)
+
+	public PlaylistService(IDbContextFactory<SpockifyDbContext> dbContext)
 	{
-		this.dbContext = dbContext;
+		this.dbFactory = dbContext;
 		_ = FillObservable();
 	}
 
 	public ObservableCollection<Playlist> Playlists { get; set; } = new();
 
-	public async Task CreateAsync(string Name, string Description ,byte[]? Cover)
+	public async Task CreateAsync(Playlist playlist)
+		=> await CreateAsync(playlist.Name, playlist.Description, playlist.Cover);
+
+	public async Task CreateAsync(string Name, string Description, byte[]? Cover)
 	{
 		try
 		{
+			var db = await dbFactory.CreateDbContextAsync();
+
 			Playlist playlist = new Playlist();
 			playlist.Name = Name;
 			playlist.Cover = Cover;
 			playlist.Description = Description;
-			await dbContext.Playlists.AddAsync(playlist);
-			await dbContext.SaveChangesAsync();
-			await FillObservable();
+			await db.Playlists.AddAsync(playlist);
+			await db.SaveChangesAsync();
+			await InsertObservable(playlist); //set it to postion 0 zero based in pos 1
 		}
 		catch (Exception)
 		{
-			//Todo: hier muss noch ein Contendialog Error rein
-			throw;
 		}
+		finally { await SortAsync(); }
+	}
+
+	public async Task SortAsync()
+	{
+
+		try
+		{
+			var db = await dbFactory.CreateDbContextAsync();
+			var sort = await db.Playlists.AsTracking().ToListAsync();
+
+			var positions = Playlists
+				.Select((playlist, index) => new { playlist.Id, index })
+				.ToDictionary(x => x.Id, x => x.index);
+
+			foreach (var item in sort)
+			{
+				if (positions.TryGetValue(item.Id, out var pos))
+				{
+					item.SortOrder = pos + 1; //TODO: Noch mal drüber Nachdenken
+				}
+			}
+
+			await db.SaveChangesAsync();
+		}
+		catch (Exception)
+		{
+		}
+	}
+
+	public async Task UpdatePlaylistAsync(Playlist playlist)
+	{
+		try
+		{
+			var db = await dbFactory.CreateDbContextAsync();
+			db.Playlists.Update(playlist);
+			await db.SaveChangesAsync();
+
+			await App.MainWindow.DispatcherQueue.EnqueueAsync(() =>
+			{
+				playlist.PropChange();
+			});
+		}
+		catch (Exception)
+		{
+		}
+		finally {}
 	}
 
 	public async Task DeleteAsync(Playlist playlist)
 	{
 		try
 		{
-			dbContext.Playlists.Remove(playlist);
-			await dbContext.SaveChangesAsync();
-			await FillObservable();
+			var db = await dbFactory.CreateDbContextAsync();
+
+			db.Playlists.Remove(playlist);
+			await db.SaveChangesAsync();
 		}
 		catch (Exception)
 		{
 
 		}
+		finally { await FillObservable(); }
 	}
+
+	private async Task InsertObservable(Playlist playlist)
+	{
+		await Task.Run(() =>
+		{
+			App.MainWindow.DispatcherQueue.TryEnqueue(() => Playlists.Insert(0, playlist));
+		});
+	}
+
 
 	private async Task FillObservable()
 	{
-		App.MainWindow.DispatcherQueue.TryEnqueue(() => Playlists.Clear());
-		
-		var p = await dbContext.Playlists.AsNoTracking().ToListAsync();
-		
-		foreach (var item in p)
+		//App.MainWindow.DispatcherQueue.TryEnqueue(() => Playlists.Clear());
+		var db = await dbFactory.CreateDbContextAsync();
+
+		var p = await db.Playlists.OrderBy(x => x.SortOrder).ToListAsync();
+
+		//missing
+		var missing = p.Except(Playlists);
+
+		//remove
+		var discraded = Playlists.Except(p);
+
+		Task task = Task.Run(() =>
 		{
-			App.MainWindow.DispatcherQueue.TryEnqueue(() => Playlists.Add(item));
-		}
+			foreach (var item in missing)
+			{
+				App.MainWindow.DispatcherQueue.TryEnqueue(() => Playlists.Add(item));
+			}
+			foreach (var item in discraded)
+			{
+				App.MainWindow.DispatcherQueue.TryEnqueue(() => Playlists.Remove(item));
+			}
+		});
+
+		await task;
 	}
 }

@@ -78,6 +78,9 @@
 
 
   <ItemGroup>
+    <Page Update="ContentDialogs\EditPlaylistContentControl.xaml">
+      <SubType>Designer</SubType>
+    </Page>
     <Page Update="Control\Sideboard.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>

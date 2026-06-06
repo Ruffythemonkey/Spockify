@@ -8,6 +8,11 @@ using Microsoft.Windows.Storage.Pickers;
 using CommunityToolkit.WinUI;
 using System.Linq;
 using Spockify.Services;
+using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+using Spockify.Models.DBEntity;
+using CommunityToolkit.Mvvm.Input;
+using System.Threading.Tasks;
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
 
@@ -19,33 +24,46 @@ namespace Spockify.ContentDialogs;
 public sealed partial class CreatePlaylistContentControl : Page, INotifyPropertyChanged
 {
 
-	public byte[] Image { get; set; } = null!;
+	private readonly Playlist _playlist = new();
 
-	public string PlaylistName { get; set; } = GetNameCount();
 
-	public string PlaylistDescription { get; set; } = string.Empty;
-
-	private static string GetNameCount()
+	private static string NameGenerator(string? ownname = null)
 	{
-		var i = App.GetService<SpockifyDbContext>().Playlists.Count();
-		var str = $"Nr. {(i + 1)}";
-		return $"{"MyPlaylist".GetLocalized()} {str}";
+		HashSet<string> names = App.GetService<IDbContextFactory<SpockifyDbContext>>()
+		.CreateDbContext()
+		.Playlists
+		.Select(x => x.Name)
+		.ToHashSet();
+
+		string loca = ownname == null ? "MyPlaylist".GetLocalized()! : ownname;
+
+		if (ownname != null && !names.Contains(ownname))
+		{
+			return ownname;
+		}
+
+		var x = 1;
+		while (ownname == null ? names.Contains($"{loca} Nr. {x}") : names.Contains($"{loca}_{x}"))
+		{
+			x++;
+		}
+		return ownname == null ? $"{loca} Nr. {x}" : $"{loca}_{x}";
 	}
 
 	public Visibility ImageIcon { get; set; } = Visibility.Visible;
 
 	public CreatePlaylistContentControl()
 	{
+		_playlist.Name = NameGenerator();
 		InitializeComponent();
-		ContentDialog?.Closing += ContentDialog_Closing;
 	}
 
-	//Save Playlist into Database
-	private void ContentDialog_Closing(ContentDialog sender, ContentDialogClosingEventArgs args)
+
+	[RelayCommand]
+	private async Task Save()
 	{
-		ContentDialog.Closing -= ContentDialog_Closing;
 		var service = App.GetService<PlaylistService>();
-		_ = service.CreateAsync(PlaylistName, PlaylistDescription, Image);
+		await service.CreateAsync(NameGenerator(_playlist.Name), _playlist.Description, _playlist.Cover);
 	}
 
 	public ContentDialog ContentDialog
@@ -62,6 +80,7 @@ public sealed partial class CreatePlaylistContentControl : Page, INotifyProperty
 					IsPrimaryButtonEnabled = true,
 					CloseButtonText = "Cancel".GetLocalized(),
 					PrimaryButtonStyle = App.Current.Resources["AccentButtonStyle"] as Style,
+					PrimaryButtonCommand = SaveCommand
 				};
 				//bugfix for content Dialogs see. https://github.com/microsoft/microsoft-ui-xaml/issues/424
 				//Maxwidth is not correct working
@@ -86,9 +105,9 @@ public sealed partial class CreatePlaylistContentControl : Page, INotifyProperty
 
 			if (res != null)
 			{
-				Image = File.ReadAllBytes(res.Path);
+				_playlist.Cover = File.ReadAllBytes(res.Path);
 				ImageIcon = Visibility.Collapsed;
-				PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Image)));
+				PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(_playlist)));
 				PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ImageIcon)));
 			}
 		}

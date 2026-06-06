@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml.Media.Imaging;
 using SkiaSharp;
 using System;
+using System.Diagnostics;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Threading.Tasks;
 using Windows.Storage.Streams;
@@ -67,6 +68,17 @@ namespace Spockify.Image
 			ushort glyphId = font.GetGlyphs(glyph)[0];
 
 			using SKPath path = font.GetGlyphPath(glyphId);
+
+			var bounds = path.Bounds;
+
+
+			var matrix = SKMatrix.CreateTranslation(-bounds.Left, -bounds.Top);
+
+			path.Transform(matrix);
+
+			var ret = path.ToSvgPathData();
+
+			
 
 			return path.ToSvgPathData();
 		}

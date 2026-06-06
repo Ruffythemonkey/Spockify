@@ -77,10 +77,11 @@ namespace Spockify
 			services.AddSingleton<PlaylistViewModel>();
 
 			//DatabaseContext Entity
-			services.AddDbContext<SpockifyDbContext>(options =>
+			services.AddDbContextFactory<SpockifyDbContext>(options =>
 			{
 				var path = LocalDataAppPath.LocalDataFile("Data/spocky.db");
-				options.UseSqlite($"Data source={path}");
+				options.UseSqlite($"Data source={path}")
+				.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
 			});
 
 

@@ -32,4 +32,11 @@ public sealed partial class Sideboard : UserControl
 	private async Task Remove(Playlist e) 
 	=> await PlaylistService.DeleteAsync(e);
 
+	[RelayCommand]
+	private async Task Edit(Playlist e)
+	{
+		EditPlaylistContentControl dialog = new(e);
+		await dialog.ContentDialog.ShowAsync();
+	}
+
 }

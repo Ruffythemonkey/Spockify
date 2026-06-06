@@ -65,5 +65,16 @@ namespace Spockify.Controls
 		public static readonly DependencyProperty SourceProperty =
 			DependencyProperty.Register(nameof(Source), typeof(ImageSource), typeof(CoverImage), new PropertyMetadata(null));
 
+
+		public string Icon
+		{
+			get { return (string)GetValue(IconProperty); }
+			set { SetValue(IconProperty, value); }
+		}
+
+		// Using a DependencyProperty as the backing store for Icon.  This enables animation, styling, binding, etc...
+		public static readonly DependencyProperty IconProperty =
+			DependencyProperty.Register(nameof(Icon), typeof(string), typeof(CoverImage), new PropertyMetadata(""));
+
 	}
 }
