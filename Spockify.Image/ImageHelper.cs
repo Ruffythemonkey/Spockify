@@ -82,5 +82,17 @@ namespace Spockify.Image
 
 			return path.ToSvgPathData();
 		}
+
+		public static byte[] Resize(string filepath,int width,int height){
+			using var original = SKBitmap.Decode(filepath);
+
+			using var resized = original.Resize(
+				new SKImageInfo(width, height),SKSamplingOptions.Default);
+
+			using var image = SKImage.FromBitmap(resized);
+			using var data = image.Encode(SKEncodedImageFormat.Png, 100);
+
+			return data.ToArray();
+		}
 	}
 }

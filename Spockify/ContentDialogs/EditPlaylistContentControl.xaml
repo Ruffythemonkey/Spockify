@@ -49,10 +49,11 @@
 					</Style>
 				</Grid.Resources>
 				<Image
-					Width="196"
-					Height="196"
+					x:Name="CoverImage"
+					Width="208"
+					Height="208"
 					Source="{x:Bind _playlist.Cover, Converter={StaticResource ByteToImage}, Mode=OneWay}"
-					Stretch="Fill" />
+					Stretch="None" />
 				<FontIcon
 					x:Name="NoteIcon"
 					Glyph="&#xE8D6;"

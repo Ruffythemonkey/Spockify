@@ -14,20 +14,23 @@
 		<converter:ImageBytesToImageSourceConverter x:Key="ByteImageConverter" />
 		<StandardUICommand x:Key="RemoveCommand" Command="{x:Bind RemoveCommand}" />
 		<StandardUICommand x:Key="EditCommand" Command="{x:Bind EditCommand}" />
+		<StandardUICommand x:Key="PlaylistNavigate" Command="{x:Bind NavigateCommand}" />
 	</UserControl.Resources>
 
-	<Grid>
-
+	<Grid x:Name="MainGrid" SizeChanged="MainGrid_SizeChanged">
 		<Grid.RowDefinitions>
+			<RowDefinition Height="auto" />
 			<RowDefinition Height="auto" />
 			<RowDefinition Height="*" />
 		</Grid.RowDefinitions>
 		<StackPanel
 			Height="60"
+			HorizontalAlignment="Center"
 			VerticalAlignment="Top"
 			Orientation="Horizontal"
 			Spacing="12">
 			<TextBlock
+				x:Name="LibraryTextBlock"
 				x:Uid="library"
 				VerticalAlignment="Center"
 				Style="{StaticResource BodyLargeTextBlockStyle}" />
@@ -43,7 +46,15 @@
 			</Button>
 		</StackPanel>
 
-		<ListView Grid.Row="1" ItemsSource="{x:Bind Playlists}">
+		<MenuFlyoutSeparator Grid.Row="1" Margin="12,0" />
+
+		<ListView
+			Grid.Row="2"
+			AllowDrop="True"
+			CanDragItems="True"
+			CanReorderItems="True"
+			DragItemsCompleted="ListView_DragItemsCompleted"
+			ItemsSource="{x:Bind Playlists}">
 			<ListView.Resources>
 				<Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
 					<Setter Property="Padding" Value="8" />
@@ -60,7 +71,6 @@
 									Height="52"
 									ByteSource="{x:Bind Cover, Mode=OneWay}"
 									Icon="&#xE8D6;" />
-
 							</Border>
 							<TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Name, Mode=OneWay}" />
 						</StackPanel>
@@ -86,7 +96,13 @@
 								</MenuFlyoutItem>
 							</MenuFlyout>
 						</Grid.ContextFlyout>
+						<a:Interaction.Behaviors>
+							<a:EventTriggerBehavior EventName="Tapped">
+								<a:InvokeCommandAction Command="{StaticResource PlaylistNavigate}" CommandParameter="{x:Bind}" />
+							</a:EventTriggerBehavior>
+						</a:Interaction.Behaviors>
 					</Grid>
+
 				</DataTemplate>
 			</ListView.ItemTemplate>
 		</ListView>

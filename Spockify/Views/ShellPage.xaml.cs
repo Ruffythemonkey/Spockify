@@ -26,7 +26,7 @@ namespace Spockify.Views
 
 			//first navigate
 			App.GetService<NavigationService>().SetMainFrame(navFrame);
-			App.GetService<NavigationService>().Navigate<SearchPage>();
+			App.GetService<NavigationService>().Navigate<MainPage>();
 		}
 
 		private async void Page_Loaded(object sender, RoutedEventArgs e)

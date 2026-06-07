@@ -1,10 +1,15 @@
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Data;
 using Spockify.ContentDialogs;
+using Spockify.Converters;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
+using Spockify.Views;
 using System;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Threading.Tasks;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -12,10 +17,14 @@ using System.Threading.Tasks;
 
 namespace Spockify.Controls;
 
+
+
 public sealed partial class Sideboard : UserControl
 {
 	public ObservableCollection<Playlist> Playlists { get => PlaylistService.Playlists; }
 	private PlaylistService PlaylistService { get => App.GetService<PlaylistService>(); }
+
+	private readonly NavigationService _navi = App.GetService<NavigationService>();
 
 	public Sideboard()
 	{
@@ -29,7 +38,7 @@ public sealed partial class Sideboard : UserControl
 	}
 
 	[RelayCommand]
-	private async Task Remove(Playlist e) 
+	private async Task Remove(Playlist e)
 	=> await PlaylistService.DeleteAsync(e);
 
 	[RelayCommand]
@@ -37,6 +46,24 @@ public sealed partial class Sideboard : UserControl
 	{
 		EditPlaylistContentControl dialog = new(e);
 		await dialog.ContentDialog.ShowAsync();
+	}
+
+	[RelayCommand]
+	private void Navigate(Playlist e)
+		=> _navi.Navigate<PlaylistPage>(e);
+
+	private void ListView_DragItemsCompleted(ListViewBase sender, DragItemsCompletedEventArgs args)
+	{
+		if (args.DropResult == Windows.ApplicationModel.DataTransfer.DataPackageOperation.Move)
+		{
+			_ = PlaylistService.SortAsync();
+		}
+	}
+
+	private void MainGrid_SizeChanged(object sender, Microsoft.UI.Xaml.SizeChangedEventArgs e)
+	{
+		LibraryTextBlock.Visibility = e.NewSize.Width <= 165
+		? Microsoft.UI.Xaml.Visibility.Collapsed : Microsoft.UI.Xaml.Visibility.Visible;
 	}
 
 }

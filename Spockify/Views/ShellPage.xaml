@@ -56,9 +56,13 @@
 				VerticalAlignment="Center"
 				IsEnabled="False"
 				QueryIcon="Find"
+			
 				Text="{x:Bind ViewModel.SearchBox, Mode=TwoWay}">
 				<i:Interaction.Behaviors>
 					<b:NonClientPassthroughBehavior />
+					<i:EventTriggerBehavior EventName="QuerySubmitted">
+						<i:InvokeCommandAction Command="{x:Bind ViewModel.QuerySubmittedCommand}" />
+					</i:EventTriggerBehavior>
 				</i:Interaction.Behaviors>
 			</AutoSuggestBox>
 
@@ -82,9 +86,9 @@
 			Grid.Column="1"
 			Margin="0,0,12,0"
 			Padding="20"
+			Background="{ThemeResource AcrylicBackgroundFillColorBaseBrush}"
 			BorderBrush="{StaticResource BetterBlueViolet}"
 			BorderThickness="2"
-			Background="{ThemeResource AcrylicBackgroundFillColorBaseBrush}"
 			CornerRadius="12">
 			<Frame x:Name="navFrame" Padding="20" />
 		</Border>

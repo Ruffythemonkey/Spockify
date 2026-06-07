@@ -31,12 +31,6 @@ namespace Spockify.Models.DBEntity
 		//ef-core Id
 		public Guid Id { get; set; } = Guid.NewGuid();
 
-		// zero based Index for Ui Sorting
-		public int SortOrder { get; set; }
-		
-		// added time
-		public DateTime TimeStamp { get; set; } = DateTime.Now;
-
 		/// <summary>
 		/// trigger PropertyChange Event to all Propertys with [UiPropChange] Attribute
 		/// </summary>

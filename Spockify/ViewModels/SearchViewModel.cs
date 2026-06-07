@@ -8,19 +8,21 @@ using System.Threading.Tasks;
 
 namespace Spockify.ViewModels
 {
-	public partial class SearchViewModel(ShellViewModel shell) : BaseViewModel
+	public partial class SearchViewModel() : BaseViewModel
 	{
 
 		CancellationTokenSource _searchTokenSource = new();
 
 		public ObservableCollection<YTMusicRequest> YTMusicRequests { get; set; } = [];
-		public override void OnInitialization()
-		{
-			shell.SearchBoxArgs += Search;
-		}
 
-		private void Search(object? sender, string e)
+		public override void OnNavigatedTo(object? parameter)
+		=> Search(parameter as string);
+
+
+		private void Search(string? e)
 		{
+			if (e is null) return;
+
 			if (YTMusicRequests.Count > 0)
 				YTMusicRequests.Clear();
 

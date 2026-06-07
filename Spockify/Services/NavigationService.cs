@@ -23,6 +23,7 @@ namespace Spockify.Services
 			{nameof(SearchPage),typeof(SearchPage)},
 			{nameof(OptionsPage),typeof(OptionsPage)},
 			{nameof(PlaylistPage),typeof(PlaylistPage)},
+			{nameof(MainPage),typeof(MainPage)},
 		};
 
         public NavigationService()
@@ -119,7 +120,11 @@ namespace Spockify.Services
 			if (_frame == null)
 				throw new InvalidOperationException("no frame field, please use init first");
 
-			_frame.Navigate(type, parameter );
+			if (!_frame.PageIsActive(pageName))
+			{
+				_frame.Navigate(type);
+				_frame.BackStack.Clear();
+			}
 
 			if (_frame.GetPageViewModel() is INavigationAware aware)
 			{

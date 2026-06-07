@@ -24,7 +24,7 @@ namespace Spockify.Views
 	/// </summary>
 	public sealed partial class PlaylistPage : Page
 	{
-		PlaylistViewModel ViewModel { get; }
+		public PlaylistViewModel ViewModel { get; }
 		public PlaylistPage()
 		{
 			ViewModel = App.GetService<PlaylistViewModel>();

@@ -105,7 +105,7 @@ public sealed partial class CreatePlaylistContentControl : Page, INotifyProperty
 
 			if (res != null)
 			{
-				_playlist.Cover = File.ReadAllBytes(res.Path);
+				_playlist.Cover = Spockify.Image.ImageHelper.Resize(res.Path, (int)CoverImage.Width, (int)CoverImage.Height); //File.ReadAllBytes(res.Path);
 				ImageIcon = Visibility.Collapsed;
 				PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(_playlist)));
 				PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ImageIcon)));

@@ -7,7 +7,7 @@ using System.ComponentModel.DataAnnotations;
 namespace Spockify.Models.DBEntity
 {
 	[Index(nameof(Name), IsUnique = true)]
-	public class Playlist : Base<Playlist>
+	public class Playlist : SortBase<Playlist>
 	{
 		
 		[Required, MaxLength(30), UiPropChange]

@@ -29,6 +29,7 @@
     <None Remove="Controls\PlayerControl.xaml" />
     <None Remove="Controls\Sideboard.xaml" />
     <None Remove="Controls\SongList.xaml" />
+    <None Remove="Views\MainPage.xaml" />
     <None Remove="Views\PlaylistPage.xaml" />
     <None Remove="Views\SearchPage.xaml" />
   </ItemGroup>
@@ -78,6 +79,12 @@
 
 
   <ItemGroup>
+    <ProjectReference Include="..\Spockify.Image\Spockify.Image.csproj" />
+  </ItemGroup>
+
+
+
+  <ItemGroup>
     <Page Update="ContentDialogs\EditPlaylistContentControl.xaml">
       <SubType>Designer</SubType>
     </Page>
@@ -99,6 +106,9 @@
     <None Update="searchscriptv2.js">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <Page Update="Views\MainPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
 
 
