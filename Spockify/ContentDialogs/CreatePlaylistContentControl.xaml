@@ -49,9 +49,9 @@
 					</Style>
 				</Grid.Resources>
 				<Image
+					x:Name="CoverImage"
 					Width="208"
 					Height="208"
-					x:Name="CoverImage"
 					Source="{x:Bind _playlist.Cover, Converter={StaticResource ByteToImage}, Mode=OneWay}"
 					Stretch="None" />
 				<FontIcon

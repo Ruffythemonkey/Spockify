@@ -16,8 +16,7 @@ namespace Spockify.ViewModels
 		public ObservableCollection<YTMusicRequest> YTMusicRequests { get; set; } = [];
 
 		public override void OnNavigatedTo(object? parameter)
-		=> Search(parameter as string);
-
+			=> Search(parameter as string);
 
 		private void Search(string? e)
 		{

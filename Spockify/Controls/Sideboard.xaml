@@ -14,6 +14,7 @@
 		<converter:ImageBytesToImageSourceConverter x:Key="ByteImageConverter" />
 		<StandardUICommand x:Key="RemoveCommand" Command="{x:Bind RemoveCommand}" />
 		<StandardUICommand x:Key="EditCommand" Command="{x:Bind EditCommand}" />
+		<StandardUICommand x:Key="TestCom" Command="{x:Bind TestCommand}" />
 		<StandardUICommand x:Key="PlaylistNavigate" Command="{x:Bind NavigateCommand}" />
 	</UserControl.Resources>
 
@@ -54,6 +55,8 @@
 			CanDragItems="True"
 			CanReorderItems="True"
 			DragItemsCompleted="ListView_DragItemsCompleted"
+			IsItemClickEnabled="True"
+			ItemClick="ListView_ItemClick"
 			ItemsSource="{x:Bind Playlists}">
 			<ListView.Resources>
 				<Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
@@ -63,20 +66,20 @@
 			</ListView.Resources>
 			<ListView.ItemTemplate>
 				<DataTemplate xmlns:model="using:Spockify.Models.DBEntity" x:DataType="model:Playlist">
-					<Grid Background="Transparent">
-						<StackPanel Orientation="Horizontal" Spacing="8">
-							<Border Background="{ThemeResource AcrylicBackgroundFillColorBaseBrush}" CornerRadius="8">
-								<local:CoverImage
-									Width="52"
-									Height="52"
-									ByteSource="{x:Bind Cover, Mode=OneWay}"
-									Icon="&#xE8D6;" />
-							</Border>
-							<TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Name, Mode=OneWay}" />
-						</StackPanel>
-
-						<!--  Popup Menu  -->
-						<Grid.ContextFlyout>
+					<ListViewItem>
+						<Grid>
+							<StackPanel Orientation="Horizontal" Spacing="8">
+								<Border Background="{ThemeResource AcrylicBackgroundFillColorBaseBrush}" CornerRadius="8">
+									<local:CoverImage
+										Width="52"
+										Height="52"
+										ByteSource="{x:Bind Cover, Mode=OneWay}"
+										Icon="&#xE8D6;" />
+								</Border>
+								<TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Name, Mode=OneWay}" />
+							</StackPanel>
+						</Grid>
+						<ListViewItem.ContextFlyout>
 							<MenuFlyout>
 								<MenuFlyoutItem
 									x:Uid="Edit"
@@ -95,14 +98,8 @@
 									</MenuFlyoutItem.Icon>
 								</MenuFlyoutItem>
 							</MenuFlyout>
-						</Grid.ContextFlyout>
-						<a:Interaction.Behaviors>
-							<a:EventTriggerBehavior EventName="Tapped">
-								<a:InvokeCommandAction Command="{StaticResource PlaylistNavigate}" CommandParameter="{x:Bind}" />
-							</a:EventTriggerBehavior>
-						</a:Interaction.Behaviors>
-					</Grid>
-
+						</ListViewItem.ContextFlyout>
+					</ListViewItem>
 				</DataTemplate>
 			</ListView.ItemTemplate>
 		</ListView>

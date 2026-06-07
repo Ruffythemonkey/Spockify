@@ -49,6 +49,13 @@ public sealed partial class Sideboard : UserControl
 	}
 
 	[RelayCommand]
+	private async Task Test(object? e)
+	{
+	
+		await Task.CompletedTask;
+	}
+
+	[RelayCommand]
 	private void Navigate(Playlist e)
 		=> _navi.Navigate<PlaylistPage>(e);
 
@@ -64,6 +71,11 @@ public sealed partial class Sideboard : UserControl
 	{
 		LibraryTextBlock.Visibility = e.NewSize.Width <= 165
 		? Microsoft.UI.Xaml.Visibility.Collapsed : Microsoft.UI.Xaml.Visibility.Visible;
+	}
+
+	private void ListView_ItemClick(object sender, ItemClickEventArgs e)
+	{
+		_navi.Navigate<PlaylistPage>(e.ClickedItem);
 	}
 
 }
