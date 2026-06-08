@@ -10,10 +10,9 @@ using System.Threading.Tasks;
 
 namespace Spockify.Services;
 
-public class PlaylistService 
+public class PlaylistService
 {
 	private readonly IDbContextFactory<SpockifyDbContext> dbFactory;
-
 
 	public PlaylistService(IDbContextFactory<SpockifyDbContext> dbContext)
 	{
@@ -73,12 +72,21 @@ public class PlaylistService
 		}
 	}
 
+	public async Task AddSong(Playlist playlist, SongEntity song)
+	{
+		var db = await dbFactory.CreateDbContextAsync();
+		song.PlaylistId = playlist.Id;
+		await db.SongEntities.AddAsync(song);
+		await db.SaveChangesAsync();
+	}
+
 	public async Task UpdatePlaylistAsync(Playlist playlist)
 	{
 		try
 		{
 			var db = await dbFactory.CreateDbContextAsync();
 			db.Playlists.Update(playlist);
+
 			await db.SaveChangesAsync();
 
 			await App.MainWindow.DispatcherQueue.EnqueueAsync(() =>
@@ -89,7 +97,23 @@ public class PlaylistService
 		catch (Exception)
 		{
 		}
-		finally {}
+		finally { }
+	}
+
+	public async Task<Playlist?> FullPlaylist(Playlist playlist)
+	{
+		try
+		{
+			var db = await dbFactory.CreateDbContextAsync();
+
+			return await db.Playlists
+			.Include(x => x.SongEntities)
+			.SingleAsync(x => x == playlist);
+		}
+		catch (Exception)
+		{
+			return null;
+		}
 	}
 
 	public async Task DeleteAsync(Playlist playlist)
@@ -115,7 +139,6 @@ public class PlaylistService
 			App.MainWindow.DispatcherQueue.TryEnqueue(() => Playlists.Insert(0, playlist));
 		});
 	}
-
 
 	private async Task FillObservable()
 	{

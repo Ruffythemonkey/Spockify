@@ -13,6 +13,9 @@
 	<Grid>
 		<ListView
 			x:Name="SongListView"
+			CanDragItems="True"
+			DragItemsStarting="SongListView_DragItemsStarting"
+			DragItemsCompleted="SongListView_DragItemsCompleted"
 			ContainerContentChanging="SongListView_ContainerContentChanging"
 			ItemsSource="{x:Bind ItemsSource, Mode=TwoWay}">
 			<ListView.ItemContainerStyle>
@@ -53,7 +56,6 @@
 									Style="{StaticResource BodyLargeStrongTextBlockStyle}" />
 								<FontIcon
 									x:Name="PlayIcon"
-									
 									Glyph="&#xE768;"
 									Opacity="0" />
 								<Image

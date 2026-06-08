@@ -74,7 +74,7 @@ namespace Spockify.Controls
 
 		// Using a DependencyProperty as the backing store for Icon.  This enables animation, styling, binding, etc...
 		public static readonly DependencyProperty IconProperty =
-			DependencyProperty.Register(nameof(Icon), typeof(string), typeof(CoverImage), new PropertyMetadata(""));
+			DependencyProperty.Register(nameof(Icon), typeof(string), typeof(CoverImage), new PropertyMetadata("\uE8D6"));
 
 	}
 }

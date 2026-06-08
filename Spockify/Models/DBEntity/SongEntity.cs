@@ -1,14 +1,16 @@
 ﻿using System;
-using System.Collections.Generic;
 
 namespace Spockify.Models.DBEntity
 {
-	public class SongEntity
+	public class SongEntity : YTMusicSortBase<SongEntity>
 	{
-		public Guid Id { get; set; } = Guid.NewGuid();
-		public string Title { get; set; } = null!;
-		public string Url { get; set; } = null!;
-		public string Cover { get; set; } = null!;
-		public List<Playlist> Playlists { get; set; } = [];
+		public Guid PlaylistId { get; set; }
+		public Playlist Playlist { get; set; } = null!;
+
+		public SongEntity()
+		{ }
+
+		public SongEntity(YTMusicRequest yTMusic)
+		=> YTMusicRequest = yTMusic;
 	}
 }

@@ -14,6 +14,10 @@
 				x:Key="BetterBlueViolet"
 				Opacity="0.5"
 				Color="#8A2BE2" />
+			<LinearGradientBrush x:Key="BetterBlueVioletLinear" StartPoint="0,0.5" EndPoint="1,0.5">
+				<GradientStop Offset="0" Color="#808A2BE2" />
+				<GradientStop Offset="1" Color="#008A2BE2" />
+			</LinearGradientBrush>
 			<!--  Other app resources here  -->
 		</ResourceDictionary>
 	</Application.Resources>

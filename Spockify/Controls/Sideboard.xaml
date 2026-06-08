@@ -8,14 +8,105 @@
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 	xmlns:local="using:Spockify.Controls"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:model="using:Spockify.Models.DBEntity"
 	mc:Ignorable="d">
+
 
 	<UserControl.Resources>
 		<converter:ImageBytesToImageSourceConverter x:Key="ByteImageConverter" />
 		<StandardUICommand x:Key="RemoveCommand" Command="{x:Bind RemoveCommand}" />
 		<StandardUICommand x:Key="EditCommand" Command="{x:Bind EditCommand}" />
-		<StandardUICommand x:Key="TestCom" Command="{x:Bind TestCommand}" />
 		<StandardUICommand x:Key="PlaylistNavigate" Command="{x:Bind NavigateCommand}" />
+		<DataTemplate x:Name="ListViewFull" x:DataType="model:Playlist">
+			<ListViewItem
+				AllowDrop="True"
+				DragEnter="ListViewItem_DragEnter"
+				DragOver="ListViewItem_DragEnter"
+				Drop="ListViewItem_Drop">
+				<Grid ColumnSpacing="8">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="Auto" />
+						<ColumnDefinition Width="*" />
+					</Grid.ColumnDefinitions>
+					<Border
+						HorizontalAlignment="Left"
+						Background="{ThemeResource AcrylicBackgroundFillColorBaseBrush}"
+						CornerRadius="8">
+						<local:CoverImage
+							Width="52"
+							Height="52"
+							ByteSource="{x:Bind Cover, Mode=OneWay}"
+							Icon="&#xE8D6;" />
+					</Border>
+					<TextBlock
+						x:Name="Title"
+						Grid.Column="1"
+						Text="{x:Bind Name, Mode=OneWay}"
+						TextTrimming="CharacterEllipsis" />
+
+				</Grid>
+				<ListViewItem.ContextFlyout>
+					<MenuFlyout>
+						<MenuFlyoutItem
+							x:Uid="Edit"
+							Command="{StaticResource EditCommand}"
+							CommandParameter="{x:Bind}">
+							<MenuFlyoutItem.Icon>
+								<FontIcon Glyph="&#xE70F;" />
+							</MenuFlyoutItem.Icon>
+						</MenuFlyoutItem>
+						<MenuFlyoutItem
+							x:Uid="Remove"
+							Command="{StaticResource RemoveCommand}"
+							CommandParameter="{x:Bind}">
+							<MenuFlyoutItem.Icon>
+								<FontIcon Glyph="&#xE74D;" />
+							</MenuFlyoutItem.Icon>
+						</MenuFlyoutItem>
+					</MenuFlyout>
+				</ListViewItem.ContextFlyout>
+			</ListViewItem>
+		</DataTemplate>
+		<DataTemplate x:Name="ListViewCompact" x:DataType="model:Playlist">
+			<ListViewItem
+				AllowDrop="True"
+				DragEnter="ListViewItem_DragEnter"
+				DragOver="ListViewItem_DragEnter"
+				Drop="ListViewItem_Drop">
+				<Grid>
+					<Border
+						HorizontalAlignment="Left"
+						Background="{ThemeResource AcrylicBackgroundFillColorBaseBrush}"
+						CornerRadius="8">
+						<local:CoverImage
+							Width="52"
+							Height="52"
+							ByteSource="{x:Bind Cover, Mode=OneWay}"
+							Icon="&#xE8D6;" />
+					</Border>
+				</Grid>
+				<ListViewItem.ContextFlyout>
+					<MenuFlyout>
+						<MenuFlyoutItem
+							x:Uid="Edit"
+							Command="{StaticResource EditCommand}"
+							CommandParameter="{x:Bind}">
+							<MenuFlyoutItem.Icon>
+								<FontIcon Glyph="&#xE70F;" />
+							</MenuFlyoutItem.Icon>
+						</MenuFlyoutItem>
+						<MenuFlyoutItem
+							x:Uid="Remove"
+							Command="{StaticResource RemoveCommand}"
+							CommandParameter="{x:Bind}">
+							<MenuFlyoutItem.Icon>
+								<FontIcon Glyph="&#xE74D;" />
+							</MenuFlyoutItem.Icon>
+						</MenuFlyoutItem>
+					</MenuFlyout>
+				</ListViewItem.ContextFlyout>
+			</ListViewItem>
+		</DataTemplate>
 	</UserControl.Resources>
 
 	<Grid x:Name="MainGrid" SizeChanged="MainGrid_SizeChanged">
@@ -50,58 +141,22 @@
 		<MenuFlyoutSeparator Grid.Row="1" Margin="12,0" />
 
 		<ListView
+			x:Name="SideListView"
 			Grid.Row="2"
 			AllowDrop="True"
 			CanDragItems="True"
-			CanReorderItems="True"
+			CanReorderItems="{x:Bind DragAndDropHelper.ReOrderItems, Mode=OneWay}"
 			DragItemsCompleted="ListView_DragItemsCompleted"
 			IsItemClickEnabled="True"
 			ItemClick="ListView_ItemClick"
+			ItemTemplate="{ThemeResource ListViewFull}"
 			ItemsSource="{x:Bind Playlists}">
 			<ListView.Resources>
 				<Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
 					<Setter Property="Padding" Value="8" />
-					<Setter Property="Margin" Value="0,0,0,0" />
+					<Setter Property="MinWidth" Value="10" />
 				</Style>
 			</ListView.Resources>
-			<ListView.ItemTemplate>
-				<DataTemplate xmlns:model="using:Spockify.Models.DBEntity" x:DataType="model:Playlist">
-					<ListViewItem>
-						<Grid>
-							<StackPanel Orientation="Horizontal" Spacing="8">
-								<Border Background="{ThemeResource AcrylicBackgroundFillColorBaseBrush}" CornerRadius="8">
-									<local:CoverImage
-										Width="52"
-										Height="52"
-										ByteSource="{x:Bind Cover, Mode=OneWay}"
-										Icon="&#xE8D6;" />
-								</Border>
-								<TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Name, Mode=OneWay}" />
-							</StackPanel>
-						</Grid>
-						<ListViewItem.ContextFlyout>
-							<MenuFlyout>
-								<MenuFlyoutItem
-									x:Uid="Edit"
-									Command="{StaticResource EditCommand}"
-									CommandParameter="{x:Bind}">
-									<MenuFlyoutItem.Icon>
-										<FontIcon Glyph="&#xE70F;" />
-									</MenuFlyoutItem.Icon>
-								</MenuFlyoutItem>
-								<MenuFlyoutItem
-									x:Uid="Remove"
-									Command="{StaticResource RemoveCommand}"
-									CommandParameter="{x:Bind}">
-									<MenuFlyoutItem.Icon>
-										<FontIcon Glyph="&#xE74D;" />
-									</MenuFlyoutItem.Icon>
-								</MenuFlyoutItem>
-							</MenuFlyout>
-						</ListViewItem.ContextFlyout>
-					</ListViewItem>
-				</DataTemplate>
-			</ListView.ItemTemplate>
 		</ListView>
 	</Grid>
 </UserControl>

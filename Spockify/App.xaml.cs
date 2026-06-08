@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.UI.Xaml;
 using Spockify.Extensions;
+using Spockify.Helpers;
 using Spockify.Models;
 using Spockify.Services;
 using Spockify.ViewModels;
@@ -65,7 +66,8 @@ namespace Spockify
 			services.AddSingleton<ActivationService>();
 			services.AddSingleton<EnviromentsService>();
 			services.AddSingleton<PlaylistService>();
-	
+			services.AddSingleton<DragAndDropInstanceHelper>();
+
 			//Pages
 			services.AddSingleton<ShellPage>();
 			services.AddSingleton<ShellViewModel>();
