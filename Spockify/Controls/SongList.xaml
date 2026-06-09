@@ -14,9 +14,9 @@
 		<ListView
 			x:Name="SongListView"
 			CanDragItems="True"
-			DragItemsStarting="SongListView_DragItemsStarting"
-			DragItemsCompleted="SongListView_DragItemsCompleted"
 			ContainerContentChanging="SongListView_ContainerContentChanging"
+			DragItemsCompleted="SongListView_DragItemsCompleted"
+			DragItemsStarting="SongListView_DragItemsStarting"
 			ItemsSource="{x:Bind ItemsSource, Mode=TwoWay}">
 			<ListView.ItemContainerStyle>
 				<Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
@@ -24,7 +24,7 @@
 				</Style>
 			</ListView.ItemContainerStyle>
 			<ListView.ItemTemplate>
-				<DataTemplate xmlns:model="using:Spockify.Models" x:DataType="model:YTMusicRequest">
+				<DataTemplate xmlns:model="using:Spockify.Models.DBEntity" x:DataType="model:SongEntity">
 					<ListViewItem>
 						<a:Interaction.Behaviors>
 							<a:EventTriggerBehavior EventName="PointerEntered">
@@ -48,7 +48,11 @@
 									Value="0" />
 							</a:EventTriggerBehavior>
 						</a:Interaction.Behaviors>
-						<StackPanel Orientation="Horizontal" Spacing="12">
+						<Grid ColumnSpacing="12">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="auto" />
+								<ColumnDefinition Width="*" />
+							</Grid.ColumnDefinitions>
 							<Grid>
 								<TextBlock
 									x:Name="IndexTextBlock"
@@ -64,12 +68,38 @@
 									Source="/Assets/equilizer.gif"
 									Visibility="Collapsed" />
 							</Grid>
-							<Image
-								Width="64"
-								Height="64"
-								Source="{x:Bind thumbnail}" />
-							<TextBlock Style="{StaticResource BodyLargeTextBlockStyle}" Text="{x:Bind title}" />
-						</StackPanel>
+							<Grid Grid.Column="1" ColumnSpacing="12">
+								<Grid.RowDefinitions>
+									<RowDefinition Height="auto" />
+									<RowDefinition Height="auto" />
+								</Grid.RowDefinitions>
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition Width="auto" />
+									<ColumnDefinition Width="*" />
+									<ColumnDefinition Width="*" />
+								</Grid.ColumnDefinitions>
+								<Image
+									Grid.RowSpan="2"
+									Width="64"
+									Height="64"
+									Source="{x:Bind YTMusicRequest.thumbnail}" />
+								<TextBlock
+									Grid.Row="0"
+									Grid.Column="1"
+									Style="{StaticResource BodyLargeTextBlockStyle}"
+									Text="{x:Bind YTMusicRequest.title}" />
+								<TextBlock
+									Grid.Row="1"
+									Grid.Column="1"
+									Text="{x:Bind local:SongList.AdditionalString(YTMusicRequest.addition)}" />
+								<TextBlock
+									Grid.RowSpan="2"
+									Grid.Column="2"
+									VerticalAlignment="Center"
+									Text="{x:Bind local:SongList.TimeString(YTMusicRequest.addition)}" />
+							</Grid>
+
+						</Grid>
 					</ListViewItem>
 
 				</DataTemplate>

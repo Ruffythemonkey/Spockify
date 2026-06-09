@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Spockify.Extensions;
 using Spockify.Helpers;
 using Spockify.Models;
 using Spockify.Models.DBEntity;
@@ -22,15 +23,15 @@ namespace Spockify.Controls
 
 		private DragAndDropInstanceHelper DragAndDropHelper { get => App.GetService<DragAndDropInstanceHelper>(); }
 
-		public ObservableCollection<YTMusicRequest> ItemsSource
+		public ObservableCollection<SongEntity> ItemsSource
 		{
-			get { return (ObservableCollection<YTMusicRequest>)GetValue(ItemsSourceProperty); }
+			get { return (ObservableCollection<SongEntity>)GetValue(ItemsSourceProperty); }
 			set { SetValue(ItemsSourceProperty, value); }
 		}
 
 		// Using a DependencyProperty as the backing store for ItemsSource.  This enables animation, styling, binding, etc...
 		public static readonly DependencyProperty ItemsSourceProperty =
-			DependencyProperty.Register(nameof(ItemsSource), typeof(ObservableCollection<YTMusicRequest>), typeof(SongList), new PropertyMetadata(null));
+			DependencyProperty.Register(nameof(ItemsSource), typeof(ObservableCollection<SongEntity>), typeof(SongList), new PropertyMetadata(null));
 
 		// Change Number TextBlock 
 		private void SongListView_ContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args)
@@ -48,10 +49,14 @@ namespace Spockify.Controls
 		{
 			try
 			{
-				if (e.Items.First() is YTMusicRequest request)
+				if (e.Items.First() is SongEntity request)
 				{
 					DragAndDropHelper.ReOrderItems = false;
-					var str = JsonSerializer.Serialize(request);
+
+					// Why use request.YTMusicRequest.SongEntity()
+					// creates new SongEntity, Song is completeley, not bounded an Playlist
+					// Thats fixed logic bugs
+					var str = JsonSerializer.Serialize(request.YTMusicRequest.SongEntity());
 					e.Data.SetText(str);
 				}
 
@@ -66,6 +71,11 @@ namespace Spockify.Controls
 		{
 			DragAndDropHelper.ReOrderItems = true;
 		}
+
+		public static string AdditionalString(List<string> song)
+		=> string.Join("", song.SkipLast(1)) ?? "";
+		public static string TimeString(List<string> song)
+		=> song.Last();
 	}
 }
 

@@ -111,12 +111,9 @@ public sealed partial class Sideboard : UserControl
 	private async Task AddToDataBaseAsync(DragEventArgs e, Playlist playlists)
 	{
 		var str = await e.DataView.GetTextAsync();
-		if (JsonSerializer.Deserialize<YTMusicRequest>(str) is YTMusicRequest request)
+		if (JsonSerializer.Deserialize<SongEntity>(str) is SongEntity request)
 		{
-			//playlists.SongEntities.Add(new() { YTMusicRequest = request });
-			//await PlaylistService.UpdatePlaylistAsync(playlists);
-			//await PlaylistService.AddSongAsync(playlists, new() { YTMusicRequest = request});
-			await PlaylistService.AddSong(playlists, new(request));
+			await PlaylistService.AddSong(playlists, request);
 		}
 	}
 

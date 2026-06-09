@@ -1,4 +1,6 @@
-﻿using Spockify.Models;
+﻿using Spockify.Extensions;
+using Spockify.Models;
+using Spockify.Models.DBEntity;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -13,7 +15,7 @@ namespace Spockify.ViewModels
 
 		CancellationTokenSource _searchTokenSource = new();
 
-		public ObservableCollection<YTMusicRequest> YTMusicRequests { get; set; } = [];
+		public ObservableCollection<SongEntity> YTMusicRequests { get; set; } = [];
 
 		public override void OnNavigatedTo(object? parameter)
 			=> Search(parameter as string);
@@ -49,7 +51,7 @@ namespace Spockify.ViewModels
 					if (data is List<YTMusicRequest> yTs && yTs.Count > 0)
 						foreach (var item in yTs)
 						{
-							YTMusicRequests.Add(item);
+							YTMusicRequests.Add(item.SongEntity());
 						}
 				});
 

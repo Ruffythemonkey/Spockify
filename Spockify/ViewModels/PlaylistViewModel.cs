@@ -16,7 +16,7 @@ namespace Spockify.ViewModels
 		[ObservableProperty]
 		public partial Playlist SelectedPlaylist { get; set; }
 
-		public ObservableCollection<YTMusicRequest> YTMusics { get; set; } = [];
+		public ObservableCollection<SongEntity> YTMusics { get; set; } = [];
 
 		public override void OnNavigatedTo(object? parameter)
 			=> _ = FetchFullPlaylist((parameter as Playlist)!);
@@ -31,7 +31,7 @@ namespace Spockify.ViewModels
 				{
 					SelectedPlaylist = playlist;
 					YTMusics.Clear();
-					foreach (var item in playlist.GetYTMusicRequests())
+					foreach (var item in playlist.SongEntities)
 					{
 						YTMusics.Add(item);
 					}
