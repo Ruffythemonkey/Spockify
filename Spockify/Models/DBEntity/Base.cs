@@ -48,8 +48,8 @@ namespace Spockify.Models.DBEntity
 
 		public override bool Equals(object? obj)
 		{
-			return obj is Playlist playlist &&
-				   Id.Equals(playlist.Id);
+			return obj is Base<T> @base &&
+				   Id.Equals(@base.Id);
 		}
 
 		public override int GetHashCode()
