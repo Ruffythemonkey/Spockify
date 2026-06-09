@@ -1,11 +1,17 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using System;
+using System.Collections.Generic;
 
 namespace Spockify.Models
 {
 	[Owned]
 	public class YTMusicRequest
 	{
+
+		/// <summary>
+		/// adttional information last count is track length
+		/// </summary>
+		public List<string> addition { get; set; } = null!;
 		/// <summary>
 		/// Tracktitle
 		/// </summary>

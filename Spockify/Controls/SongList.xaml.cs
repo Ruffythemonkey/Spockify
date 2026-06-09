@@ -22,31 +22,6 @@ namespace Spockify.Controls
 
 		private DragAndDropInstanceHelper DragAndDropHelper { get => App.GetService<DragAndDropInstanceHelper>(); }
 
-
-		public List<SongEntity> SongEntities
-		{
-			get { return (List<SongEntity>)GetValue(SongEntitiesProperty); }
-			set {
-				if (value.Count > 0)
-				{
-					ItemsSource.Clear();
-					foreach (var item in value)
-					{
-						ItemsSource.Add(item.YTMusicRequest);
-					}
-				}
-				SetValue(SongEntitiesProperty, value);
-			}
-		}
-
-		// Using a DependencyProperty as the backing store for MyProperty.  This enables animation, styling, binding, etc...
-		public static readonly DependencyProperty SongEntitiesProperty =
-			DependencyProperty.Register(nameof(SongEntities), typeof(List<SongEntity>), typeof(SongList), new PropertyMetadata(0));
-
-
-
-
-
 		public ObservableCollection<YTMusicRequest> ItemsSource
 		{
 			get { return (ObservableCollection<YTMusicRequest>)GetValue(ItemsSourceProperty); }

@@ -74,10 +74,16 @@ public class PlaylistService
 
 	public async Task AddSong(Playlist playlist, SongEntity song)
 	{
-		var db = await dbFactory.CreateDbContextAsync();
-		song.PlaylistId = playlist.Id;
-		await db.SongEntities.AddAsync(song);
-		await db.SaveChangesAsync();
+		try
+		{
+			var db = await dbFactory.CreateDbContextAsync();
+			song.PlaylistId = playlist.Id;
+			await db.SongEntities.AddAsync(song);
+			await db.SaveChangesAsync();
+		}
+		catch (Exception)
+		{
+		}
 	}
 
 	public async Task UpdatePlaylistAsync(Playlist playlist)
@@ -109,6 +115,7 @@ public class PlaylistService
 			return await db.Playlists
 			.Include(x => x.SongEntities)
 			.SingleAsync(x => x == playlist);
+
 		}
 		catch (Exception)
 		{

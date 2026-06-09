@@ -160,6 +160,5 @@
     <PublishTrimmed Condition="'$(Configuration)' != 'Debug'">True</PublishTrimmed>
   </PropertyGroup>
   <Import Project="..\..\SharedProjects\SharedIO\SharedIO.projitems" Label="Shared" />
-  <Import Project="..\..\SharedProjects\SharedUiHelpers\SharedUiHelpers.projitems" Label="Shared" />
   <Import Project="..\..\SharedProjects\Strings\Strings.projitems" Label="Shared" />
 </Project> 

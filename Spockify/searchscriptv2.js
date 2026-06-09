@@ -11,7 +11,7 @@ async function main() {
             },
             body: JSON.stringify({
                 query,
-		params: "EgWKAQIIAWoKEAkQBRAKEAMQBA%3D%3D",
+                params: "EgWKAQIIAWoKEAkQBRAKEAMQBA%3D%3D",
                 context: {
                     client: {
                         clientName: "WEB_REMIX",
@@ -56,6 +56,13 @@ async function main() {
                     ?.musicResponsiveListItemFlexColumnRenderer
                     ?.text?.runs?.[0]?.text;
 
+            const addition =
+                renderer.flexColumns?.[1]
+                    ?.musicResponsiveListItemFlexColumnRenderer
+                    ?.text?.runs
+                    ?.map(x => x.text)
+                    .filter(x => x !== " • ");
+
             const thumbnail =
                 renderer.thumbnail
                     ?.musicThumbnailRenderer
@@ -63,6 +70,7 @@ async function main() {
                     ?.thumbnails?.pop()?.url;
 
             songs.push({
+                addition,
                 title,
                 videoId,
                 url: videoId
