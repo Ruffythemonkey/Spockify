@@ -66,6 +66,7 @@ namespace Spockify
 			services.AddSingleton<ActivationService>();
 			services.AddSingleton<EnviromentsService>();
 			services.AddSingleton<PlaylistService>();
+			services.AddSingleton<SongEntityService>();
 			services.AddSingleton<DragAndDropInstanceHelper>();
 
 			//Pages

@@ -56,7 +56,6 @@
 				VerticalAlignment="Center"
 				IsEnabled="False"
 				QueryIcon="Find"
-			
 				Text="{x:Bind ViewModel.SearchBox, Mode=TwoWay}">
 				<i:Interaction.Behaviors>
 					<b:NonClientPassthroughBehavior />
@@ -84,19 +83,19 @@
 		<Border
 			Grid.Row="1"
 			Grid.Column="1"
-			Margin="0,0,12,0"
-			Padding="20"
+			Padding="12"
 			Background="{ThemeResource AcrylicBackgroundFillColorBaseBrush}"
 			BorderBrush="{StaticResource BetterBlueViolet}"
 			BorderThickness="2"
 			CornerRadius="12">
-			<Frame x:Name="navFrame" Padding="20" />
+			<Frame x:Name="navFrame" />
 		</Border>
 
 		<ctc:GridSplitter
 			Grid.Row="1"
 			Grid.Column="1"
 			HorizontalAlignment="Left" />
+
 		<Border
 			Grid.Row="2"
 			Grid.ColumnSpan="3"

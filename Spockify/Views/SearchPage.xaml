@@ -10,6 +10,6 @@
 	mc:Ignorable="d">
 
 	<Grid>
-		<c:SongList ItemsSource="{x:Bind ViewModel.YTMusicRequests}" />
+		<c:SongList />
 	</Grid>
 </Page>

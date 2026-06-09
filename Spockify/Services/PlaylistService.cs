@@ -20,7 +20,7 @@ public class PlaylistService
 		_ = FillObservable();
 	}
 
-	public ObservableCollection<Playlist> Playlists { get; set; } = new();
+	public ObservableCollection<Playlist> Playlists { get; } = new();
 
 	public async Task CreateAsync(Playlist playlist)
 		=> await CreateAsync(playlist.Name, playlist.Description, playlist.Cover);
@@ -106,7 +106,7 @@ public class PlaylistService
 		finally { }
 	}
 
-	public async Task<Playlist?> FullPlaylist(Playlist playlist)
+	public async Task<Playlist?> FullPlaylistAsync(Playlist playlist)
 	{
 		try
 		{

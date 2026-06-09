@@ -1,9 +1,11 @@
 ﻿using Spockify.Extensions;
 using Spockify.Models;
 using Spockify.Models.DBEntity;
+using Spockify.Services;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
@@ -15,24 +17,32 @@ namespace Spockify.ViewModels
 
 		CancellationTokenSource _searchTokenSource = new();
 
-		public ObservableCollection<SongEntity> YTMusicRequests { get; set; } = [];
+		private List<SongEntity> _cacheSongs = new();
 
 		public override void OnNavigatedTo(object? parameter)
 			=> Search(parameter as string);
 
 		private void Search(string? e)
 		{
-			if (e is null) return;
-
-			if (YTMusicRequests.Count > 0)
-				YTMusicRequests.Clear();
+			if (SongEntities.Count > 0)
+				SongEntities.Clear();
 
 			if (string.IsNullOrWhiteSpace(e))
 			{
+				FillFromChache();
 				_searchTokenSource.Cancel();
 				return;
 			}
+			_cacheSongs.Clear();
 			_ = FetchAsync(e);
+		}
+
+		private void FillFromChache()
+		{
+			foreach (var item in _cacheSongs)
+			{
+				SongEntities.Add(item);
+			}
 		}
 
 		private async Task FetchAsync(string e)
@@ -51,7 +61,8 @@ namespace Spockify.ViewModels
 					if (data is List<YTMusicRequest> yTs && yTs.Count > 0)
 						foreach (var item in yTs)
 						{
-							YTMusicRequests.Add(item.SongEntity());
+							SongEntities.Add(item.SongEntity());
+							_cacheSongs.Add(SongEntities.Last());
 						}
 				});
 

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 
 namespace Spockify.Models.DBEntity
@@ -12,6 +13,9 @@ namespace Spockify.Models.DBEntity
 	{
 		// zero based Index for Ui Sorting
 		public int SortOrder { get; set; }
+
+		[UiPropChange, NotMapped]
+		public string Index { get; set; } = "";
 
 		// added time
 		public DateTime TimeStamp { get; set; } = DateTime.Now;

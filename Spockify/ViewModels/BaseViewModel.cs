@@ -1,7 +1,10 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Dispatching;
 using Spockify.Contracts.ViewModels;
+using Spockify.Models.DBEntity;
+using Spockify.Services;
 using System;
+using System.Collections.ObjectModel;
 
 namespace Spockify.ViewModels
 {
@@ -14,6 +17,10 @@ namespace Spockify.ViewModels
 		public bool _IsDispose;
 
 		public DispatcherQueue _dispatcher => App.MainWindow.DispatcherQueue;
+
+		public ObservableCollection<SongEntity> SongEntities { get => App.GetService<SongEntityService>().SongEntities; }
+
+		public ObservableCollection<Playlist> Playlists { get => App.GetService<PlaylistService>().Playlists; }
 
 		protected BaseViewModel()
 		{
