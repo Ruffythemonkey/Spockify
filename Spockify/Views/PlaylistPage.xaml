@@ -10,31 +10,29 @@
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	mc:Ignorable="d">
 
-	<ScrollViewer>
-		<Grid RowSpacing="18">
-			<Grid.RowDefinitions>
-				<RowDefinition Height="auto" />
-				<RowDefinition Height="*" />
-			</Grid.RowDefinitions>
 
-			<StackPanel
-				Height="208"
-				VerticalAlignment="Top"
-				Background="{StaticResource BetterBlueVioletLinear}"
-				Orientation="Horizontal"
-				Spacing="12">
-				<c:CoverImage
-					Width="208"
+	<Grid>
+		<c:SongList Grid.Row="1">
+			<c:SongList.Header>
+				<StackPanel
+				Margin="0 0 0 12"
 					Height="208"
-					ByteSource="{x:Bind ViewModel.SelectedPlaylist.Cover, Mode=OneWay}" />
-				<TextBlock
-					VerticalAlignment="Center"
-					Style="{StaticResource TitleTextBlockStyle}"
-					Text="{x:Bind ViewModel.SelectedPlaylist.Name, Mode=OneWay}" />
-			</StackPanel>
-			<c:SongList Grid.Row="1" />
+					VerticalAlignment="Top"
+					Background="{StaticResource BetterBlueVioletLinear}"
+					Orientation="Horizontal"
+					Spacing="12">
+					<c:CoverImage
+						Width="208"
+						Height="208"
+						ByteSource="{x:Bind ViewModel.SelectedPlaylist.Cover, Mode=OneWay}" />
+					<TextBlock
+						VerticalAlignment="Center"
+						Style="{StaticResource TitleTextBlockStyle}"
+						Text="{x:Bind ViewModel.SelectedPlaylist.Name, Mode=OneWay}" />
+				</StackPanel>
+			</c:SongList.Header>
+		</c:SongList>
+	</Grid>
 
-		</Grid>
-	</ScrollViewer>
 
 </Page>

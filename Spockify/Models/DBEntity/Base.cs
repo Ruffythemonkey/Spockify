@@ -34,10 +34,16 @@ namespace Spockify.Models.DBEntity
 		/// <summary>
 		/// trigger PropertyChange Event to all Propertys with [UiPropChange] Attribute
 		/// </summary>
-		public void PropChange() => NotifyUiChanges();
+		public void PropChange(string? name = null) => NotifyUiChanges(name);
 
-		protected void NotifyUiChanges()
+		protected void NotifyUiChanges(string? name = null)
 		{
+			if (name != null)
+			{
+				PropertyChanged?.Invoke(this, new(name));
+				return;
+			}
+
 			foreach (var property in _uiProperties)
 			{
 				PropertyChanged?.Invoke(

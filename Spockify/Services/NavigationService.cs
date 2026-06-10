@@ -113,31 +113,6 @@ namespace Spockify.Services
 			}
 		}
 
-		private void FadeIn()
-		{
-			_frame.Opacity = 0f;
-			var animation = _frame.GetVisualInternal().Compositor.CreateScalarKeyFrameAnimation();
-
-			animation.InsertKeyFrame(0f, 0f);
-			animation.InsertKeyFrame(1f, 1f);
-
-			animation.Duration = TimeSpan.FromMilliseconds(750);
-
-			_frame.GetVisualInternal().StartAnimation("Opacity", animation);
-		}
-		private void FadeOut()
-		{
-			_frame.Opacity = 1f;
-			var animation = _frame.GetVisualInternal().Compositor.CreateScalarKeyFrameAnimation();
-
-			animation.InsertKeyFrame(1f, 1f);
-			animation.InsertKeyFrame(0f, 0f);
-
-			animation.Duration = TimeSpan.FromMilliseconds(750);
-
-			_frame.GetVisualInternal().StartAnimation("Opacity", animation);
-		}
-
 		private void Navigate(string pageName, object? parameter = null)
 		{
 			if (!_pages.TryGetValue(pageName, out var type))
@@ -146,13 +121,13 @@ namespace Spockify.Services
 			if (_frame == null)
 				throw new InvalidOperationException("no frame field, please use init first");
 
-			FadeOut();
+			Helpers.AnimationHelper.FadeOut(_frame);
 			if (!_frame.PageIsActive(pageName))
 			{
 				_frame.Navigate(type);
 				_frame.BackStack.Clear();
 			}
-			FadeIn();
+			Helpers.AnimationHelper.FadeIn(_frame);
 
 			if (_frame.GetPageViewModel() is INavigationAware aware)
 			{

@@ -26,19 +26,33 @@ namespace Spockify.Controls
 
 		private DragAndDropInstanceHelper DragAndDropHelper { get => App.GetService<DragAndDropInstanceHelper>(); }
 
-		private ObservableCollection<SongEntity> SongEntities { get => App.GetService<SongEntityService>().SongEntities; }
+		private SongEntityService SongEntities { get => App.GetService<SongEntityService>(); }
 
-		//// Change Number TextBlock 
-		//private void SongListView_ContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args)
-		//{
-		//	if (args.ItemContainer.ContentTemplateRoot is FrameworkElement root &&
-		//	root.FindName("IndexTextBlock") is TextBlock block)
-		//	{
-		//		var idx = sender.IndexFromContainer(args.ItemContainer);
-		//		if (idx > -1)
-		//			block.Text = (idx + 1).ToString();
-		//	}
-		//}
+
+
+		public bool CanReorder
+		{
+			get { return (bool)GetValue(CanReorderProperty); }
+			set { SetValue(CanReorderProperty, value); }
+		}
+
+		// Using a DependencyProperty as the backing store for CanReorder.  This enables animation, styling, binding, etc...
+		public static readonly DependencyProperty CanReorderProperty =
+			DependencyProperty.Register(nameof(CanReorder), typeof(bool), typeof(SongList), new PropertyMetadata(true));
+
+
+
+		public object Header
+		{
+			get { return (object)GetValue(HeaderProperty); }
+			set { SetValue(HeaderProperty, value); }
+		}
+
+		// Using a DependencyProperty as the backing store for Header.  This enables animation, styling, binding, etc...
+		public static readonly DependencyProperty HeaderProperty =
+			DependencyProperty.Register(nameof(Header), typeof(object), typeof(SongList), new PropertyMetadata(null));
+
+
 
 		private void SongListView_DragItemsStarting(object sender, DragItemsStartingEventArgs e)
 		{
@@ -67,12 +81,7 @@ namespace Spockify.Controls
 			DragAndDropHelper.ReOrderItems = true;
 			if (args.DropResult == Windows.ApplicationModel.DataTransfer.DataPackageOperation.Move)
 			{
-				int x = 0;
-				foreach (var item in SongEntities)
-				{
-					x++;
-					item.Index = x.ToString();
-				}
+				_ = SongEntities.SortAsync();
 			}
 		}
 
@@ -84,14 +93,6 @@ namespace Spockify.Controls
 		public static string IndexString(SongEntity guid)
 		=> App.GetService<SongEntityService>().SongEntities.IndexOf(guid).ToString();
 
-		private void SongListView_ContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args)
-		{
-			//sender.IndexFromContainer(args.)
-			//if (args.Item is SongEntity song && !args.InRecycleQueue)
-			//{
-			//	song.Index = (args.ItemIndex + 1).ToString();
-			//}
-		}
 	}
 }
 

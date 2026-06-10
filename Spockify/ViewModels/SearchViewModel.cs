@@ -24,8 +24,8 @@ namespace Spockify.ViewModels
 
 		private void Search(string? e)
 		{
-			if (SongEntities.Count > 0)
-				SongEntities.Clear();
+			if (SongEntityService.SongEntities.Count > 0)
+				SongEntityService.SongEntities.Clear();
 
 			if (string.IsNullOrWhiteSpace(e))
 			{
@@ -41,7 +41,7 @@ namespace Spockify.ViewModels
 		{
 			foreach (var item in _cacheSongs)
 			{
-				SongEntities.Add(item);
+				SongEntityService.SongEntities.Add(item);
 			}
 		}
 
@@ -61,8 +61,8 @@ namespace Spockify.ViewModels
 					if (data is List<YTMusicRequest> yTs && yTs.Count > 0)
 						foreach (var item in yTs)
 						{
-							SongEntities.Add(item.SongEntity());
-							_cacheSongs.Add(SongEntities.Last());
+							SongEntityService.SongEntities.Add(item.SongEntity());
+							_cacheSongs.Add(SongEntityService.SongEntities.Last());
 						}
 				});
 

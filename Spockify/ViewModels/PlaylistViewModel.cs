@@ -12,11 +12,8 @@ namespace Spockify.ViewModels
 		[ObservableProperty]
 		public partial Playlist SelectedPlaylist { get; set; }
 
-		//public ObservableCollection<SongEntity> YTMusics { get; set; } = [];
-
 		public override void OnNavigatedTo(object? parameter)
 			=> _ = FetchFullPlaylist((parameter as Playlist)!);
-
 
 		private async Task FetchFullPlaylist(Playlist value)
 		{
@@ -26,10 +23,11 @@ namespace Spockify.ViewModels
 				_dispatcher.TryEnqueue(() =>
 				{
 					SelectedPlaylist = playlist;
-					SongEntities.Clear();
+					SongEntityService.SongEntities.Clear();
 					foreach (var item in playlist.SongEntities)
 					{
-						SongEntities.Add(item);
+						SongEntityService.SongEntities.Add(item);
+						//SongEntities.Add(item,()=>{ item.SortOrder = SongEntities.Count; });
 					}
 				});
 			}

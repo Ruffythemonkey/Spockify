@@ -10,6 +10,6 @@
 	mc:Ignorable="d">
 
 	<Grid>
-		<c:SongList />
+		<c:SongList CanReorder="False" />
 	</Grid>
 </Page>

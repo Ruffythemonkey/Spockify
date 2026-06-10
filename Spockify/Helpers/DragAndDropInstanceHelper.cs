@@ -9,7 +9,6 @@ namespace Spockify.Helpers
     {
         public bool ReOrderItems { get; set => SetProperty(ref field, value); } = true;
 
-
 		private void SetProperty<T>(ref T field, T value, Action? onChanged = null, [CallerMemberName] string propertyName = "")
 		{
 			if (!EqualityComparer<T>.Default.Equals(field, value))

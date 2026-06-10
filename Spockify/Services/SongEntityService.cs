@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Spockify.Helpers;
 using Spockify.Models.DBEntity;
 using System;
 using System.Collections.Generic;
@@ -9,38 +10,9 @@ using System.Threading.Tasks;
 
 namespace Spockify.Services
 {
-	public class SongEntityService
+	public class SongEntityService(IDbContextFactory<SpockifyDbContext> dbFactory)
 	{
-		private readonly IDbContextFactory<SpockifyDbContext> dbFactory;
-
-		public SongEntityService(IDbContextFactory<SpockifyDbContext> dbFactory)
-		{
-			this.dbFactory = dbFactory;
-		}
-
-		public ObservableCollection<SongEntity> SongEntities { get; } = [];
-
-		public async Task LoadFromPlaylist(Playlist playlist)
-			=> await LoadFromPlaylist(playlist.Id);
-
-		public async Task LoadFromPlaylist(Guid Id)
-		{
-			try
-			{
-
-				var db = await dbFactory.CreateDbContextAsync();
-				var req = await db.SongEntities
-				.Where(x => x.PlaylistId == Id)
-				.ToListAsync();
-
-				await FillCollection(req);
-			}
-			catch (Exception)
-			{
-
-
-			}
-		}
+		public ObservableListSongEntity SongEntities { get; } = [];
 
 		private async Task ClearCollection()
 		{
@@ -60,6 +32,42 @@ namespace Spockify.Services
 					foreach (var item in songEntities)
 					{
 						SongEntities.Add(item);
+					}
+				});
+			});
+		}
+
+		public async Task SortAsync()
+		{
+			try
+			{
+				var db = await dbFactory.CreateDbContextAsync();
+				await InternalSort();
+
+				db.SongEntities.UpdateRange(SongEntities);
+				await db.SaveChangesAsync();
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		/// <summary>
+		/// Sort the Internal Observable and Send PropChange
+		/// </summary>
+		/// <returns></returns>
+		private async Task InternalSort()
+		{
+			await Task.Run(() =>
+			{
+				App.MainWindow.DispatcherQueue.TryEnqueue(() =>
+				{
+					int x = 0;
+					foreach (var item in SongEntities)
+					{
+						x++;
+						item.SortOrder = x;
+						item.PropChange(nameof(item.SortOrder));
 					}
 				});
 			});

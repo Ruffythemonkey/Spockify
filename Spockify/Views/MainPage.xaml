@@ -9,6 +9,7 @@
 	mc:Ignorable="d">
 
 	<Grid>
-		<TextBlock Text="MainPage" />
+		<TextBlock Text="MainPage" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+
 	</Grid>
 </Page>

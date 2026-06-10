@@ -76,8 +76,16 @@ public class PlaylistService
 	{
 		try
 		{
+
+			song = song.Clone();
 			var db = await dbFactory.CreateDbContextAsync();
+			
+			await db.SongEntities.Where(x => x.PlaylistId == playlist.Id)
+			.ExecuteUpdateAsync(x => x.SetProperty(s => s.SortOrder, s => s.SortOrder + 1));
+
+
 			song.PlaylistId = playlist.Id;
+			song.SortOrder = 1;
 			await db.SongEntities.AddAsync(song);
 			await db.SaveChangesAsync();
 		}
@@ -113,9 +121,8 @@ public class PlaylistService
 			var db = await dbFactory.CreateDbContextAsync();
 
 			return await db.Playlists
-			.Include(x => x.SongEntities)
+			.Include(x => x.SongEntities.OrderBy(x => x.SortOrder))
 			.SingleAsync(x => x == playlist);
-
 		}
 		catch (Exception)
 		{

@@ -12,10 +12,8 @@ namespace Spockify.Models.DBEntity
 	public abstract class SortBase<T> : Base<T> where T : class
 	{
 		// zero based Index for Ui Sorting
+		[UiPropChange]
 		public int SortOrder { get; set; }
-
-		[UiPropChange, NotMapped]
-		public string Index { get; set; } = "";
 
 		// added time
 		public DateTime TimeStamp { get; set; } = DateTime.Now;
