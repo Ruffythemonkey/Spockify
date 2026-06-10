@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Documents;
 using Spockify.Extensions;
 using Spockify.Helpers;
 using Spockify.Models;
@@ -92,6 +93,37 @@ namespace Spockify.Controls
 
 		public static string IndexString(SongEntity guid)
 		=> App.GetService<SongEntityService>().SongEntities.IndexOf(guid).ToString();
+
+		public static string ButifyDateTimeString(DateTime date)
+		{
+			var diff = DateTime.Now - date;
+
+			if (diff.TotalMinutes < 1)
+			{
+				int s = (int)diff.TotalSeconds;
+				return $"vor {s} {(s == 1 ? "Sekunde" : "Sekunden")}";
+			}
+
+			if (diff.TotalHours < 1)
+			{
+				int m = (int)diff.TotalMinutes;
+				return $"vor {m} {(m == 1 ? "Minute" : "Minuten")}";
+			}
+
+			if (diff.TotalDays < 1)
+			{
+				int h = (int)diff.TotalHours;
+				return $"vor {h} {(h == 1 ? "Stunde" : "Stunden")}";
+			}
+
+			if (diff.TotalDays < 30)
+			{
+				int d = (int)diff.TotalDays;
+				return $"vor {d} {(d == 1 ? "Tag" : "Tagen")}";
+			}
+
+			return $"am {date:dd.MM.yyyy}";
+		}
 
 	}
 }

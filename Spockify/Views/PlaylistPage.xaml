@@ -15,8 +15,8 @@
 		<c:SongList Grid.Row="1">
 			<c:SongList.Header>
 				<StackPanel
-				Margin="0 0 0 12"
 					Height="208"
+					Margin="0,0,0,12"
 					VerticalAlignment="Top"
 					Background="{StaticResource BetterBlueVioletLinear}"
 					Orientation="Horizontal"
@@ -25,10 +25,14 @@
 						Width="208"
 						Height="208"
 						ByteSource="{x:Bind ViewModel.SelectedPlaylist.Cover, Mode=OneWay}" />
-					<TextBlock
-						VerticalAlignment="Center"
-						Style="{StaticResource TitleTextBlockStyle}"
-						Text="{x:Bind ViewModel.SelectedPlaylist.Name, Mode=OneWay}" />
+					<StackPanel VerticalAlignment="Center" Spacing="8">
+						<TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{x:Bind ViewModel.SelectedPlaylist.Name, Mode=OneWay}" />
+						<TextBlock
+							Foreground="{StaticResource ControlStrongFillColorDefaultBrush}"
+							Style="{StaticResource BodyLargeTextBlockStyle}"
+							Text="{x:Bind ViewModel.SelectedPlaylist.Description, Mode=OneWay}" />
+					</StackPanel>
+
 				</StackPanel>
 			</c:SongList.Header>
 		</c:SongList>
