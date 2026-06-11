@@ -27,7 +27,6 @@ namespace Spockify.ViewModels
 					foreach (var item in playlist.SongEntities)
 					{
 						SongEntityService.SongEntities.Add(item);
-						//SongEntities.Add(item,()=>{ item.SortOrder = SongEntities.Count; });
 					}
 				});
 			}

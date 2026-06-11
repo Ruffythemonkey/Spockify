@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary
+	x:Class="Spockify.Templates.SongListTemplates"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:a="using:Microsoft.Xaml.Interactivity"
+	xmlns:local="using:Spockify.Templates"
+	xmlns:model="using:Spockify.Models.DBEntity">
+
+	<DataTemplate x:Key="SongListTemplatePlayList" x:DataType="model:SongEntity">
+		<ListViewItem>
+			<a:Interaction.Behaviors>
+				<a:EventTriggerBehavior EventName="PointerEntered">
+					<a:ChangePropertyAction
+						PropertyName="Opacity"
+						TargetObject="{Binding ElementName=IndexTextBlock}"
+						Value="0" />
+					<a:ChangePropertyAction
+						PropertyName="Opacity"
+						TargetObject="{Binding ElementName=PlayIcon}"
+						Value="1" />
+				</a:EventTriggerBehavior>
+				<a:EventTriggerBehavior EventName="PointerExited">
+					<a:ChangePropertyAction
+						PropertyName="Opacity"
+						TargetObject="{Binding ElementName=IndexTextBlock}"
+						Value="1" />
+					<a:ChangePropertyAction
+						PropertyName="Opacity"
+						TargetObject="{Binding ElementName=PlayIcon}"
+						Value="0" />
+				</a:EventTriggerBehavior>
+			</a:Interaction.Behaviors>
+			<Grid ColumnSpacing="12">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="auto" />
+					<ColumnDefinition Width="*" />
+				</Grid.ColumnDefinitions>
+				<Grid>
+					<TextBlock
+						x:Name="IndexTextBlock"
+						VerticalAlignment="Center"
+						Style="{StaticResource BodyLargeStrongTextBlockStyle}"
+						Text="{x:Bind local:SongListTemplates.IntToString(SortOrder), Mode=OneWay}" />
+					<FontIcon
+						x:Name="PlayIcon"
+						Glyph="&#xE768;"
+						Opacity="0" />
+					<Image
+						Width="14"
+						Height="14"
+						Source="/Assets/equilizer.gif"
+						Visibility="Collapsed" />
+				</Grid>
+				<Grid Grid.Column="1" ColumnSpacing="12">
+					<Grid.RowDefinitions>
+						<RowDefinition Height="auto" />
+						<RowDefinition Height="auto" />
+					</Grid.RowDefinitions>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="64" />
+						<ColumnDefinition Width="2*" />
+						<ColumnDefinition Width="80" />
+						<ColumnDefinition Width="*" />
+					</Grid.ColumnDefinitions>
+					<Image
+						Grid.RowSpan="2"
+						Width="64"
+						Height="64"
+						Source="{x:Bind YTMusicRequest.thumbnail}" />
+					<TextBlock
+						Grid.Row="0"
+						Grid.Column="1"
+						Style="{StaticResource BodyLargeTextBlockStyle}"
+						Text="{x:Bind YTMusicRequest.title}" />
+					<TextBlock
+						Grid.Row="1"
+						Grid.Column="1"
+						Text="{x:Bind local:SongListTemplates.AdditionalString(YTMusicRequest.addition)}" />
+					<TextBlock
+						Grid.RowSpan="2"
+						Grid.Column="2"
+						VerticalAlignment="Center"
+						Text="{x:Bind local:SongListTemplates.TimeString(YTMusicRequest.addition)}" />
+					<TextBlock
+						Grid.RowSpan="2"
+						Grid.Column="3"
+						VerticalAlignment="Center"
+						Text="{x:Bind local:SongListTemplates.ButifyDateTimeString(TimeStamp)}" />
+				</Grid>
+
+			</Grid>
+
+		</ListViewItem>
+
+	</DataTemplate>
+
+	<DataTemplate x:Key="SongListTemplateSearch" x:DataType="model:SongEntity">
+		<ListViewItem>
+			<a:Interaction.Behaviors>
+				<a:EventTriggerBehavior EventName="PointerEntered">
+					<a:ChangePropertyAction
+						PropertyName="Opacity"
+						TargetObject="{Binding ElementName=IndexTextBlock}"
+						Value="0" />
+					<a:ChangePropertyAction
+						PropertyName="Opacity"
+						TargetObject="{Binding ElementName=PlayIcon}"
+						Value="1" />
+				</a:EventTriggerBehavior>
+				<a:EventTriggerBehavior EventName="PointerExited">
+					<a:ChangePropertyAction
+						PropertyName="Opacity"
+						TargetObject="{Binding ElementName=IndexTextBlock}"
+						Value="1" />
+					<a:ChangePropertyAction
+						PropertyName="Opacity"
+						TargetObject="{Binding ElementName=PlayIcon}"
+						Value="0" />
+				</a:EventTriggerBehavior>
+			</a:Interaction.Behaviors>
+			<Grid ColumnSpacing="12">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="auto" />
+					<ColumnDefinition Width="*" />
+				</Grid.ColumnDefinitions>
+				<Grid>
+					<TextBlock
+						x:Name="IndexTextBlock"
+						VerticalAlignment="Center"
+						Style="{StaticResource BodyLargeStrongTextBlockStyle}"
+						Text="{x:Bind local:SongListTemplates.IntToString(SortOrder), Mode=OneWay}" />
+					<FontIcon
+						x:Name="PlayIcon"
+						Glyph="&#xE768;"
+						Opacity="0" />
+					<Image
+						Width="14"
+						Height="14"
+						Source="/Assets/equilizer.gif"
+						Visibility="Collapsed" />
+				</Grid>
+				<Grid Grid.Column="1" ColumnSpacing="12">
+					<Grid.RowDefinitions>
+						<RowDefinition Height="auto" />
+						<RowDefinition Height="auto" />
+					</Grid.RowDefinitions>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="64" />
+						<ColumnDefinition Width="2*" />
+						<ColumnDefinition Width="80" />
+						<ColumnDefinition Width="*" />
+					</Grid.ColumnDefinitions>
+					<Image
+						Grid.RowSpan="2"
+						Width="64"
+						Height="64"
+						Source="{x:Bind YTMusicRequest.thumbnail}" />
+					<TextBlock
+						Grid.Row="0"
+						Grid.Column="1"
+						Style="{StaticResource BodyLargeTextBlockStyle}"
+						Text="{x:Bind YTMusicRequest.title}" />
+					<TextBlock
+						Grid.Row="1"
+						Grid.Column="1"
+						Text="{x:Bind local:SongListTemplates.AdditionalString(YTMusicRequest.addition)}" />
+					<TextBlock
+						Grid.RowSpan="2"
+						Grid.Column="2"
+						VerticalAlignment="Center"
+						Text="{x:Bind local:SongListTemplates.TimeString(YTMusicRequest.addition)}" />
+				</Grid>
+			</Grid>
+		</ListViewItem>
+
+	</DataTemplate>
+
+</ResourceDictionary>

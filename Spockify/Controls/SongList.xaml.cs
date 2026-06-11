@@ -31,6 +31,18 @@ namespace Spockify.Controls
 
 
 
+		public bool CompactMode
+		{
+			get { return (bool)GetValue(CompactModeProperty); }
+			set { SetValue(CompactModeProperty, value); }
+		}
+
+		// Using a DependencyProperty as the backing store for CompactMode.  This enables animation, styling, binding, etc...
+		public static readonly DependencyProperty CompactModeProperty =
+			DependencyProperty.Register(nameof(CompactMode), typeof(bool), typeof(SongList), new PropertyMetadata(false));
+
+
+
 		public bool CanReorder
 		{
 			get { return (bool)GetValue(CanReorderProperty); }
@@ -40,8 +52,6 @@ namespace Spockify.Controls
 		// Using a DependencyProperty as the backing store for CanReorder.  This enables animation, styling, binding, etc...
 		public static readonly DependencyProperty CanReorderProperty =
 			DependencyProperty.Register(nameof(CanReorder), typeof(bool), typeof(SongList), new PropertyMetadata(true));
-
-
 
 		public object Header
 		{
