@@ -24,7 +24,7 @@
 		<ListView
 			AllowDrop="True"
 			CanDragItems="True"
-			CanReorderItems="{x:Bind CanReorder}"
+			CanReorderItems="{x:Bind CanReorder, Mode=OneWay}"
 			DragItemsCompleted="SongListView_DragItemsCompleted"
 			DragItemsStarting="SongListView_DragItemsStarting"
 			Header="{x:Bind Header, Mode=OneWay}"

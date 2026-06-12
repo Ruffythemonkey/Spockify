@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Spockify.Extensions;
 using Spockify.Helpers;
@@ -59,7 +60,12 @@ namespace Spockify
 		public App()
 		{
 			InitializeComponent();
-			Host = Microsoft.Extensions.Hosting.Host.CreateDefaultBuilder()
+			Host = Microsoft.Extensions.Hosting.Host
+			.CreateDefaultBuilder()
+			.ConfigureLogging(loggin =>
+			{
+			loggin.AddFilter("Microsoft.EntityFrameworkCore",LogLevel.Warning);
+			})
 		.ConfigureServices((context, services) =>
 		{
 			services.AddSingleton<NavigationService>();
@@ -87,7 +93,10 @@ namespace Spockify
 				var path = LocalDataAppPath.LocalDataFile("Data/spocky.db");
 				options.UseSqlite($"Data source={path}")
 				.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
+				
 			});
+
+		
 
 
 		})

@@ -1,13 +1,17 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
 using System;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Threading.Tasks;
+using Spockify.Extensions;
+using Microsoft.Web.WebView2.Core;
 
 namespace Spockify.ViewModels
 {
-	public partial class PlaylistViewModel(PlaylistService playlistService) : BaseViewModel
+	public partial class PlaylistViewModel() : BaseViewModel
 	{
 		[ObservableProperty]
 		public partial Playlist SelectedPlaylist { get; set; }
@@ -18,18 +22,26 @@ namespace Spockify.ViewModels
 		private async Task FetchFullPlaylist(Playlist value)
 		{
 			_dispatcher.TryEnqueue(() => SelectedPlaylist = value);
-			if (await playlistService.FullPlaylistAsync(value) is Playlist playlist)
+			await SongEntityService.SongEntitiesFromPlaylist(value);
+		}
+
+		public static bool CanReOrder(Playlist? playlist)
+			=> playlist?.Sorting == Enums.SortingEnum.User;
+
+		[RelayCommand]
+		private async Task Sort()
+		{
+			if (SelectedPlaylist is null) return;
+			_dispatcher.TryEnqueue(() =>
 			{
-				_dispatcher.TryEnqueue(() =>
+				 SongEntityService.SongEntities.SortPlaylist(SelectedPlaylist);
+				foreach (var (item, index) in SongEntityService.SongEntities.Select((item, index) => (item, index)))
 				{
-					SelectedPlaylist = playlist;
-					SongEntityService.SongEntities.Clear();
-					foreach (var item in playlist.SongEntities)
-					{
-						SongEntityService.SongEntities.Add(item);
-					}
-				});
-			}
+					item.ItemIndex = index;
+					item.PropChange(nameof(item.ItemIndex));
+				}
+			});
+			await PlaylistService.UpdatePlaylistAsync(SelectedPlaylist);
 		}
 	}
 

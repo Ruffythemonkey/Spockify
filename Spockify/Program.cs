@@ -35,7 +35,7 @@ public class Program
 		bool isRedirect = false;
 		AppActivationArguments args = AppInstance.GetCurrent().GetActivatedEventArgs();
 		ExtendedActivationKind kind = args.Kind;
-		AppInstance keyInstance = AppInstance.FindOrRegisterForKey("yijcH5Z9o*OQ!N");
+		AppInstance keyInstance = AppInstance.FindOrRegisterForKey("yijcH5Z9o*OQ!NSpockify");
 
 		if (keyInstance.IsCurrent)
 		{

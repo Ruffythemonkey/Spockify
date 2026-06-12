@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Spockify.Enums;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -21,6 +22,9 @@ namespace Spockify.Models.DBEntity
 		public Guid LastPlayedSong { get; set; }
 		
 		public List<SongEntity> SongEntities { get; set; } = new();
+
+		[UiPropChange]
+		public SortingEnum Sorting { get; set; } = SortingEnum.User;
 	
 	}
 }

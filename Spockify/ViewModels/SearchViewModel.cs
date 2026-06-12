@@ -51,6 +51,8 @@ namespace Spockify.ViewModels
 			_searchTokenSource = new();
 			try
 			{
+
+				await Task.Delay(250, _searchTokenSource.Token);
 				var _searchEngine = new nodeprovider.Helpers.NodeProcess();
 				var req = await _searchEngine.Console($"searchscriptv2.js \"{e}\"", _searchTokenSource.Token);
 
@@ -59,9 +61,10 @@ namespace Spockify.ViewModels
 				_dispatcher.TryEnqueue(() =>
 				{
 					if (data is List<YTMusicRequest> yTs && yTs.Count > 0)
-						foreach (var item in yTs)
+						foreach (var (item, index) in yTs.Select((item, index) => (item, index + 1)))
 						{
-							SongEntityService.SongEntities.Add(item.SongEntity());
+
+							SongEntityService.SongEntities.Add(item.SongEntity(index));
 							_cacheSongs.Add(SongEntityService.SongEntities.Last());
 						}
 				});

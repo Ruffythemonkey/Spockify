@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.WinUI;
 using Microsoft.EntityFrameworkCore;
+using Spockify.Extensions;
 using Spockify.Models.DBEntity;
 using System;
 using System.Collections.Generic;
@@ -72,12 +73,12 @@ public class PlaylistService
 		}
 	}
 
-	public async Task AddSong(Playlist playlist, SongEntity song)
+	public async Task AddSong(Playlist playlist, SongEntity entityBase)
 	{
 		try
 		{
 
-			song = song.Clone();
+			var song = entityBase.Clone();
 			var db = await dbFactory.CreateDbContextAsync();
 			
 			await db.SongEntities.Where(x => x.PlaylistId == playlist.Id)
@@ -112,22 +113,6 @@ public class PlaylistService
 		{
 		}
 		finally { }
-	}
-
-	public async Task<Playlist?> FullPlaylistAsync(Playlist playlist)
-	{
-		try
-		{
-			var db = await dbFactory.CreateDbContextAsync();
-
-			return await db.Playlists
-			.Include(x => x.SongEntities.OrderBy(x => x.SortOrder))
-			.SingleAsync(x => x == playlist);
-		}
-		catch (Exception)
-		{
-			return null;
-		}
 	}
 
 	public async Task DeleteAsync(Playlist playlist)

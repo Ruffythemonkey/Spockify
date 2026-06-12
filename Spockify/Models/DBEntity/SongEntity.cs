@@ -11,6 +11,6 @@ namespace Spockify.Models.DBEntity
 		{ }
 
 		public SongEntity(YTMusicRequest yTMusic)
-		=> YTMusicRequest = yTMusic;
+			=> YTMusicRequest = yTMusic;
 	}
 }

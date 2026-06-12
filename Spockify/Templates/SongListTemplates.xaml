@@ -41,7 +41,7 @@
 						x:Name="IndexTextBlock"
 						VerticalAlignment="Center"
 						Style="{StaticResource BodyLargeStrongTextBlockStyle}"
-						Text="{x:Bind local:SongListTemplates.IntToString(SortOrder), Mode=OneWay}" />
+						Text="{x:Bind local:SongListTemplates.IntToString(ItemIndex), Mode=OneWay}" />
 					<FontIcon
 						x:Name="PlayIcon"
 						Glyph="&#xE768;"
@@ -129,7 +129,7 @@
 						x:Name="IndexTextBlock"
 						VerticalAlignment="Center"
 						Style="{StaticResource BodyLargeStrongTextBlockStyle}"
-						Text="{x:Bind local:SongListTemplates.IntToString(SortOrder), Mode=OneWay}" />
+						Text="{x:Bind local:SongListTemplates.IntToString(ItemIndex), Mode=OneWay}" />
 					<FontIcon
 						x:Name="PlayIcon"
 						Glyph="&#xE768;"

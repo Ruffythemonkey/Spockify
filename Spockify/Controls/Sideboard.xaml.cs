@@ -119,7 +119,7 @@ public sealed partial class Sideboard : UserControl
 
 	private void ListViewItem_DragEnter(object sender, DragEventArgs e)
 	{
-		e.AcceptedOperation = Windows.ApplicationModel.DataTransfer.DataPackageOperation.Link;
+		e.AcceptedOperation = DataPackageOperation.Link;
 
 	}
 }

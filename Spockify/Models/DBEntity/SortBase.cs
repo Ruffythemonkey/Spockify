@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Spockify.Models.DBEntity
 {
@@ -8,11 +9,21 @@ namespace Spockify.Models.DBEntity
 	/// <typeparam name="T"></typeparam>
 	public abstract class SortBase<T> : Base<T> where T : class
 	{
-		// zero based Index for Ui Sorting
+		/// <summary>
+		/// zero based Index for Ui Sorting for User Sorting see Playlist Sorting
+		/// </summary>
 		[UiPropChange]
 		public int SortOrder { get; set; }
 
-		// added time
+		/// <summary>
+		/// For Ui Number displaying
+		/// </summary>
+		[UiPropChange, NotMapped]
+		public int ItemIndex { get; set; }
+
+		/// <summary>
+		/// added time
+		/// </summary>
 		public DateTime TimeStamp { get; set; } = DateTime.Now;
 	}
 }

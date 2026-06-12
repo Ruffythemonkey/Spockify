@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Spockify.Extensions;
 using Spockify.Helpers;
 using Spockify.Models.DBEntity;
 using System;
@@ -52,6 +53,34 @@ namespace Spockify.Services
 			}
 		}
 
+		public async Task SongEntitiesFromPlaylist(Playlist playlist)
+		{
+			try
+			{
+				var db = await dbFactory.CreateDbContextAsync();
+				//Load from db
+				var req = await db.SongEntities
+				.Where(x => x.PlaylistId == playlist.Id).ToListAsync();
+
+				//Sort
+				req = req.SortPlaylist(playlist).ToList();
+
+				App.MainWindow.DispatcherQueue.TryEnqueue(() =>
+				{
+					SongEntities.Clear();
+					foreach (var (item, index) in req.Select((item, index) => (item, index + 1)))
+					{
+						item.ItemIndex = index;
+						SongEntities.Add(item);
+					}
+				});
+			}
+			catch (Exception)
+			{
+
+			}
+		}
+
 		/// <summary>
 		/// Sort the Internal Observable and Send PropChange
 		/// </summary>
@@ -62,12 +91,11 @@ namespace Spockify.Services
 			{
 				App.MainWindow.DispatcherQueue.TryEnqueue(() =>
 				{
-					int x = 0;
-					foreach (var item in SongEntities)
+					foreach (var (item, index) in SongEntities.Select((item, index) => (item, index + 1)))
 					{
-						x++;
-						item.SortOrder = x;
-						item.PropChange(nameof(item.SortOrder));
+						item.SortOrder = index;
+						item.ItemIndex = index;
+						item.PropChange();
 					}
 				});
 			});

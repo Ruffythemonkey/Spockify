@@ -12,28 +12,48 @@
 
 
 	<Grid>
-		<c:SongList Grid.Row="1">
+		<c:SongList CanReorder="{x:Bind m:PlaylistViewModel.CanReOrder(ViewModel.SelectedPlaylist), Mode=OneWay}">
 			<c:SongList.Header>
-				<StackPanel
-					Height="208"
-					Margin="0,0,0,12"
-					VerticalAlignment="Top"
-					Background="{StaticResource BetterBlueVioletLinear}"
-					Orientation="Horizontal"
-					Spacing="12">
-					<c:CoverImage
-						Width="208"
+				<Grid>
+					<Grid.RowDefinitions>
+						<RowDefinition Height="auto" />
+						<RowDefinition Height="auto" />
+					</Grid.RowDefinitions>
+					<!--#region HeaderKopf-->
+					<StackPanel
 						Height="208"
-						ByteSource="{x:Bind ViewModel.SelectedPlaylist.Cover, Mode=OneWay}" />
-					<StackPanel VerticalAlignment="Center" Spacing="8">
-						<TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{x:Bind ViewModel.SelectedPlaylist.Name, Mode=OneWay}" />
-						<TextBlock
-							Foreground="{StaticResource ControlStrongFillColorDefaultBrush}"
-							Style="{StaticResource BodyLargeTextBlockStyle}"
-							Text="{x:Bind ViewModel.SelectedPlaylist.Description, Mode=OneWay}" />
+						Margin="0,0,0,12"
+						VerticalAlignment="Top"
+						Background="{StaticResource BetterBlueVioletLinear}"
+						Orientation="Horizontal"
+						Spacing="12">
+						<c:CoverImage
+							Width="208"
+							Height="208"
+							ByteSource="{x:Bind ViewModel.SelectedPlaylist.Cover, Mode=OneWay}" />
+						<StackPanel VerticalAlignment="Center" Spacing="8">
+							<TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{x:Bind ViewModel.SelectedPlaylist.Name, Mode=OneWay}" />
+							<TextBlock
+								Foreground="{StaticResource ControlStrongFillColorDefaultBrush}"
+								Style="{StaticResource BodyLargeTextBlockStyle}"
+								Text="{x:Bind ViewModel.SelectedPlaylist.Description, Mode=OneWay}" />
+						</StackPanel>
 					</StackPanel>
+					<!--#endregion-->
+					<Button
+						Grid.Row="0"
+						Margin="0,0,32,32"
+						HorizontalAlignment="Right"
+						VerticalAlignment="Bottom"
+						Background="Transparent"
+						BorderThickness="0">
+						<StackPanel Orientation="Horizontal" Spacing="8">
+							<TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Sorting" />
+							<FontIcon Glyph="&#xE71D;" />
 
-				</StackPanel>
+						</StackPanel>
+					</Button>
+				</Grid>
 			</c:SongList.Header>
 		</c:SongList>
 	</Grid>
