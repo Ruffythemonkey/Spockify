@@ -5,14 +5,16 @@
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 	xmlns:c="using:Spockify.Controls"
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:i="using:Microsoft.Xaml.Interactivity"
 	xmlns:local="using:Spockify.Views"
 	xmlns:m="using:Spockify.ViewModels"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:ui="using:CommunityToolkit.WinUI"
 	mc:Ignorable="d">
 
 
 	<Grid>
-		<c:SongList CanReorder="{x:Bind m:PlaylistViewModel.CanReOrder(ViewModel.SelectedPlaylist), Mode=OneWay}">
+		<c:SongList CanReorder="{x:Bind m:PlaylistViewModel.CanReOrder(ViewModel.SelectedPlaylist.Sorting), Mode=OneWay}">
 			<c:SongList.Header>
 				<Grid>
 					<Grid.RowDefinitions>
@@ -50,8 +52,22 @@
 						<StackPanel Orientation="Horizontal" Spacing="8">
 							<TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Sorting" />
 							<FontIcon Glyph="&#xE71D;" />
-
 						</StackPanel>
+						<Button.Flyout>
+							<Flyout>
+								<ListView
+									xmlns:enum="using:Spockify.Enums"
+									ItemsSource="{ui:EnumValues Type=enum:SortingEnum}"
+									SelectedItem="{x:Bind ViewModel.SelectedPlaylist.Sorting, Mode=TwoWay}">
+									<!--<i:Interaction.Behaviors>
+										<i:EventTriggerBehavior EventName="ItemClick">
+											<i:InvokeCommandAction Command="{x:Bind ViewModel.SortCommand}" CommandParameter="{x:Bind}" />
+										</i:EventTriggerBehavior>
+									</i:Interaction.Behaviors>-->
+								</ListView>
+
+							</Flyout>
+						</Button.Flyout>
 					</Button>
 				</Grid>
 			</c:SongList.Header>

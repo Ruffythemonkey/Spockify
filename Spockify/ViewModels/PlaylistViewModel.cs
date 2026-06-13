@@ -25,8 +25,8 @@ namespace Spockify.ViewModels
 			await SongEntityService.SongEntitiesFromPlaylist(value);
 		}
 
-		public static bool CanReOrder(Playlist? playlist)
-			=> playlist?.Sorting == Enums.SortingEnum.User;
+		public static bool CanReOrder(Enums.SortingEnum e)
+			=> e == Enums.SortingEnum.User;
 
 		[RelayCommand]
 		private async Task Sort()

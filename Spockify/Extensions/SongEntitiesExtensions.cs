@@ -22,6 +22,7 @@ namespace Spockify.Extensions
 			return playlist.Sorting switch
 			{
 				SortingEnum.User => entities.OrderBy(x => x.SortOrder),
+
 				SortingEnum.Title => entities.OrderBy(x => x.YTMusicRequest.title),
 				SortingEnum.Added => entities.OrderBy(x => x.TimeStamp),
 				SortingEnum.Artist => entities.OrderBy(x => x.YTMusicRequest.addition.First()),

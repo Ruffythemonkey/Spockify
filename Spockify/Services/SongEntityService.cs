@@ -63,16 +63,17 @@ namespace Spockify.Services
 				.Where(x => x.PlaylistId == playlist.Id).ToListAsync();
 
 				//Sort
-				req = req.SortPlaylist(playlist).ToList();
+				//req = req.SortPlaylist(playlist).ToList();
 
 				App.MainWindow.DispatcherQueue.TryEnqueue(() =>
 				{
-					SongEntities.Clear();
-					foreach (var (item, index) in req.Select((item, index) => (item, index + 1)))
-					{
-						item.ItemIndex = index;
-						SongEntities.Add(item);
-					}
+					Helpers.SortSongEntitiesHelper.SortSongEntities(playlist, req);
+					//SongEntities.Clear();
+					//foreach (var (item, index) in req.Select((item, index) => (item, index + 1)))
+					//{
+					//	item.ItemIndex = index;
+					//	SongEntities.Add(item);
+					//}
 				});
 			}
 			catch (Exception)

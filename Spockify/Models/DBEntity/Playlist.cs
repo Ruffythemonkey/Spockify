@@ -24,7 +24,9 @@ namespace Spockify.Models.DBEntity
 		public List<SongEntity> SongEntities { get; set; } = new();
 
 		[UiPropChange]
-		public SortingEnum Sorting { get; set; } = SortingEnum.User;
+		public SortingEnum Sorting { get; set 
+		=> SetProperty(ref field, value,
+		() => Helpers.SortSongEntitiesHelper.SortSongEntities(this)); } = SortingEnum.User;
 	
 	}
 }
