@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace Spockify.Models.DBEntity
@@ -62,7 +63,22 @@ namespace Spockify.Models.DBEntity
 		{
 			return HashCode.Combine(Id);
 		}
+
+		public void SetProperty<F>(ref F field, F value, Action? action = null, [CallerMemberName] string propertyName = "")
+		{
+			if (!EqualityComparer<F>.Default.Equals(field, value))
+			{
+				field = value;
+				action?.Invoke();
+				if (_uiProperties.Contains(propertyName))
+				{
+					PropChange(propertyName);
+				}
+			}
+		}
 	}
+
+
 
 	[AttributeUsage(AttributeTargets.Property)]
 	public class UiPropChange : Attribute
