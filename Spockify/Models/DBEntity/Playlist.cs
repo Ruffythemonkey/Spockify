@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using CommunityToolkit.WinUI.Collections;
+using Microsoft.EntityFrameworkCore;
 using Spockify.Enums;
 using System;
 using System.Collections.Generic;
@@ -23,10 +24,15 @@ namespace Spockify.Models.DBEntity
 		
 		public List<SongEntity> SongEntities { get; set; } = new();
 
-		[UiPropChange]
-		public SortingEnum Sorting { get; set 
-		=> SetProperty(ref field, value,
-		() => Helpers.SortSongEntitiesHelper.SortSongEntities(this)); } = SortingEnum.User;
+		/// <summary>
+		/// This is for sorting
+		/// </summary>
+		public SortingEnum Sorting { get; set; } = SortingEnum.User;
+
+		/// <summary>
+		/// This is for Sorting
+		/// </summary>
+		public SortDirection SortDirection { get; set; } = SortDirection.Descending;
 	
 	}
 }

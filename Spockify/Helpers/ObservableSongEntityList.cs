@@ -6,7 +6,13 @@ using System.Collections.ObjectModel;
 namespace Spockify.Helpers
 {
 	public class ObservableListSongEntity : ObservableCollection<SongEntity>
-	{ 
+	{
+
+		public void BaseAdd(SongEntity entity)
+		=> base.Add(entity);
+
+		public void BaseRemove(SongEntity entity)
+		=> base.Remove(entity);
 
 		public void AddRange(IEnumerable<SongEntity> entities)
 		{

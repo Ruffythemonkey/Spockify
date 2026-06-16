@@ -95,6 +95,22 @@ public class PlaylistService
 		}
 	}
 
+	public async Task UpdateSortOrder(Playlist playlist){
+		try
+		{
+			var db = await dbFactory.CreateDbContextAsync();
+			var obj = await db.Playlists.AsTracking().SingleAsync(x=> x.Id == playlist.Id);
+			obj.Sorting = playlist.Sorting;
+			obj.SortDirection = playlist.SortDirection;
+			await db.SaveChangesAsync();
+		}
+		catch (Exception)
+		{
+
+			throw;
+		}
+	}
+
 	public async Task UpdatePlaylistAsync(Playlist playlist)
 	{
 		try

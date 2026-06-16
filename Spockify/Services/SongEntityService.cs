@@ -1,11 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Spockify.Extensions;
 using Spockify.Helpers;
 using Spockify.Models.DBEntity;
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Collections.Specialized;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -53,32 +50,18 @@ namespace Spockify.Services
 			}
 		}
 
-		public async Task SongEntitiesFromPlaylist(Playlist playlist)
+		public async Task<List<SongEntity>> SongEntitiesFromPlaylist(Playlist playlist)
 		{
 			try
 			{
 				var db = await dbFactory.CreateDbContextAsync();
 				//Load from db
-				var req = await db.SongEntities
+				return await db.SongEntities
 				.Where(x => x.PlaylistId == playlist.Id).ToListAsync();
-
-				//Sort
-				//req = req.SortPlaylist(playlist).ToList();
-
-				App.MainWindow.DispatcherQueue.TryEnqueue(() =>
-				{
-					Helpers.SortSongEntitiesHelper.SortSongEntities(playlist, req);
-					//SongEntities.Clear();
-					//foreach (var (item, index) in req.Select((item, index) => (item, index + 1)))
-					//{
-					//	item.ItemIndex = index;
-					//	SongEntities.Add(item);
-					//}
-				});
 			}
 			catch (Exception)
 			{
-
+				return Enumerable.Empty<SongEntity>().ToList();
 			}
 		}
 

@@ -4,23 +4,34 @@
 	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 	xmlns:c="using:Spockify.Controls"
+	xmlns:converters="using:Spockify.Converters"
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:h="using:Spockify.Helpers"
 	xmlns:i="using:Microsoft.Xaml.Interactivity"
 	xmlns:local="using:Spockify.Views"
 	xmlns:m="using:Spockify.ViewModels"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	xmlns:ui="using:CommunityToolkit.WinUI"
+	x:Name="hans"
 	mc:Ignorable="d">
 
+	<Page.Resources>
+		<h:BindingProxy x:Key="vm" Data="{x:Bind ViewModel.SelecetedPlaylist, Mode=OneWay}" />
+		<converters:AscendingDescendingIconConverter x:Key="IconConverter" />
+		<converters:BoolVisibiltyConverter x:Key="BoolVisbilityConverter" />
+	</Page.Resources>
 
 	<Grid>
-		<c:SongList CanReorder="{x:Bind m:PlaylistViewModel.CanReOrder(ViewModel.SelectedPlaylist.Sorting), Mode=OneWay}">
-			<c:SongList.Header>
+		<ListView
+			x:Name="MainListView"
+			AllowDrop="True"
+			CanDragItems="True"
+			CanReorderItems="True"
+			DragItemsCompleted="ListView_DragItemsCompleted"
+			ItemTemplate="{StaticResource SongListTemplatePlayList}"
+			ItemsSource="{x:Bind ViewModel.SongEntities, Mode=OneWay}">
+			<ListView.Header>
 				<Grid>
-					<Grid.RowDefinitions>
-						<RowDefinition Height="auto" />
-						<RowDefinition Height="auto" />
-					</Grid.RowDefinitions>
 					<!--#region HeaderKopf-->
 					<StackPanel
 						Height="208"
@@ -32,16 +43,18 @@
 						<c:CoverImage
 							Width="208"
 							Height="208"
-							ByteSource="{x:Bind ViewModel.SelectedPlaylist.Cover, Mode=OneWay}" />
+							ByteSource="{x:Bind ViewModel.SelecetedPlaylist.Cover, Mode=OneWay}" />
 						<StackPanel VerticalAlignment="Center" Spacing="8">
-							<TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{x:Bind ViewModel.SelectedPlaylist.Name, Mode=OneWay}" />
+							<TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{x:Bind ViewModel.SelecetedPlaylist.Name, Mode=OneWay}" />
 							<TextBlock
 								Foreground="{StaticResource ControlStrongFillColorDefaultBrush}"
 								Style="{StaticResource BodyLargeTextBlockStyle}"
-								Text="{x:Bind ViewModel.SelectedPlaylist.Description, Mode=OneWay}" />
+								Text="{x:Bind ViewModel.SelecetedPlaylist.Description, Mode=OneWay}" />
 						</StackPanel>
 					</StackPanel>
 					<!--#endregion-->
+
+					<!--#region Sortbutton-->
 					<Button
 						Grid.Row="0"
 						Margin="0,0,32,32"
@@ -54,24 +67,38 @@
 							<FontIcon Glyph="&#xE71D;" />
 						</StackPanel>
 						<Button.Flyout>
-							<Flyout>
+							<Flyout Placement="Bottom">
 								<ListView
-									xmlns:enum="using:Spockify.Enums"
-									ItemsSource="{ui:EnumValues Type=enum:SortingEnum}"
-									SelectedItem="{x:Bind ViewModel.SelectedPlaylist.Sorting, Mode=TwoWay}">
-									<!--<i:Interaction.Behaviors>
-										<i:EventTriggerBehavior EventName="ItemClick">
-											<i:InvokeCommandAction Command="{x:Bind ViewModel.SortCommand}" CommandParameter="{x:Bind}" />
-										</i:EventTriggerBehavior>
-									</i:Interaction.Behaviors>-->
+									xmlns:Item="using:Spockify.Enums"
+									IsItemClickEnabled="True"
+									ItemClick="ListView_ItemClick"
+									ItemsSource="{ui:EnumValues Type=Item:SortingEnum}"
+									SelectedItem="{x:Bind ViewModel.SelecetedPlaylist.Sorting, Mode=OneWay}">
+									<ListView.ItemTemplate>
+										<DataTemplate x:DataType="Item:SortingEnum">
+											<ListViewItem x:Name="lvi">
+												<Grid ColumnSpacing="8">
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition Width="20" />
+														<ColumnDefinition Width="auto" />
+													</Grid.ColumnDefinitions>
+													<FontIcon
+														Foreground="Green"
+														Glyph="{Binding Source={StaticResource vm}, Path=Data.SortDirection, Mode=OneWay, Converter={StaticResource IconConverter}}"
+														Visibility="{Binding ElementName=lvi, Path=IsSelected, Mode=OneWay, Converter={StaticResource BoolVisbilityConverter}}" />
+													<TextBlock Grid.Column="1" Text="{x:Bind}" />
+												</Grid>
+											</ListViewItem>
+										</DataTemplate>
+									</ListView.ItemTemplate>
 								</ListView>
-
 							</Flyout>
 						</Button.Flyout>
 					</Button>
+					<!--#endregion-->
 				</Grid>
-			</c:SongList.Header>
-		</c:SongList>
+			</ListView.Header>
+		</ListView>
 	</Grid>
 
 

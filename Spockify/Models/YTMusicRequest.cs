@@ -1,17 +1,14 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
+﻿using System;
 
 namespace Spockify.Models
 {
-	[Owned]
 	public class YTMusicRequest
 	{
 
 		/// <summary>
 		/// adttional information last count is track length
 		/// </summary>
-		public List<string> addition { get; set; } = null!;
+		public string addition { get; set; } = null!;
 		/// <summary>
 		/// Tracktitle
 		/// </summary>
@@ -26,6 +23,11 @@ namespace Spockify.Models
 		/// Image Cover url
 		/// </summary>
 		public string thumbnail { get; set; } = null!;
+
+		/// <summary>
+		/// Songlenght
+		/// </summary>
+		public string playtime { get; set; } = null!;
 
 		public override bool Equals(object? obj)
 		{

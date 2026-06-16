@@ -61,7 +61,17 @@ async function main() {
                     ?.musicResponsiveListItemFlexColumnRenderer
                     ?.text?.runs
                     ?.map(x => x.text)
-                    .filter(x => x !== " • ");
+                    .filter(x => x !== " • ")
+                    .slice(0, -1)
+                    .join("");
+
+            const playtime =
+                renderer.flexColumns?.[1]
+                    ?.musicResponsiveListItemFlexColumnRenderer
+                    ?.text?.runs
+                    ?.map(x => x.text)
+                    .filter(x => x !== " • ")
+                    .at(-1);  
 
             const thumbnail =
                 renderer.thumbnail
@@ -70,6 +80,7 @@ async function main() {
                     ?.thumbnails?.pop()?.url;
 
             songs.push({
+                playtime,
                 addition,
                 title,
                 videoId,

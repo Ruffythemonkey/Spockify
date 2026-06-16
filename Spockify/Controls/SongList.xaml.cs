@@ -76,7 +76,7 @@ namespace Spockify.Controls
 					// Why use request.YTMusicRequest.SongEntity()
 					// creates new SongEntity, Song is completeley, not bounded an Playlist
 					// Thats fixed logic bugs
-					var str = JsonSerializer.Serialize(request.YTMusicRequest.SongEntity());
+					var str = JsonSerializer.Serialize(request);
 					e.Data.SetText(str);
 				}
 
