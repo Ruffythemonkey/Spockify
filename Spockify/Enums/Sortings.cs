@@ -4,11 +4,17 @@ using System.Text;
 
 namespace Spockify.Enums
 {
-	public enum SortingEnum
+	public enum Sortings
 	{
 		User,
 		Artist,
 		Title,
 		Added
+	}
+
+	public enum SortDirection
+	{
+		Ascending,
+		Descending
 	}
 }

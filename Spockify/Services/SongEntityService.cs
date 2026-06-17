@@ -50,6 +50,13 @@ namespace Spockify.Services
 			}
 		}
 
+		public async Task UpdateSortOrder(IList<SongEntity> entities)
+		{
+			var db = await dbFactory.CreateDbContextAsync();
+			db.SongEntities.UpdateRange(entities);
+			await db.SaveChangesAsync();
+		}
+
 		public async Task<List<SongEntity>> SongEntitiesFromPlaylist(Playlist playlist)
 		{
 			try
@@ -79,7 +86,7 @@ namespace Spockify.Services
 					{
 						item.SortOrder = index;
 						item.ItemIndex = index;
-						item.PropChange();
+						//item.PropChange();
 					}
 				});
 			});

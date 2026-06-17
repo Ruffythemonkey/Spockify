@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace Spockify.Models.DBEntity
 {
-	public class SongEntity : SortBase<SongEntity>
+	public class SongEntity : SongEntityUiBase<SongEntity>
 	{
 		public Guid PlaylistId { get; set; }
 		public Playlist Playlist { get; set; } = null!;

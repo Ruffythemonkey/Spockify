@@ -28,6 +28,8 @@ public sealed partial class EditPlaylistContentControl : Page, INotifyPropertyCh
 	// clone from a db Playlist
 	private readonly Playlist _playlist;
 
+	private readonly Playlist _binPlaylist;
+
 	private async Task PlaylistNameDuplicatesCorrection()
 	{
 		var names = await App.GetService<IDbContextFactory<SpockifyDbContext>>().CreateDbContext()
@@ -49,7 +51,8 @@ public sealed partial class EditPlaylistContentControl : Page, INotifyPropertyCh
 
 	public EditPlaylistContentControl(Playlist playlist)
 	{
-		_playlist = playlist;
+		_binPlaylist = playlist;
+		_playlist = playlist.DeepClone(); //new(){ Cover = playlist.Cover,Name = playlist.Name,Description = playlist.Description};
 		ImageIcon = _playlist.Cover is null ? Visibility.Visible : Visibility.Collapsed;
 		InitializeComponent();
 	}
@@ -61,6 +64,12 @@ public sealed partial class EditPlaylistContentControl : Page, INotifyPropertyCh
 		var service = App.GetService<PlaylistService>();
 		await PlaylistNameDuplicatesCorrection();
 		await service.UpdatePlaylistAsync(_playlist);
+		App.MainWindow.DispatcherQueue.TryEnqueue(() => 
+		{
+			_binPlaylist.Name = _playlist.Name;
+			_binPlaylist.Description = _playlist.Description;
+			_binPlaylist.Cover = _playlist.Cover;
+		});
 	}
 
 	public ContentDialog ContentDialog

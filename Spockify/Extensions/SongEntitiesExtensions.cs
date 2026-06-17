@@ -2,34 +2,33 @@
 using System.Collections.Generic;
 using System.Linq;
 using Spockify.Enums;
-using CommunityToolkit.WinUI.Collections;
 using System.Collections.ObjectModel;
 
 namespace Spockify.Extensions
 {
 	public static class SongEntitiesExtensions
 	{
-		public static void SongOrder(this ObservableCollection<SongEntity> view, SortDirection direction, SortingEnum sorting)
+		public static void SongOrder(this ObservableCollection<SongEntity> view, SortDirection direction, Sortings sorting)
 		{
 			var queryList = (view as IEnumerable<SongEntity>).SongOrder(direction, sorting);
 			view.ClearAndAddRange(queryList);
 		}
 
-		public static List<SongEntity> SongOrder(this IEnumerable<SongEntity> view, SortDirection direction, SortingEnum sorting)
+		public static List<SongEntity> SongOrder(this IEnumerable<SongEntity> view, SortDirection direction, Sortings sorting)
 		{
 
 			IOrderedEnumerable<SongEntity> query = sorting switch
 			{
-				SortingEnum.User => direction == SortDirection.Descending
+				Sortings.User => direction == SortDirection.Descending
 				? view.OrderByDescending(x => x.SortOrder)
 				: view.OrderBy(x => x.SortOrder),
-				SortingEnum.Added => direction == SortDirection.Descending
+				Sortings.Added => direction == SortDirection.Descending
 				? view.OrderByDescending(x => x.TimeStamp)
 				: view.OrderBy(x => x.TimeStamp),
-				SortingEnum.Artist => direction == SortDirection.Descending
+				Sortings.Artist => direction == SortDirection.Descending
 				? view.OrderByDescending(x => x.Additional)
 				: view.OrderBy(x => x.Additional),
-				SortingEnum.Title => direction == SortDirection.Descending
+				Sortings.Title => direction == SortDirection.Descending
 				? view.OrderByDescending(x => x.Title)
 				: view.OrderBy(x => x.Title),
 				_ => view.OrderBy(x => x.SortOrder)
@@ -73,7 +72,7 @@ namespace Spockify.Extensions
 			for (int i = entities.Count - 1; i >= 0; i--)
 			{
 				entities[i].ItemIndex = i + 1;
-				entities[i].PropChange(nameof(SongEntity.ItemIndex));
+				//entities[i].PropChange(nameof(SongEntity.ItemIndex));
 			}
 		}
 
@@ -82,7 +81,7 @@ namespace Spockify.Extensions
 			for (int i = 0; i < entities.Count; i++)
 			{
 				entities[i].ItemIndex = i + 1;
-				entities[i].PropChange(nameof(SongEntity.ItemIndex));
+				//entities[i].PropChange(nameof(SongEntity.ItemIndex));
 			}
 		}
 

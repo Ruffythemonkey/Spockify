@@ -1,5 +1,6 @@
-﻿using CommunityToolkit.WinUI.Collections;
+﻿
 using Microsoft.UI.Xaml.Data;
+using Spockify.Enums;
 using System;
 
 namespace Spockify.Converters

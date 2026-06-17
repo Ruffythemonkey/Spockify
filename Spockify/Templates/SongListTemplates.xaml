@@ -8,7 +8,7 @@
 	xmlns:model="using:Spockify.Models.DBEntity">
 
 	<DataTemplate x:Key="SongListTemplatePlayList" x:DataType="model:SongEntity">
-		<ListViewItem>
+		<ListViewItem Padding="12">
 			<a:Interaction.Behaviors>
 				<a:EventTriggerBehavior EventName="PointerEntered">
 					<a:ChangePropertyAction
@@ -45,7 +45,7 @@
 					<FontIcon
 						x:Name="PlayIcon"
 						Glyph="&#xE768;"
-						Opacity="0" />
+						Opacity="0" Tapped="PlayIcon_Tapped"/>
 					<Image
 						Width="14"
 						Height="14"

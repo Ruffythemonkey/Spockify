@@ -12,7 +12,6 @@
 	xmlns:m="using:Spockify.ViewModels"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	xmlns:ui="using:CommunityToolkit.WinUI"
-	x:Name="hans"
 	mc:Ignorable="d">
 
 	<Page.Resources>
@@ -26,8 +25,9 @@
 			x:Name="MainListView"
 			AllowDrop="True"
 			CanDragItems="True"
-			CanReorderItems="True"
+			CanReorderItems="{x:Bind m:PlaylistViewModel.CanReOrder(ViewModel.SelecetedPlaylist.Sorting), Mode=OneWay}"
 			DragItemsCompleted="ListView_DragItemsCompleted"
+			DragItemsStarting="MainListView_DragItemsStarting"
 			ItemTemplate="{StaticResource SongListTemplatePlayList}"
 			ItemsSource="{x:Bind ViewModel.SongEntities, Mode=OneWay}">
 			<ListView.Header>
@@ -72,10 +72,10 @@
 									xmlns:Item="using:Spockify.Enums"
 									IsItemClickEnabled="True"
 									ItemClick="ListView_ItemClick"
-									ItemsSource="{ui:EnumValues Type=Item:SortingEnum}"
+									ItemsSource="{ui:EnumValues Type=Item:Sortings}"
 									SelectedItem="{x:Bind ViewModel.SelecetedPlaylist.Sorting, Mode=OneWay}">
 									<ListView.ItemTemplate>
-										<DataTemplate x:DataType="Item:SortingEnum">
+										<DataTemplate x:DataType="Item:Sortings">
 											<ListViewItem x:Name="lvi">
 												<Grid ColumnSpacing="8">
 													<Grid.ColumnDefinitions>

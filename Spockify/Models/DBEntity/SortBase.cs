@@ -12,14 +12,7 @@ namespace Spockify.Models.DBEntity
 		/// <summary>
 		/// zero based Index for Ui Sorting for User Sorting see Playlist Sorting
 		/// </summary>
-		[UiPropChange]
 		public int SortOrder { get; set; }
-
-		/// <summary>
-		/// For Ui Number displaying
-		/// </summary>
-		[UiPropChange, NotMapped]
-		public int ItemIndex { get; set; }
 
 		/// <summary>
 		/// added time

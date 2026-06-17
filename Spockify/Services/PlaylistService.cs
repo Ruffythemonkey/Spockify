@@ -1,11 +1,7 @@
-﻿using CommunityToolkit.WinUI;
-using Microsoft.EntityFrameworkCore;
-using Spockify.Extensions;
+﻿using Microsoft.EntityFrameworkCore;
 using Spockify.Models.DBEntity;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -78,13 +74,13 @@ public class PlaylistService
 		try
 		{
 
-			var song = entityBase.Clone();
+			var song = entityBase.DeepClone();
 			var db = await dbFactory.CreateDbContextAsync();
 			
 			await db.SongEntities.Where(x => x.PlaylistId == playlist.Id)
 			.ExecuteUpdateAsync(x => x.SetProperty(s => s.SortOrder, s => s.SortOrder + 1));
 
-
+			song.Id = new Guid();
 			song.PlaylistId = playlist.Id;
 			song.SortOrder = 1;
 			await db.SongEntities.AddAsync(song);
@@ -95,20 +91,16 @@ public class PlaylistService
 		}
 	}
 
-	public async Task UpdateSortOrder(Playlist playlist){
-		try
-		{
-			var db = await dbFactory.CreateDbContextAsync();
-			var obj = await db.Playlists.AsTracking().SingleAsync(x=> x.Id == playlist.Id);
-			obj.Sorting = playlist.Sorting;
-			obj.SortDirection = playlist.SortDirection;
-			await db.SaveChangesAsync();
-		}
-		catch (Exception)
-		{
+	public async Task UpdateSortDirection(Playlist playlist)
+	{
+		var db = await dbFactory.CreateDbContextAsync();
+		await db.Playlists.Where(x => x.Id == playlist.Id).ExecuteUpdateAsync(x => x.SetProperty(s => s.SortDirection, playlist.SortDirection));
+	}
 
-			throw;
-		}
+	public async Task UpdateSorting(Playlist playlist)
+	{
+		var db = await dbFactory.CreateDbContextAsync();
+		await db.Playlists.Where(x => x.Id == playlist.Id).ExecuteUpdateAsync(x => x.SetProperty(s => s.Sorting, playlist.Sorting));
 	}
 
 	public async Task UpdatePlaylistAsync(Playlist playlist)
@@ -119,11 +111,6 @@ public class PlaylistService
 			db.Playlists.Update(playlist);
 
 			await db.SaveChangesAsync();
-
-			await App.MainWindow.DispatcherQueue.EnqueueAsync(() =>
-			{
-				playlist.PropChange();
-			});
 		}
 		catch (Exception)
 		{

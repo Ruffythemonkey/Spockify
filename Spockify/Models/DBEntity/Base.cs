@@ -4,30 +4,25 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Text.Json;
 
 namespace Spockify.Models.DBEntity
 {
 	public abstract class Base<T> : INotifyPropertyChanged where T : class
 	{
 
-		protected Base()
-		{
-			var properties = GetType()
-			.GetProperties()
-			.Where(p => Attribute.IsDefined(p, typeof(UiPropChange)));
-
-			foreach (var property in properties)
-			{
-				_uiProperties.Add(property.Name);
-			}
-		}
 
 		//cache list for all Property Names with [UiPropChange] attribute
 		private readonly List<string> _uiProperties = new();
 
 		public event PropertyChangedEventHandler? PropertyChanged;
 
-		public T Clone() => (T)MemberwiseClone();
+		public T DeepClone()
+		{
+			var type = GetType();
+			var json = JsonSerializer.Serialize(this, type);
+			return (T)JsonSerializer.Deserialize(json, type)!;
+		}
 
 		//ef-core Id
 		public Guid Id { get; set; } = Guid.NewGuid();
@@ -35,7 +30,7 @@ namespace Spockify.Models.DBEntity
 		/// <summary>
 		/// trigger PropertyChange Event to all Propertys with [UiPropChange] Attribute
 		/// </summary>
-		public void PropChange(string? name = null) => NotifyUiChanges(name);
+		//public void PropChange(string? name = null) => NotifyUiChanges(name);
 
 		protected void NotifyUiChanges(string? name = null)
 		{
@@ -69,19 +64,10 @@ namespace Spockify.Models.DBEntity
 			if (!EqualityComparer<F>.Default.Equals(field, value))
 			{
 				field = value;
+				PropertyChanged?.Invoke(this, new(propertyName));
 				action?.Invoke();
-				if (_uiProperties.Contains(propertyName))
-				{
-					PropChange(propertyName);
-				}
 			}
 		}
 	}
 
-
-
-	[AttributeUsage(AttributeTargets.Property)]
-	public class UiPropChange : Attribute
-	{
-	}
 }

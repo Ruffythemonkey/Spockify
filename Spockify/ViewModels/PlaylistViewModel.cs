@@ -1,10 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.WinUI.Collections;
 using Spockify.Extensions;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 
@@ -37,8 +35,8 @@ namespace Spockify.ViewModels
 			});
 		}
 
-		public static bool CanReOrder(Enums.SortingEnum e)
-			=> e == Enums.SortingEnum.User;
+		public static bool CanReOrder(Enums.Sortings e)
+			=> e == Enums.Sortings.User;
 
 	}
 

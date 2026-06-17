@@ -1,12 +1,9 @@
-﻿using CommunityToolkit.WinUI;
-using CommunityToolkit.WinUI.Collections;
-using Microsoft.UI.Xaml;
+﻿using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 
 namespace Spockify.Templates
@@ -61,6 +58,10 @@ namespace Spockify.Templates
 		public static string IntToString(int i)
 		=> i.ToString();
 
+		private void PlayIcon_Tapped(object sender, Microsoft.UI.Xaml.Input.TappedRoutedEventArgs e)
+		{
+
+        }
     }
 
 	public class SongListDataTemplateSelcetor : DataTemplateSelector

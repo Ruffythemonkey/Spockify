@@ -72,7 +72,6 @@ public sealed partial class Sideboard : UserControl
 		}
 	}
 
-
 	private bool _compactMode;
 	private void MainGrid_SizeChanged(object sender, Microsoft.UI.Xaml.SizeChangedEventArgs e)
 	{
@@ -91,8 +90,6 @@ public sealed partial class Sideboard : UserControl
 			_compactMode = false;
 		}
 	}
-
-
 
 	private void ListView_ItemClick(object sender, ItemClickEventArgs e)
 	{
@@ -113,6 +110,7 @@ public sealed partial class Sideboard : UserControl
 		var str = await e.DataView.GetTextAsync();
 		if (JsonSerializer.Deserialize<SongEntity>(str) is SongEntity request)
 		{
+			//Todo: Wenn Song schon in Playlist ist wie soll damit umgegangen werden
 			await PlaylistService.AddSong(playlists, request);
 		}
 	}

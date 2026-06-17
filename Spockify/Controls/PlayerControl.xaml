@@ -41,7 +41,7 @@
 			</AppBarButton>
 		</CommandBar>
 
-		<Slider Grid.Row="1" Margin="12" x:Name="TrackSlider" Loaded="TrackSlider_Loaded" PointerEntered="TrackSlider_PointerEntered" PointerExited="TrackSlider_PointerExited"/>
+		<Slider Grid.Row="1" Margin="12" Background="{StaticResource BetterBlueViolet}" x:Name="TrackSlider" Loaded="TrackSlider_Loaded" PointerEntered="TrackSlider_PointerEntered" PointerExited="TrackSlider_PointerExited"/>
 
 	</Grid>
 </UserControl>
