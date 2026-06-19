@@ -5,7 +5,9 @@ using Spockify.Helpers;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 
 namespace Spockify.ViewModels
 {
@@ -19,7 +21,7 @@ namespace Spockify.ViewModels
 
 		public DispatcherQueue _dispatcher => App.MainWindow.DispatcherQueue;
 
-		public  SongEntityService SongEntityService => App.GetService<SongEntityService>();
+		public SongEntityService SongEntityService => App.GetService<SongEntityService>();
 
 		public PlaylistService PlaylistService => App.GetService<PlaylistService>();
 
@@ -37,6 +39,15 @@ namespace Spockify.ViewModels
 		public virtual void OnNavigatedTo(object? parameter) { }
 
 		public virtual void OnInitialization() { }
+
+		public void SetProperty<T>(ref T field, T value, Action? action)
+		{
+			if (!EqualityComparer<T>.Default.Equals(field, value))
+			{
+				field = value;
+				action?.Invoke();
+			}
+		}
 
 	}
 }

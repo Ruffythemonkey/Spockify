@@ -45,7 +45,8 @@
 					<FontIcon
 						x:Name="PlayIcon"
 						Glyph="&#xE768;"
-						Opacity="0" Tapped="PlayIcon_Tapped"/>
+						Opacity="0"
+						Tapped="PlayIcon_Tapped" />
 					<Image
 						Width="14"
 						Height="14"
@@ -133,7 +134,8 @@
 					<FontIcon
 						x:Name="PlayIcon"
 						Glyph="&#xE768;"
-						Opacity="0" />
+						Opacity="0"
+						Tapped="PlayIcon_Tapped" />
 					<Image
 						Width="14"
 						Height="14"

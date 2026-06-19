@@ -2,6 +2,7 @@
 using Microsoft.UI.Xaml.Controls;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
+using Spockify.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -60,8 +61,11 @@ namespace Spockify.Templates
 
 		private void PlayIcon_Tapped(object sender, Microsoft.UI.Xaml.Input.TappedRoutedEventArgs e)
 		{
-
-        }
+			if (sender is FrameworkElement fe && fe.DataContext is SongEntity entity)
+			{
+				_ = App.GetService<PlayerControlViewModel>().SetSource(entity);
+			}
+		}
     }
 
 	public class SongListDataTemplateSelcetor : DataTemplateSelector

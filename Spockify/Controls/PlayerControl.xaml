@@ -3,16 +3,23 @@
 	x:Class="Spockify.Controls.PlayerControl"
 	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:converter="using:Spockify.Converters"
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 	xmlns:local="using:Spockify.Controls"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:vms="using:Spockify.ViewModels"
 	mc:Ignorable="d">
+
+	<UserControl.Resources>
+		<converter:TimeToDoubleConverter x:Key="Timeconverter" />
+	</UserControl.Resources>
 
 	<Grid>
 		<Grid.RowDefinitions>
 			<RowDefinition Height="auto" />
 			<RowDefinition Height="auto" />
 		</Grid.RowDefinitions>
+		<!--<MediaPlayerElement AutoPlay="True" Source="{x:Bind ViewModel.Source}"  />-->
 		<CommandBar OverflowButtonVisibility="Collapsed">
 			<AppBarButton>
 				<AppBarButton.Icon>
@@ -41,7 +48,15 @@
 			</AppBarButton>
 		</CommandBar>
 
-		<Slider Grid.Row="1" Margin="12" Background="{StaticResource BetterBlueViolet}" x:Name="TrackSlider" Loaded="TrackSlider_Loaded" PointerEntered="TrackSlider_PointerEntered" PointerExited="TrackSlider_PointerExited"/>
+		<Slider
+			x:Name="TrackSlider"
+			Grid.Row="1"
+			Margin="12"
+			Background="{StaticResource BetterBlueViolet}"
+			Loaded="TrackSlider_Loaded"
+			Maximum="{x:Bind ViewModel.SongMaxSeconds, Mode=OneWay}"
+			Minimum="0"
+			Value="{x:Bind ViewModel._mediaPlayer.Position, Mode=TwoWay, Converter={StaticResource Timeconverter}}" />
 
 	</Grid>
 </UserControl>

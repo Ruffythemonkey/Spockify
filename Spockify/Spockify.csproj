@@ -54,7 +54,7 @@
 	  <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 	  <PackageReference Include="CommunityToolkit.WinUI.Controls.Sizers" Version="8.2.251219" />
 	  <PackageReference Include="CommunityToolkit.WinUI.Extensions" Version="8.2.251219" />
-	  <PackageReference Include="dlpprovider" Version="1.0.9.9" />
+	  <PackageReference Include="dlpprovider" Version="1.1.0" />
 	  <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.8" />
 	  <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.8" />
 	  <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.8">
@@ -104,6 +104,9 @@
     <Page Update="Controls\CoverImage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <None Update="downloadscriptv1.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="searchscriptv2.js">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

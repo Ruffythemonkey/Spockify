@@ -86,6 +86,7 @@ namespace Spockify
 			services.AddSingleton<PlaylistViewModel>();
 			services.AddSingleton<MainPage>();
 			services.AddSingleton<MainPageViewModel>();
+			services.AddSingleton<PlayerControlViewModel>();
 
 			//DatabaseContext Entity
 			services.AddDbContextFactory<SpockifyDbContext>(options =>
