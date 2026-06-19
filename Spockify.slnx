@@ -7,9 +7,10 @@
   <Project Path="../SharedProjects/SharedIO/SharedIO.shproj" Id="2647085c-2545-49d6-913e-e7815234e071" />
   <Project Path="../SharedProjects/Strings/Strings.shproj" Id="2916eb82-f492-485f-b808-a73341e6b185" />
   <Project Path="Spockify.Image/Spockify.Image.csproj" Id="36f3c2bf-2955-4450-80b9-9b3ec763147e" />
-  <Project Path="Spockify/Spockify.csproj" Id="107b903b-f4bd-4abd-9e29-5b2e4c45d992">
+  <Project Path="Spockify/Spockify.csproj" Id="30ab233d-1a58-48d7-bc8d-08e1ecbbdf54">
     <Platform Solution="*|ARM64" Project="ARM64" />
     <Platform Solution="*|x64" Project="x64" />
     <Platform Solution="*|x86" Project="x86" />
+    <Deploy />
   </Project>
 </Solution>

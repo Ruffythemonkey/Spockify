@@ -9,11 +9,11 @@
   IgnorableNamespaces="uap rescap systemai">
 
   <Identity
-    Name="57cb5e8b-b671-42e9-bdd3-c489d6dab9fb"
+    Name="e4ea31d4-17e9-41f2-ad75-93486341599d"
     Publisher="CN=serap"
     Version="1.0.0.0" />
 
-  <mp:PhoneIdentity PhoneProductId="57cb5e8b-b671-42e9-bdd3-c489d6dab9fb" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
+  <mp:PhoneIdentity PhoneProductId="e4ea31d4-17e9-41f2-ad75-93486341599d" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
     <DisplayName>Spockify</DisplayName>
