@@ -1,39 +1,18 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
     <RootNamespace>Spockify</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Platforms>x64</Platforms>
-    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <Platforms>x86;x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
     <PublishProfile>win-$(Platform).pubxml</PublishProfile>
     <UseWinUI>true</UseWinUI>
     <WinUISDKReferences>false</WinUISDKReferences>
     <EnableMsixTooling>true</EnableMsixTooling>
     <Nullable>enable</Nullable>
-
-	  <DefineConstants>DISABLE_XAML_GENERATED_MAIN</DefineConstants>
-	  <WindowsPackageType>None</WindowsPackageType>
-	  <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
-	  <LangVersion>preview</LangVersion>
-	  <PublishTrimmed>true</PublishTrimmed>
   </PropertyGroup>
-  <ItemGroup>
-    <Content Remove="Assets\equilizer.gif" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Remove="Assets\equilizer.gif" />
-    <None Remove="ContentDialogs\CreatePlaylistContentControl.xaml" />
-    <None Remove="Controls\CoverImage.xaml" />
-    <None Remove="Controls\PlayerControl.xaml" />
-    <None Remove="Controls\Sideboard.xaml" />
-    <None Remove="Controls\SongList.xaml" />
-    <None Remove="Templates\SongListTemplates.xaml" />
-    <None Remove="Views\MainPage.xaml" />
-    <None Remove="Views\PlaylistPage.xaml" />
-    <None Remove="Views\SearchPage.xaml" />
-  </ItemGroup>
 
   <ItemGroup>
     <Manifest Include="$(ApplicationManifest)" />
@@ -46,108 +25,6 @@
   -->
   <ItemGroup Condition="'$(DisableMsixProjectCapabilityAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
     <ProjectCapability Include="Msix" />
-  </ItemGroup>
-
-
-
-  <ItemGroup>
-	  <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-	  <PackageReference Include="CommunityToolkit.WinUI.Controls.Sizers" Version="8.2.251219" />
-	  <PackageReference Include="CommunityToolkit.WinUI.Extensions" Version="8.2.251219" />
-	  <PackageReference Include="dlpprovider" Version="1.1.0" />
-	  <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.8" />
-	  <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.8" />
-	  <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.8">
-	    <PrivateAssets>all</PrivateAssets>
-	    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-	  </PackageReference>
-	  <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.8" />
-	  <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.1.3" />
-	  <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.1.0" />
-	  <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.1.3" />
-	  <PackageReference Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="3.0.1" />
-	  <PackageReference Include="nodeprovider" Version="0.0.0.1" />
-  </ItemGroup>
-
-
-
-  <ItemGroup>
-    <EmbeddedResource Include="Assets\equilizer.gif">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </EmbeddedResource>
-  </ItemGroup>
-
-
-
-  <ItemGroup>
-    <ProjectReference Include="..\Spockify.Image\Spockify.Image.csproj" />
-  </ItemGroup>
-
-
-
-  <ItemGroup>
-    <Page Update="ContentDialogs\EditPlaylistContentControl.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Control\Sideboard.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="ContentDialogs\CreatePlaylistContentControl.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Controls\SongList.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Controls\PlayerControl.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Controls\CoverImage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <None Update="downloadscriptv1.js">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="searchscriptv2.js">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <Page Update="Templates\SongListTemplates.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Views\MainPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-
-
-
-  <ItemGroup>
-    <Page Update="Controls\EnviromentLoadingControl.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-
-
-
-  <ItemGroup>
-    <Page Update="Views\PlaylistPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-
-
-
-  <ItemGroup>
-    <Page Update="Views\SearchPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-
-
-
-  <ItemGroup>
-    <Page Update="Views\OptionsPage.xaml">
-      <SubType>Designer</SubType>
-    </Page>
   </ItemGroup>
 
   <!--
@@ -165,8 +42,5 @@
     <PublishReadyToRun Condition="'$(Configuration)' != 'Debug'">True</PublishReadyToRun>
     <PublishTrimmed Condition="'$(Configuration)' == 'Debug'">False</PublishTrimmed>
     <PublishTrimmed Condition="'$(Configuration)' != 'Debug'">True</PublishTrimmed>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
-  <Import Project="..\..\SharedProjects\SharedIO\SharedIO.projitems" Label="Shared" />
-  <Import Project="..\..\SharedProjects\Strings\Strings.projitems" Label="Shared" />
-</Project> 
+</Project>

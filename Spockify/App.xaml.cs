@@ -1,16 +1,20 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
-using Microsoft.UI.Xaml;
-using Spockify.Extensions;
-using Spockify.Helpers;
-using Spockify.Models;
-using Spockify.Services;
-using Spockify.ViewModels;
-using Spockify.Views;
+﻿using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Data;
+using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Navigation;
+using Microsoft.UI.Xaml.Shapes;
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Runtime.InteropServices.WindowsRuntime;
+using Windows.ApplicationModel;
+using Windows.ApplicationModel.Activation;
+using Windows.Foundation;
+using Windows.Foundation.Collections;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -22,36 +26,7 @@ namespace Spockify
 	/// </summary>
 	public partial class App : Application
 	{
-		private static Window? _window;
-
-		/// <summary>
-		/// The Main Window :D
-		/// </summary>
-		public static Window MainWindow { get => _window!; }
-
-		public IHost Host { get; }
-
-		public static AppSettings Settings { get; } = AppSettingsExtensions.GetSettings;
-
-		/// <summary>
-		/// Global NavigationSystem :-D
-		/// </summary>
-		public static NavigationService NavigationService { get; } = App.GetService<NavigationService>();
-
-		/// <summary>
-		/// Get Service From Host ;-D
-		/// </summary>
-		/// <typeparam name="T"></typeparam>
-		/// <returns></returns>
-		/// <exception cref="ArgumentException"></exception>
-		public static T GetService<T>() where T : class
-		{
-			if ((App.Current as App)!.Host.Services.GetService(typeof(T)) is not T service)
-			{
-				throw new ArgumentException($"{typeof(T)} needs to be registered in ConfigureServices within App.xaml.cs.");
-			}
-			return service;
-		}
+		private Window? _window;
 
 		/// <summary>
 		/// Initializes the singleton application object.  This is the first line of authored code
@@ -60,62 +35,16 @@ namespace Spockify
 		public App()
 		{
 			InitializeComponent();
-			Host = Microsoft.Extensions.Hosting.Host
-			.CreateDefaultBuilder()
-			.ConfigureLogging(loggin =>
-			{
-			loggin.AddFilter("Microsoft.EntityFrameworkCore",LogLevel.Warning);
-			})
-		.ConfigureServices((context, services) =>
-		{
-			services.AddSingleton<NavigationService>();
-			services.AddSingleton<ActivationService>();
-			services.AddSingleton<EnviromentsService>();
-			services.AddSingleton<PlaylistService>();
-			services.AddSingleton<SongEntityService>();
-			services.AddSingleton<DragAndDropInstanceHelper>();
-
-			//Pages
-			services.AddSingleton<ShellPage>();
-			services.AddSingleton<ShellViewModel>();
-			services.AddSingleton<SearchPage>();
-			services.AddSingleton<SearchViewModel>();
-			services.AddSingleton<OptionsPage>();
-			services.AddSingleton<OptionsViewModel>();
-			services.AddSingleton<PlaylistPage>();
-			services.AddSingleton<PlaylistViewModel>();
-			services.AddSingleton<MainPage>();
-			services.AddSingleton<MainPageViewModel>();
-			services.AddSingleton<PlayerControlViewModel>();
-
-			//DatabaseContext Entity
-			services.AddDbContextFactory<SpockifyDbContext>(options =>
-			{
-				var path = LocalDataAppPath.LocalDataFile("Data/spocky.db");
-				options.UseSqlite($"Data source={path}")
-				.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
-				
-			});
-
-		
-
-
-		})
-		.Build();
-
-			//create database when not exist
-			Host.Services.GetService<SpockifyDbContext>()!.Database.EnsureCreated();
-
 		}
 
 		/// <summary>
 		/// Invoked when the application is launched.
 		/// </summary>
 		/// <param name="args">Details about the launch request and process.</param>
-		protected override void OnLaunched(LaunchActivatedEventArgs args)
+		protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
 		{
 			_window = new MainWindow();
-			App.GetService<ActivationService>().Init();
+			_window.Activate();
 		}
 	}
 }

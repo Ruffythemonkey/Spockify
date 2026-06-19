@@ -1,29 +1,16 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <Application
-	x:Class="Spockify.App"
-	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-	xmlns:local="using:Spockify"
-	xmlns:t="using:Spockify.Templates">
-	<Application.Resources>
-		<ResourceDictionary>
-			<ResourceDictionary.MergedDictionaries>
-				<XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
-				<!--  Other merged dictionaries here  -->
-				<t:SongListTemplates />
-
-			</ResourceDictionary.MergedDictionaries>
-
-			<SolidColorBrush
-				x:Key="BetterBlueViolet"
-				Opacity="0.5"
-				Color="#8A2BE2" />
-			<LinearGradientBrush x:Key="BetterBlueVioletLinear" StartPoint="0,0.5" EndPoint="1,0.5">
-				<GradientStop Offset="0.0" Color="#008A2BE2" />
-				<GradientStop Offset="0.55" Color="#408A2BE2" />
-				<GradientStop Offset="1" Color="#008A2BE2" />
-			</LinearGradientBrush>
-			<!--  Other app resources here  -->
-		</ResourceDictionary>
-	</Application.Resources>
+    x:Class="Spockify.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Spockify">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+                <!-- Other merged dictionaries here -->
+            </ResourceDictionary.MergedDictionaries>
+            <!-- Other app resources here -->
+        </ResourceDictionary>
+    </Application.Resources>
 </Application>
