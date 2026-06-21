@@ -2,9 +2,11 @@
 using CommunityToolkit.Mvvm.Input;
 using dlpprovider.Args;
 using dlpprovider.Extensions;
+using Spockify.Models;
 using Spockify.Models.DBEntity;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -25,13 +27,7 @@ namespace Spockify.ViewModels
 		//}
 
 
-
-		public MediaPlayer _mediaPlayer { get; set; } = new();
-
-		public double SongMaxSeconds { get => _mediaPlayer.NaturalDuration.TotalSeconds; }
-
-		[ObservableProperty]
-		public partial int Volume { get; set; }
+		public AppPlayer Player = new();
 
 		[ObservableProperty]
 		public partial Playlist Playlist { get; set; } = null!;
@@ -40,10 +36,10 @@ namespace Spockify.ViewModels
 		public partial SongEntity SongEntity { get; set; } = null!;
 
 		[RelayCommand]
-		private void Play() => _mediaPlayer.Play();
+		private void Play() => Player.Play();
 
 		[RelayCommand]
-		private void Pause() => _mediaPlayer.Pause();
+		private void Pause() => Player.Pause();
 
 	
 		public void SetSource(Playlist playlist)
@@ -55,14 +51,12 @@ namespace Spockify.ViewModels
 		public async Task SetSource(SongEntity songEntity)
 		{
 			await FetchUrl(songEntity);
-			_dispatcher.TryEnqueue(() =>
-			{
-				_mediaPlayer.Source = 
-				MediaSource
-				.CreateFromUri
-				(new Uri(songEntity.MetaUrl));
-				_mediaPlayer.Play();
-			});
+			//_dispatcher.TryEnqueue(() =>
+			//{
+				Player.SetUriSource(new(songEntity.MetaUrl));
+				Player.Pause();
+				Player.Play();
+			//});
 		}
 
 		public static string SourceString(SongEntity entity) => $"https://music.youtube.com/watch?v={entity.VideoId}";
@@ -75,7 +69,10 @@ namespace Spockify.ViewModels
 				var lnk = SourceString(entity);
 				DlpArgs args = new DlpArgs().BestAudio().GetUrl().NoWarnings().UseNodeJs().QuiteMode().DownloadUrl(lnk);
 
+				var d = DateTime.Now;
 				var str = await dlpprovider.DlpProvider.Console(args);
+				var x = DateTime.Now - d;
+				Debug.WriteLine(x.ToString());
 				entity.MetaUrl = str;
 			}
 			catch (Exception)

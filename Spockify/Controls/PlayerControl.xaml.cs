@@ -30,35 +30,17 @@ namespace Spockify.Controls
 		
 		private Thumb? TrackThumb { get; set; }
 
-		private DispatcherQueueTimer _postionTimer;
-
-		private bool _isDragging;
-
 		public PlayerControl()
 		{
 			ViewModel = App.GetService<PlayerControlViewModel>();
 			InitializeComponent();
-			_postionTimer = DispatcherQueue.CreateTimer();
-			_postionTimer.Interval = TimeSpan.FromMilliseconds(250);
-			_postionTimer.Tick += _postionTimer_Tick;
-			_postionTimer.Start();
+			//_postionTimer = DispatcherQueue.CreateTimer();
+			//_postionTimer.Interval = TimeSpan.FromMilliseconds(250);
+			//_postionTimer.Tick += _postionTimer_Tick;
+			//_postionTimer.Start();
 			TrackSlider.PointerEntered += TrackSlider_PointerEntered;
 			TrackSlider.PointerExited += TrackSlider_PointerExited;
 
-		}
-
-		private void _postionTimer_Tick(DispatcherQueueTimer sender, object args)
-		{
-			if (_isDragging || ViewModel._mediaPlayer == null) 
-			return;
-
-			var session = ViewModel._mediaPlayer.PlaybackSession;
-
-			if (session.NaturalDuration.TotalSeconds > 0)
-			{
-				//TrackSlider.Maximum = session.NaturalDuration.TotalSeconds;
-				TrackSlider.Value = session.Position.TotalSeconds;
-			}
 		}
 
 		private void TrackSlider_Loaded(object sender, RoutedEventArgs e)

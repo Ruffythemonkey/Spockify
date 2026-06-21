@@ -54,9 +54,9 @@
 			Margin="12"
 			Background="{StaticResource BetterBlueViolet}"
 			Loaded="TrackSlider_Loaded"
-			Maximum="{x:Bind ViewModel.SongMaxSeconds, Mode=OneWay}"
+			Maximum="{x:Bind ViewModel.Player.Duration.TotalSeconds, Mode=OneWay}"
 			Minimum="0"
-			Value="{x:Bind ViewModel._mediaPlayer.Position, Mode=TwoWay, Converter={StaticResource Timeconverter}}" />
+			Value="{x:Bind ViewModel.Player.Position.TotalSeconds, Mode=OneWay}" />
 
 	</Grid>
 </UserControl>

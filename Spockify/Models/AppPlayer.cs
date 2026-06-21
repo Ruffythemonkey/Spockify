@@ -1,0 +1,72 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using System.Text;
+using Windows.Media.Playback;
+
+namespace Spockify.Models
+{
+	public class AppPlayer : INotifyPropertyChanged
+	{
+		private readonly MediaPlayer _player = new();
+
+		public bool IsBuffering { get; set => SetProperty(ref field, value); }
+
+		public MediaPlaybackState PlayerState { get; set => SetProperty(ref field, value); } = MediaPlaybackState.None;
+
+		public TimeSpan Position { get; set => SetProperty(ref field, value); }
+
+		public TimeSpan Duration { get; set => SetProperty(ref field, value); }
+
+		public double Volume { get; set => SetProperty(ref field, value, () => _player.Volume = value); }
+
+		public AppPlayer()
+		{
+			var _session = _player.PlaybackSession;
+			_session.BufferingStarted += _session_BufferingStarted;
+			_session.BufferingEnded += _session_BufferingEnded;
+			_session.PlaybackStateChanged += _session_PlaybackStateChanged;
+			_session.PositionChanged += _session_PositionChanged;
+			_session.NaturalDurationChanged += _session_NaturalDurationChanged;
+			Volume = _player.Volume;
+		}
+
+		public void SetUriSource(Uri uri) => _player.SetUriSource(uri);
+
+		public void Play() => _player.Play();
+
+		public void Pause() => _player.Pause();
+
+		private void _session_NaturalDurationChanged(MediaPlaybackSession sender, object args)
+			=> Duration = sender.NaturalDuration;
+
+		private void _session_PositionChanged(MediaPlaybackSession sender, object args)
+			=> Position = sender.Position;
+
+		private void _session_PlaybackStateChanged(MediaPlaybackSession sender, object args)
+			=> PlayerState = sender.PlaybackState;
+
+		private void _session_BufferingEnded(MediaPlaybackSession sender, object args)
+		=> IsBuffering = false;
+
+		private void _session_BufferingStarted(MediaPlaybackSession sender, object args)
+		=> IsBuffering = true;
+
+		private void SetProperty<T>(ref T field, T value, Action? action = null, [CallerMemberName] string propName = "")
+		{
+			if (!EqualityComparer<T>.Default.Equals(field, value))
+			{
+				field = value;
+				App.MainWindow?.DispatcherQueue?.TryEnqueue(() =>
+				{
+					
+					PropertyChanged?.Invoke(this, new(propName));
+					action?.Invoke();
+				});
+			}
+		}
+
+		public event PropertyChangedEventHandler? PropertyChanged;
+	}
+}

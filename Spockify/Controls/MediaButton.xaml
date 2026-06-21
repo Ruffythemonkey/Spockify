@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+	x:Class="Spockify.Controls.MediaButton"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:local="using:Spockify.Controls"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:uicon="using:CommunityToolkit.WinUI.Converters"
+	mc:Ignorable="d">
+
+	<Grid>
+		<FontIcon x:Name="GlyphMediaStatus" Glyph="{x:Bind local:MediaButton.GlypMediaStatus(SongSource), Mode=OneWay}" />
+		<TextBlock x:Name="TextIndex" Text="{x:Bind SongSource.ItemIndex.ToString(), Mode=OneWay}" />
+		<Image
+			x:Name="ImageEquilizer"
+			Source="/Assets/equilizer.gif"
+			Visibility="Collapsed" />
+		<ProgressRing x:Name="ProgressBuffering" IsActive="{x:Bind SongSource.IsBuffering, Mode=OneWay}" />
+	</Grid>
+</UserControl>

@@ -5,7 +5,7 @@ using Windows.Media.Playback;
 
 namespace Spockify.Helpers
 {
-	public class AppMediaPlayer : MediaPlayer
-	{
-	}
+	//public class AppMediaPlayer : MediaPlayer
+	//{
+	//}
 }

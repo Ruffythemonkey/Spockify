@@ -1,11 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Text;
 
 namespace Spockify.Models.DBEntity
 {
-	public class SongEntityUiBase<T> : SortBase<T>, ISongEntityUiBase where T : class
+	public class SongEntityViewItem<T> : SortBase<T>, ISongEntityUiBase where T : class
 	{
 
 		/// <summary>
@@ -24,8 +22,12 @@ namespace Spockify.Models.DBEntity
 		/// is this Item playing
 		/// </summary>
 		[NotMapped]
-		public bool IsPlaing { get; set => SetProperty(ref field, value); }
+		public bool IsPlaying { get; set => SetProperty(ref field, value); }
 
-
+		/// <summary>
+		/// When Item is Loading
+		/// </summary>
+		[NotMapped]
+		public bool IsBuffering{ get; set => SetProperty(ref field, value); }
 	}
 }

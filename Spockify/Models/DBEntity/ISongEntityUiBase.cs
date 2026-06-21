@@ -2,7 +2,7 @@
 {
 	public interface ISongEntityUiBase
 	{
-		bool IsPlaing { get; set; }
+		bool IsPlaying { get; set; }
 		int ItemIndex { get; set; }
 		string MetaUrl { get; set; }
 	}
