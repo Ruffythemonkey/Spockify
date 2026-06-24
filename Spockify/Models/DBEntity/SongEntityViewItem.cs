@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Spockify.Controls.MediaButton;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Spockify.Models.DBEntity
@@ -29,5 +30,11 @@ namespace Spockify.Models.DBEntity
 		/// </summary>
 		[NotMapped]
 		public bool IsBuffering{ get; set => SetProperty(ref field, value); }
+
+		/// <summary>
+		/// Media Status Projection on Item
+		/// </summary>
+		[NotMapped]
+		public MediaButtonState MediaButtonState { get; set => SetProperty(ref field, value); }
 	}
 }

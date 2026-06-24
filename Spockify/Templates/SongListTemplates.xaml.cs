@@ -66,6 +66,7 @@ namespace Spockify.Templates
 				_ = App.GetService<PlayerControlViewModel>().SetSource(entity);
 			}
 		}
+
     }
 
 	public class SongListDataTemplateSelcetor : DataTemplateSelector

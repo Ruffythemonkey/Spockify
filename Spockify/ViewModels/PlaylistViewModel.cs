@@ -29,6 +29,9 @@ namespace Spockify.ViewModels
 			var list = (await SongEntityService.SongEntitiesFromPlaylist(value))
 							.SongOrder(value.SortDirection, value.Sorting);
 
+			//Set the Status if Song Play
+			App.GetService<PlayerControlViewModel>().SetSongMediaButtonStatus(list);
+
 			_dispatcher.TryEnqueue(() =>
 			{
 				SongEntities.ClearAndAddRange(list);

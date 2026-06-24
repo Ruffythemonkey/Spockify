@@ -30,6 +30,7 @@
     <None Remove="Controls\PlayerControl.xaml" />
     <None Remove="Controls\Sideboard.xaml" />
     <None Remove="Controls\SongList.xaml" />
+    <None Remove="Templates\MediaButtonTemplates.xaml" />
     <None Remove="Templates\SongListTemplates.xaml" />
     <None Remove="Views\MainPage.xaml" />
     <None Remove="Views\PlaylistPage.xaml" />
@@ -116,6 +117,9 @@
     <None Update="searchscriptv2.js">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <Page Update="Templates\MediaButtonTemplates.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Update="Templates\SongListTemplates.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>

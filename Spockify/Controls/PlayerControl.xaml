@@ -12,6 +12,7 @@
 
 	<UserControl.Resources>
 		<converter:TimeToDoubleConverter x:Key="Timeconverter" />
+		<converter:GlyphCalculatorPlayPause x:Key="GlyphCalc" />
 	</UserControl.Resources>
 
 	<Grid>
@@ -31,9 +32,9 @@
 					<FontIcon Glyph="&#xE892;" />
 				</AppBarButton.Icon>
 			</AppBarButton>
-			<AppBarButton>
+			<AppBarButton Command="{x:Bind ViewModel.PlayPauseCommand}">
 				<AppBarButton.Icon>
-					<FontIcon Glyph="&#xE768;" />
+					<FontIcon Glyph="{x:Bind ViewModel.SongEntity.MediaButtonState, Converter={StaticResource GlyphCalc}, Mode=OneWay,FallbackValue=&#xE768;}" />
 				</AppBarButton.Icon>
 			</AppBarButton>
 			<AppBarButton>
@@ -54,9 +55,9 @@
 			Margin="12"
 			Background="{StaticResource BetterBlueViolet}"
 			Loaded="TrackSlider_Loaded"
-			Maximum="{x:Bind ViewModel.Player.Duration.TotalSeconds, Mode=OneWay}"
+			Maximum="{x:Bind ViewModel._player.Duration.TotalSeconds, Mode=OneWay}"
 			Minimum="0"
-			Value="{x:Bind ViewModel.Player.Position.TotalSeconds, Mode=OneWay}" />
+			Value="{x:Bind ViewModel._player.Position.TotalSeconds, Mode=OneWay}" />
 
 	</Grid>
 </UserControl>

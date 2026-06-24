@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Threading.Tasks;
 using Windows.Media.Playback;
 
 namespace Spockify.Models
 {
 	public class AppPlayer : INotifyPropertyChanged
 	{
-		private readonly MediaPlayer _player = new();
+		public readonly MediaPlayer _player = new();
 
 		public bool IsBuffering { get; set => SetProperty(ref field, value); }
 
@@ -60,7 +61,6 @@ namespace Spockify.Models
 				field = value;
 				App.MainWindow?.DispatcherQueue?.TryEnqueue(() =>
 				{
-					
 					PropertyChanged?.Invoke(this, new(propName));
 					action?.Invoke();
 				});
@@ -68,5 +68,31 @@ namespace Spockify.Models
 		}
 
 		public event PropertyChangedEventHandler? PropertyChanged;
+
+		public Task WaitForPausedAsync()
+		{
+			var tcs = new TaskCompletionSource();
+
+			void Handler(MediaPlaybackSession sender, object args)
+			{
+				if (sender.PlaybackState == MediaPlaybackState.Paused)
+				{
+					sender.PlaybackStateChanged -= Handler;
+					tcs.SetResult();
+				}
+			}
+
+			_player.PlaybackSession.PlaybackStateChanged += Handler;
+
+			// Falls bereits pausiert
+			if (_player.PlaybackSession.PlaybackState == MediaPlaybackState.Paused 
+			|| _player.PlaybackSession.PlaybackState == MediaPlaybackState.None)
+			{
+				_player.PlaybackSession.PlaybackStateChanged -= Handler;
+				tcs.SetResult();
+			}
+
+			return tcs.Task;
+		}
 	}
 }
