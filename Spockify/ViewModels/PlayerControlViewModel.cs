@@ -64,6 +64,22 @@ namespace Spockify.ViewModels
 
 		public async Task SetSource(SongEntity songEntity)
 		{
+			if ( SongEntity?.Equals(songEntity) ?? false)
+			{
+				if (SongEntity.MediaButtonState == MediaButtonState.Buffering)
+				{
+					return;
+				}
+				if (SongEntity.MediaButtonState == MediaButtonState.Playing)
+				{
+					_player.Pause();	
+				}else
+				{
+					_player.Play();
+				}
+				return;
+			}
+			_player._player.Source = null;
 			SongEntity?.MediaButtonState = MediaButtonState.Idle;
 			songEntity.MediaButtonState = MediaButtonState.Buffering;	
 			SongEntity = songEntity;

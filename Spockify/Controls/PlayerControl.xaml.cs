@@ -8,6 +8,7 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Navigation;
+using Microsoft.UI.Xaml.Shapes;
 using Spockify.ViewModels;
 using System;
 using System.Collections.Generic;
@@ -30,23 +31,38 @@ namespace Spockify.Controls
 		
 		private Thumb? TrackThumb { get; set; }
 
+		private DispatcherTimer UpdateTimer;
+
+		private bool _isSeeking;
+
 		public PlayerControl()
 		{
 			ViewModel = App.GetService<PlayerControlViewModel>();
 			InitializeComponent();
-			//_postionTimer = DispatcherQueue.CreateTimer();
-			//_postionTimer.Interval = TimeSpan.FromMilliseconds(250);
-			//_postionTimer.Tick += _postionTimer_Tick;
-			//_postionTimer.Start();
+
 			TrackSlider.PointerEntered += TrackSlider_PointerEntered;
 			TrackSlider.PointerExited += TrackSlider_PointerExited;
 
+			UpdateTimer = new(){ Interval=TimeSpan.FromMilliseconds(250)};
+			UpdateTimer.Tick += UpdateTimer_Tick;
+			UpdateTimer.Start();
+		}
+
+		private void UpdateTimer_Tick(object? sender, object e)
+		{
+			if (!_isSeeking)
+			{
+				TrackSlider.Value = ViewModel._player.Position.TotalSeconds;
+			}
 		}
 
 		private void TrackSlider_Loaded(object sender, RoutedEventArgs e)
 		{
 			TrackThumb = ((FrameworkElement)TrackSlider).FindDescendant<Thumb>();
 			TrackThumb?.Opacity = 0;
+
+			//hide TackSlider Track
+			((FrameworkElement)TrackSlider).FindDescendant("HorizontalTrackRect")?.Visibility = Visibility.Collapsed;
 		}
 
 		private void TrackSlider_PointerEntered(object sender, PointerRoutedEventArgs e)
@@ -79,7 +95,17 @@ namespace Spockify.Controls
 			storyboard.Begin();
 		}
 
+		private void TrackSlider_ManipulationStarted(object sender, ManipulationStartedRoutedEventArgs e)
+		{
+			
+			_isSeeking = true;
+		}
 
+		private void TrackSlider_ManipulationCompleted(object sender, ManipulationCompletedRoutedEventArgs e)
+		{
+			ViewModel._player._player.PlaybackSession.Position = TimeSpan.FromSeconds(TrackSlider.Value);
+			_isSeeking = false;
+		}
 
 	}
 }

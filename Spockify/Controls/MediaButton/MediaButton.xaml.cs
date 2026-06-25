@@ -60,7 +60,21 @@ namespace Spockify.Controls.MediaButton
 		public MediaButtonState State
 		{
 			get => (MediaButtonState)GetValue(StateProperty);
-			set => SetValue(StateProperty, value);
+			set  
+			{
+				if (ParentFocus) //Fix when cursor over SongItem
+				{
+					if (SongSource.MediaButtonState == MediaButtonState.Buffering)
+					{
+						value = MediaButtonState.Buffering;
+					}
+					else
+					{
+						value = MediaButtonState.Focused;
+					}
+				}
+				SetValue(StateProperty, value); 
+			}
 		}
 
 		public static readonly DependencyProperty StateProperty =
@@ -70,30 +84,6 @@ namespace Spockify.Controls.MediaButton
 				typeof(MediaButton),
 				new PropertyMetadata(MediaButtonState.Idle));
 
-		private MediaButtonState CalculateState()
-		{
-			if (SongSource?.IsBuffering == true)
-				return MediaButtonState.Buffering;
-
-			if (ParentFocus)
-				return MediaButtonState.Focused;
-
-			if (SongSource?.IsPlaying == true)
-				return MediaButtonState.Playing;
-
-			return MediaButtonState.Idle;
-		}
-
-		private void UpdateVisualState()
-		{
-			VisualStateManager.GoToState(
-				this,
-				CalculateState().ToString(),
-				true);
-		}
-
-		//public static string GlyphCalculator(MediaButtonState state)
-		//=> state == MediaButtonState.Playing ? "\uE769" : "\uE768";
 
 		private async void Grid_Tapped(object sender, TappedRoutedEventArgs e)
 		{
