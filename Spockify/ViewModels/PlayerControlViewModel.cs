@@ -1,26 +1,27 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using dlpprovider.Args;
-using dlpprovider.Extensions;
+using CommunityToolkit.WinUI;
 using Spockify.Controls.MediaButton;
 using Spockify.Models;
 using Spockify.Models.DBEntity;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Linq;
-using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
-using Windows.Media.Core;
 using Windows.Media.Playback;
+using Spockify.Extensions;
+using Spockify.Services;
 
 namespace Spockify.ViewModels
 {
-	public partial class PlayerControlViewModel : BaseViewModel
+	public partial class PlayerControlViewModel(SongCachingService songCaching) : BaseViewModel
 	{
 
-		public AppPlayer _player = new();
+		public readonly AppPlayer _player = new();
+
+		private CancellationTokenSource _cts = new();
 
 		private void PlayerStatusChanged(object? sender, PropertyChangedEventArgs e)
 		{
@@ -50,76 +51,70 @@ namespace Spockify.ViewModels
 		public partial SongEntity SongEntity { get; set; } = null!;
 
 		[RelayCommand]
-		private void PlayPause()
-		{
-			if (_player.PlayerState == MediaPlaybackState.Playing)
-			{
-				_player.Pause();
-			}
-			else
-			{
-				_player.Play();
-			}
-		}
+		private void PlayPause() => _player.Toggle();
 
 		public async Task SetSource(SongEntity songEntity)
 		{
-			if ( SongEntity?.Equals(songEntity) ?? false)
-			{
-				if (SongEntity.MediaButtonState == MediaButtonState.Buffering)
-				{
-					return;
-				}
-				if (SongEntity.MediaButtonState == MediaButtonState.Playing)
-				{
-					_player.Pause();	
-				}else
-				{
-					_player.Play();
-				}
+
+			if (!ItemsValueStateCheck(songEntity))
 				return;
-			}
-			_player._player.Source = null;
-			SongEntity?.MediaButtonState = MediaButtonState.Idle;
-			songEntity.MediaButtonState = MediaButtonState.Buffering;	
-			SongEntity = songEntity;
-			
-			_player.PropertyChanged -= PlayerStatusChanged;		
-			_player.Pause();
-					
-			await FetchUrl(songEntity);
-			_player.SetUriSource(new(songEntity.MetaUrl));
 
-			_player.PropertyChanged += PlayerStatusChanged;
-			
-			_player.Play();
-		}
+			await _cts.CancelAsync();
+			_cts = new();
 
-		public static string SourceString(SongEntity entity) => $"https://music.youtube.com/watch?v={entity.VideoId}";
-
-		private async Task FetchUrl(SongEntity entity)
-		{
 			try
 			{
+				_player.PropertyChanged -= PlayerStatusChanged;
+				_player._player.Source = null;
 
-				var lnk = SourceString(entity);
-				DlpArgs args = new DlpArgs().BestAudio().GetUrl().NoWarnings().UseNodeJs().QuiteMode().DownloadUrl(lnk);
+				
 
-				var d = DateTime.Now;
+				await _dispatcher.EnqueueAsync(() =>
+					{
+						SongEntity?.MediaButtonState = MediaButtonState.Idle;
+						SongEntity = songEntity;
+						SongEntity.MediaButtonState = MediaButtonState.Buffering;
 
-				var str = await dlpprovider.DlpProvider.Console(args);
+					}).ConfigureAwait(true);
 
-				var x = DateTime.Now - d;
-				Debug.WriteLine(x.ToString());
 
-				entity.MetaUrl = str;
+				string url = await songCaching.GetCache(songEntity.VideoId, _cts.Token);
+				//string url = await AppPlayer.FetchSourceUrl(songEntity.VideoId, _cts.Token).ConfigureAwait(false);
+
+				await Task.Delay(150);
+			
+
+				_player.SetUriSource(new(url));
+				_player.PropertyChanged += PlayerStatusChanged;
+				_player.Play();
+				//_player.SetUriSource(new(url));
+
+
+			}
+			catch (OperationCanceledException)
+			{
 			}
 			catch (Exception)
 			{
-
-				throw;
+				SongEntity.MediaButtonState = MediaButtonState.Idle;
 			}
 		}
+
+		private bool ItemsValueStateCheck(SongEntity songEntity)
+		{
+			if (Equals(songEntity, SongEntity))
+			{
+				if (SongEntity.MediaButtonState == MediaButtonState.Buffering)
+					return false;
+
+				_player.Toggle();
+				return false;
+			}
+
+			return true;
+		}
+
+
 
 		public void SetSongMediaButtonStatus(IList<SongEntity> entities)
 		{
@@ -132,8 +127,6 @@ namespace Spockify.ViewModels
 				SongEntity = se;
 			}
 		}
-
-	
 
 	}
 }

@@ -1,0 +1,36 @@
+﻿using dlpprovider.Args;
+using dlpprovider.Extensions;
+using Spockify.Models;
+using Spockify.Models.DBEntity;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace Spockify.Extensions
+{
+	public static class AppPlayerExtensions
+	{
+		extension(AppPlayer)
+		{
+			public static string SourceString(SongEntity entity) => $"https://music.youtube.com/watch?v={entity.VideoId}";
+
+			public static async Task<string> FetchSourceUrl(string vID, CancellationToken token)
+			{
+				DlpArgs args = new DlpArgs().BestAudio().GetUrl().NoWarnings().UseNodeJs().QuiteMode().UserArgs(vID);
+
+				var d = DateTime.Now;
+
+				var str = await dlpprovider.DlpProvider.Console(args, token);
+
+				var x = DateTime.Now - d;
+				Debug.WriteLine(x.ToString());
+
+				return str;
+
+			}
+		}
+	}
+}

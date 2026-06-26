@@ -10,7 +10,7 @@ namespace Spockify.Models
 {
 	public class AppPlayer : INotifyPropertyChanged
 	{
-		public readonly MediaPlayer _player = new();
+		public  MediaPlayer _player = new();
 
 		public bool IsBuffering { get; set => SetProperty(ref field, value); }
 
@@ -31,6 +31,7 @@ namespace Spockify.Models
 			_session.PositionChanged += _session_PositionChanged;
 			_session.NaturalDurationChanged += _session_NaturalDurationChanged;
 			Volume = _player.Volume;
+			_player.RealTimePlayback = true;
 		}
 
 		public void SetUriSource(Uri uri) => _player.SetUriSource(uri);
@@ -38,6 +39,15 @@ namespace Spockify.Models
 		public void Play() => _player.Play();
 
 		public void Pause() => _player.Pause();
+
+		public void Toggle()
+		{
+			if (_player.CurrentState == MediaPlayerState.Playing)
+			{
+				Pause();
+			}
+			else { Play(); }
+		}
 
 		private void _session_NaturalDurationChanged(MediaPlaybackSession sender, object args)
 			=> Duration = sender.NaturalDuration;
@@ -85,7 +95,7 @@ namespace Spockify.Models
 			_player.PlaybackSession.PlaybackStateChanged += Handler;
 
 			// Falls bereits pausiert
-			if (_player.PlaybackSession.PlaybackState == MediaPlaybackState.Paused 
+			if (_player.PlaybackSession.PlaybackState == MediaPlaybackState.Paused
 			|| _player.PlaybackSession.PlaybackState == MediaPlaybackState.None)
 			{
 				_player.PlaybackSession.PlaybackStateChanged -= Handler;
