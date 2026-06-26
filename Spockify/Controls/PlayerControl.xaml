@@ -64,7 +64,7 @@
 			Grid.Column="0"
 			Width="52"
 			VerticalAlignment="Center"
-			Text="{x:Bind ViewModel._player.Position, Mode=OneWay, Converter={StaticResource TimeSpanToSting}}" />
+			Text="{x:Bind ViewModel._player.Postion, Mode=OneWay, Converter={StaticResource TimeSpanToSting}}" />
 
 		<ProgressBar
 			Grid.Row="1"

@@ -52,7 +52,7 @@ namespace Spockify.Controls
 		{
 			if (!_isSeeking)
 			{
-				TrackSlider.Value = ViewModel._player.Position.TotalSeconds;
+				TrackSlider.Value = ViewModel._player.Postion.TotalSeconds;
 			}
 		}
 
@@ -103,7 +103,8 @@ namespace Spockify.Controls
 
 		private void TrackSlider_ManipulationCompleted(object sender, ManipulationCompletedRoutedEventArgs e)
 		{
-			ViewModel._player._player.PlaybackSession.Position = TimeSpan.FromSeconds(TrackSlider.Value);
+			ViewModel._player.SetMediaPostion(TimeSpan.FromSeconds(TrackSlider.Value));
+			//ViewModel._player._player.PlaybackSession.Position = TimeSpan.FromSeconds(TrackSlider.Value);
 			_isSeeking = false;
 		}
 
