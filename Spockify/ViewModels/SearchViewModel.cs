@@ -57,7 +57,6 @@ namespace Spockify.ViewModels
 				var req = await _searchEngine.Console($"searchscriptv2.js \"{e}\"", _searchTokenSource.Token);
 
 				var data = JsonSerializer.Deserialize<List<YTMusicRequest>>(req);
-
 				_dispatcher.TryEnqueue(() =>
 				{
 					if (data is List<YTMusicRequest> yTs && yTs.Count > 0)
@@ -67,6 +66,9 @@ namespace Spockify.ViewModels
 							SongEntityService.SongEntities.Add(item.SongEntity(index));
 							_cacheSongs.Add(SongEntityService.SongEntities.Last());
 						}
+					App.GetService<PlayerControlViewModel>()
+					.SetSongMediaButtonStatus(SongEntityService.SongEntities, Enums.StatusFindMode.ByVideoId);
+
 				});
 
 			}

@@ -1,33 +1,34 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.WinUI;
+using LibVLCSharp.Shared;
 using Spockify.Controls.MediaButton;
-using Spockify.Models;
+using Spockify.Enums;
+using Spockify.Extensions;
+using Spockify.Helpers;
 using Spockify.Models.DBEntity;
+using Spockify.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.IO;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Threading;
 using System.Threading.Tasks;
-using Windows.Media.Playback;
-using Spockify.Extensions;
-using Spockify.Services;
-using Spockify.Helpers;
-using LibVLCSharp.Shared;
 
 namespace Spockify.ViewModels
 {
 	public partial class PlayerControlViewModel(SongCachingService songCaching) : BaseViewModel
 	{
 
-		public readonly AppMediaPlayer2 _player = new();
+		public readonly AppPlayer _player = new();
 
 		private CancellationTokenSource _cts = new();
 
 		private void PlayerStatusChanged(object? sender, PropertyChangedEventArgs e)
 		{
-			if (e.PropertyName == nameof(AppMediaPlayer2.State))
+			if (e.PropertyName == nameof(AppPlayer.State))
 			{
 				SongEntity?.MediaButtonState = PlayerStatusWrapper(_player.State);
 			}
@@ -67,26 +68,25 @@ namespace Spockify.ViewModels
 			try
 			{
 				_player.PropertyChanged -= PlayerStatusChanged;
-				_player._mediaPlayer.Stop();
+				_player.Stop();
 
-				
+
 
 				await _dispatcher.EnqueueAsync(() =>
-					{
-						SongEntity?.MediaButtonState = MediaButtonState.Idle;
-						SongEntity = songEntity;
-						SongEntity.MediaButtonState = MediaButtonState.Buffering;
+				{
+					SongEntity?.MediaButtonState = MediaButtonState.Idle;
+					SongEntity = songEntity;
+					SongEntity.MediaButtonState = MediaButtonState.Buffering;
 
-					}).ConfigureAwait(true);
+				});
 
 
-				string url = await songCaching.GetCache(songEntity.VideoId, _cts.Token);
-			
-			
-
-				_player.SetSource(new(url));
+				var url = await songCaching.GetCache(songEntity.VideoId, _cts.Token);
+		
+				
+				//var url = await AppPlayerExtensions.FetchSourceUrl(songEntity.VideoId, _cts.Token);
+				await _player.SetSource(url);
 				_player.PropertyChanged += PlayerStatusChanged;
-				_player.Play();
 
 			}
 			catch (OperationCanceledException)
@@ -97,6 +97,8 @@ namespace Spockify.ViewModels
 				SongEntity.MediaButtonState = MediaButtonState.Idle;
 			}
 		}
+
+
 
 		private bool ItemsValueStateCheck(SongEntity songEntity)
 		{
@@ -114,10 +116,17 @@ namespace Spockify.ViewModels
 
 
 
-		public void SetSongMediaButtonStatus(IList<SongEntity> entities)
+		public void SetSongMediaButtonStatus(IList<SongEntity> entities, StatusFindMode mode)
 		{
 			if (SongEntity is null) return;
-			var se = entities.FirstOrDefault(x => x.Equals(SongEntity));
+
+			var se = mode switch
+			{
+				StatusFindMode.ById => entities.FirstOrDefault(x => x.Equals(SongEntity)),
+				StatusFindMode.ByVideoId => entities.FirstOrDefault(x => x.VideoId == SongEntity.VideoId),
+				_ => throw new("Status not found")
+			};
+
 			if (se is not null)
 			{
 				se.MediaButtonState = SongEntity.MediaButtonState;
@@ -125,6 +134,5 @@ namespace Spockify.ViewModels
 				SongEntity = se;
 			}
 		}
-
 	}
 }
