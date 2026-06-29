@@ -83,8 +83,6 @@ namespace Spockify.ViewModels
 
 				var url = await songCaching.GetCache(songEntity.VideoId, _cts.Token);
 		
-				
-				//var url = await AppPlayerExtensions.FetchSourceUrl(songEntity.VideoId, _cts.Token);
 				await _player.SetSource(url);
 				_player.PropertyChanged += PlayerStatusChanged;
 
