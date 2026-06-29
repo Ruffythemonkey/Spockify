@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+	x:Class="Spockify.Controls.ActualSong"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:labs="using:CommunityToolkit.Labs.WinUI.MarqueeTextRns"
+	xmlns:local="using:Spockify.Controls"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	mc:Ignorable="d">
+
+	<StackPanel Orientation="Horizontal" Spacing="12">
+		<local:CoverImage
+			Width="{StaticResource CoverSize}"
+			Height="{StaticResource CoverSize}"
+			Icon="&#xE8D6;"
+			Source="{x:Bind ViewModel.SongEntity.Thumbnail, Mode=OneWay}" />
+		<Border MaxWidth="190" VerticalAlignment="Center">
+			<labs:MarqueeText
+				Behavior="Looping"
+				Direction="Left"
+				FontSize="18"
+				RepeatBehavior="Forever"
+				Speed="95"
+				Text="{x:Bind ViewModel.SongEntity.Title, Mode=OneWay}" />
+		</Border>
+
+
+	</StackPanel>
+</UserControl>

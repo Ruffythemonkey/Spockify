@@ -25,11 +25,13 @@
   <ItemGroup>
     <None Remove="Assets\equilizer.gif" />
     <None Remove="ContentDialogs\CreatePlaylistContentControl.xaml" />
+    <None Remove="Controls\ActualSong.xaml" />
     <None Remove="Controls\CoverImage.xaml" />
     <None Remove="Controls\MediaButton.xaml" />
     <None Remove="Controls\PlayerControl.xaml" />
     <None Remove="Controls\Sideboard.xaml" />
     <None Remove="Controls\SongList.xaml" />
+    <None Remove="Controls\VolumeControl.xaml" />
     <None Remove="Templates\SongListTemplates.xaml" />
     <None Remove="Views\MainPage.xaml" />
     <None Remove="Views\PlaylistPage.xaml" />
@@ -52,6 +54,7 @@
 
 
   <ItemGroup>
+	  <PackageReference Include="CommunityToolkit.Labs.WinUI.MarqueeText" Version="0.1.250828-build.2223" />
 	  <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 	  <PackageReference Include="CommunityToolkit.WinUI.Controls.Sizers" Version="8.2.251219" />
 	  <PackageReference Include="CommunityToolkit.WinUI.Converters" Version="8.2.251219" />
@@ -110,6 +113,12 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Update="Controls\MediaButton.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Controls\VolumeControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Controls\ActualSong.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <None Update="downloadscriptv1.js">

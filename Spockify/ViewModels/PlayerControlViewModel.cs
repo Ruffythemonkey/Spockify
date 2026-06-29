@@ -47,6 +47,7 @@ namespace Spockify.ViewModels
 			};
 		}
 
+
 		[ObservableProperty]
 		public partial Playlist Playlist { get; set; } = null!;
 
@@ -55,6 +56,7 @@ namespace Spockify.ViewModels
 
 		[RelayCommand]
 		private void PlayPause() => _player.TogglePlay();
+
 
 		public async Task SetSource(SongEntity songEntity)
 		{
@@ -95,7 +97,6 @@ namespace Spockify.ViewModels
 				SongEntity.MediaButtonState = MediaButtonState.Idle;
 			}
 		}
-
 
 
 		private bool ItemsValueStateCheck(SongEntity songEntity)

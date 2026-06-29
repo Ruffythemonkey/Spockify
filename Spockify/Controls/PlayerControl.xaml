@@ -17,7 +17,8 @@
 		<converter:DoubleTotalSecondToStringConverter x:Key="DoubleSecondToString" />
 	</UserControl.Resources>
 
-	<Grid Padding="12" ColumnSpacing="12">
+
+	<Grid ColumnSpacing="12">
 		<Grid.RowDefinitions>
 			<RowDefinition Height="auto" />
 			<RowDefinition Height="auto" />
@@ -102,4 +103,7 @@
 
 
 	</Grid>
+
+
+
 </UserControl>

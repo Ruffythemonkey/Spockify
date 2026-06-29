@@ -41,15 +41,15 @@
 						<RowDefinition Height="auto" />
 					</Grid.RowDefinitions>
 					<Grid.ColumnDefinitions>
-						<ColumnDefinition Width="64" />
+						<ColumnDefinition Width="auto" />
 						<ColumnDefinition Width="2*" />
 						<ColumnDefinition Width="80" />
 						<ColumnDefinition Width="*" />
 					</Grid.ColumnDefinitions>
 					<Image
 						Grid.RowSpan="2"
-						Width="64"
-						Height="64"
+						Width="{StaticResource CoverSize}"
+						Height="{StaticResource CoverSize}"
 						Source="{x:Bind Thumbnail}" />
 					<TextBlock
 						Grid.Row="0"
@@ -111,15 +111,15 @@
 						<RowDefinition Height="auto" />
 					</Grid.RowDefinitions>
 					<Grid.ColumnDefinitions>
-						<ColumnDefinition Width="64" />
+						<ColumnDefinition Width="auto" />
 						<ColumnDefinition Width="2*" />
 						<ColumnDefinition Width="80" />
 						<ColumnDefinition Width="*" />
 					</Grid.ColumnDefinitions>
 					<Image
 						Grid.RowSpan="2"
-						Width="64"
-						Height="64"
+						Width="{StaticResource CoverSize}"
+						Height="{StaticResource CoverSize}"
 						Source="{x:Bind Thumbnail}" />
 					<TextBlock
 						Grid.Row="0"

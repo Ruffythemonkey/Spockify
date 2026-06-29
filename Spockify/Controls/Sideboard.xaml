@@ -79,8 +79,8 @@
 						Background="{ThemeResource AcrylicBackgroundFillColorBaseBrush}"
 						CornerRadius="8">
 						<local:CoverImage
-							Width="52"
-							Height="52"
+							Width="{StaticResource PlaylistCoverSize}"
+							Height="{StaticResource PlaylistCoverSize}"
 							ByteSource="{x:Bind Cover, Mode=OneWay}"
 							Icon="&#xE8D6;" />
 					</Border>

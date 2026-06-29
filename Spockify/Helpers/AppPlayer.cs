@@ -31,6 +31,7 @@ namespace Spockify.Helpers
 		{
 			_libvlc = new();
 			_mediaPlayer = new(_libvlc);
+			Volume = 50;
 			_mediaPlayer.Playing += _mediaPlayer_Playing;
 			_mediaPlayer.LengthChanged += _mediaPlayer_LengthChanged;
 			_mediaPlayer.VolumeChanged += _mediaPlayer_VolumeChanged;
@@ -38,7 +39,7 @@ namespace Spockify.Helpers
 		}
 
 		private void _mediaPlayer_PositionChanged(object? sender, MediaPlayerPositionChangedEventArgs e)
-			=> App.MainWindow.DispatcherQueue.TryEnqueue(()=> PropertyChanged?.Invoke(this, new(nameof(Postion))));
+			=> App.MainWindow.DispatcherQueue.TryEnqueue(() => PropertyChanged?.Invoke(this, new(nameof(Postion))));
 
 		private void _mediaPlayer_VolumeChanged(object? sender, MediaPlayerVolumeChangedEventArgs e)
 			=> Volume = _mediaPlayer.Volume;
@@ -62,7 +63,7 @@ namespace Spockify.Helpers
 			oldmedia?.Dispose();
 			_mediaPlayer.Media = media;
 
-			
+
 
 			if (autoPlayMedia)
 				_mediaPlayer.Play();
