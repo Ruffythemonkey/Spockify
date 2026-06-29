@@ -6,6 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Spockify.Extensions;
 using System.Net.Http;
+using System.Linq;
 
 namespace Spockify.Services
 {
@@ -34,7 +35,8 @@ namespace Spockify.Services
 				}
 			}
 
-			string req = await AppPlayer.FetchSourceUrl(vID, token);
+			string req = await AppPlayerExtensions.FetchSourceUrl(vID, token);
+			
 			_cache.Add(vID, req);
 			return req;
 		}

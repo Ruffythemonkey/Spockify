@@ -1,11 +1,6 @@
 ﻿using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Spockify.Models.DBEntity;
-using Spockify.Services;
-using Spockify.ViewModels;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace Spockify.Templates
 {
@@ -17,13 +12,13 @@ namespace Spockify.Templates
 			InitializeComponent();
 		}
 
-		public static string AdditionalString(List<string> song)
-		=> string.Join("", song.SkipLast(1)) ?? "";
-		public static string TimeString(List<string> song)
-		=> song.Last();
+		//public static string AdditionalString(List<string> song)
+		//=> string.Join("", song.SkipLast(1)) ?? "";
+		//public static string TimeString(List<string> song)
+		//=> song.Last();
 
-		public static string IndexString(SongEntity guid)
-		=> App.GetService<SongEntityService>().SongEntities.IndexOf(guid).ToString();
+		//public static string IndexString(SongEntity guid)
+		//=> App.GetService<SongEntityService>().SongEntities.IndexOf(guid).ToString();
 
 		public static string ButifyDateTimeString(DateTime date)
 		{
@@ -56,18 +51,18 @@ namespace Spockify.Templates
 			return $"am {date:dd.MM.yyyy}";
 		}
 
-		public static string IntToString(int i)
-		=> i.ToString();
+		//public static string IntToString(int i)
+		//=> i.ToString();
 
-		private void PlayIcon_Tapped(object sender, Microsoft.UI.Xaml.Input.TappedRoutedEventArgs e)
-		{
-			if (sender is FrameworkElement fe && fe.DataContext is SongEntity entity)
-			{
-				_ = App.GetService<PlayerControlViewModel>().SetSource(entity);
-			}
-		}
+		//private void PlayIcon_Tapped(object sender, Microsoft.UI.Xaml.Input.TappedRoutedEventArgs e)
+		//{
+		//	if (sender is FrameworkElement fe && fe.DataContext is SongEntity entity)
+		//	{
+		//		_ = App.GetService<PlayerControlViewModel>().SetSource(entity);
+		//	}
+		//}
 
-    }
+	}
 
 	public class SongListDataTemplateSelcetor : DataTemplateSelector
 	{

@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Spockify.Enums;
 using Spockify.Extensions;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
@@ -30,7 +31,7 @@ namespace Spockify.ViewModels
 							.SongOrder(value.SortDirection, value.Sorting);
 
 			//Set the Status if Song Play
-			App.GetService<PlayerControlViewModel>().SetSongMediaButtonStatus(list);
+			App.GetService<PlayerControlViewModel>().SetSongMediaButtonStatus(list, StatusFindMode.ById);
 
 			_dispatcher.TryEnqueue(() =>
 			{

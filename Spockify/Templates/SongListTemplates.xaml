@@ -105,23 +105,15 @@
 			<a:Interaction.Behaviors>
 				<a:EventTriggerBehavior EventName="PointerEntered">
 					<a:ChangePropertyAction
-						PropertyName="Opacity"
-						TargetObject="{Binding ElementName=IndexTextBlock}"
-						Value="0" />
-					<a:ChangePropertyAction
-						PropertyName="Opacity"
-						TargetObject="{Binding ElementName=PlayIcon}"
-						Value="1" />
+						PropertyName="ParentFocus"
+						TargetObject="{Binding ElementName=mbutton}"
+						Value="True" />
 				</a:EventTriggerBehavior>
 				<a:EventTriggerBehavior EventName="PointerExited">
 					<a:ChangePropertyAction
-						PropertyName="Opacity"
-						TargetObject="{Binding ElementName=IndexTextBlock}"
-						Value="1" />
-					<a:ChangePropertyAction
-						PropertyName="Opacity"
-						TargetObject="{Binding ElementName=PlayIcon}"
-						Value="0" />
+						PropertyName="ParentFocus"
+						TargetObject="{Binding ElementName=mbutton}"
+						Value="False" />
 				</a:EventTriggerBehavior>
 			</a:Interaction.Behaviors>
 			<Grid ColumnSpacing="12">
@@ -130,12 +122,11 @@
 					<ColumnDefinition Width="*" />
 				</Grid.ColumnDefinitions>
 				<Grid>
-					<TextBlock
-						x:Name="IndexTextBlock"
-						VerticalAlignment="Center"
-						Style="{StaticResource BodyLargeStrongTextBlockStyle}"
-						Text="{x:Bind local:SongListTemplates.IntToString(ItemIndex), Mode=OneWay}" />
-					<FontIcon
+					<mbutton:MediaButton
+						x:Name="mbutton"
+						SongSource="{x:Bind}"
+						State="{x:Bind MediaButtonState, Mode=OneWay}" />
+					<!--<FontIcon
 						x:Name="PlayIcon"
 						Glyph="&#xE768;"
 						Opacity="0"
@@ -144,7 +135,7 @@
 						Width="14"
 						Height="14"
 						Source="/Assets/equilizer.gif"
-						Visibility="Collapsed" />
+						Visibility="Collapsed" />-->
 				</Grid>
 				<Grid Grid.Column="1" ColumnSpacing="12">
 					<Grid.RowDefinitions>

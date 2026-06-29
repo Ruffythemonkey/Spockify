@@ -30,7 +30,6 @@
     <None Remove="Controls\PlayerControl.xaml" />
     <None Remove="Controls\Sideboard.xaml" />
     <None Remove="Controls\SongList.xaml" />
-    <None Remove="Templates\MediaButtonTemplates.xaml" />
     <None Remove="Templates\SongListTemplates.xaml" />
     <None Remove="Views\MainPage.xaml" />
     <None Remove="Views\PlaylistPage.xaml" />
@@ -58,6 +57,7 @@
 	  <PackageReference Include="CommunityToolkit.WinUI.Converters" Version="8.2.251219" />
 	  <PackageReference Include="CommunityToolkit.WinUI.Extensions" Version="8.2.251219" />
 	  <PackageReference Include="dlpprovider" Version="1.1.0" />
+	  <PackageReference Include="LibVLCSharp" Version="3.10.0" />
 	  <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.9" />
 	  <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.9" />
 	  <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.9">
@@ -71,6 +71,7 @@
 	  <PackageReference Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="3.0.1" />
 	  <PackageReference Include="nodeprovider" Version="0.0.0.1" />
 	  <PackageReference Include="sqlitepclraw.bundle_e_sqlite3" Version="3.0.3" />
+	  <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.23.1" />
   </ItemGroup>
 
 
@@ -117,9 +118,6 @@
     <None Update="searchscriptv2.js">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <Page Update="Templates\MediaButtonTemplates.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Update="Templates\SongListTemplates.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
