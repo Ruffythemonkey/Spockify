@@ -1,8 +1,6 @@
-﻿using CommunityToolkit.WinUI;
-using LibVLCSharp.Shared;
+﻿using LibVLCSharp.Shared;
 using System;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 
@@ -34,15 +32,11 @@ namespace Spockify.Helpers
 			Volume = 50;
 			_mediaPlayer.Playing += _mediaPlayer_Playing;
 			_mediaPlayer.LengthChanged += _mediaPlayer_LengthChanged;
-			_mediaPlayer.VolumeChanged += _mediaPlayer_VolumeChanged;
 			_mediaPlayer.PositionChanged += _mediaPlayer_PositionChanged;
 		}
 
 		private void _mediaPlayer_PositionChanged(object? sender, MediaPlayerPositionChangedEventArgs e)
 			=> App.MainWindow.DispatcherQueue.TryEnqueue(() => PropertyChanged?.Invoke(this, new(nameof(Postion))));
-
-		private void _mediaPlayer_VolumeChanged(object? sender, MediaPlayerVolumeChangedEventArgs e)
-			=> Volume = _mediaPlayer.Volume;
 
 		private void _mediaPlayer_LengthChanged(object? sender, MediaPlayerLengthChangedEventArgs e)
 		 => Duration = TimeSpan.FromMilliseconds(e.Length);
@@ -51,18 +45,20 @@ namespace Spockify.Helpers
 		{
 			var oldmedia = _mediaPlayer.Media;
 			oldmedia?.StateChanged -= Media_StateChanged;
-
+			
 
 			Media media = new(_libvlc, new Uri(url));
 			media.StateChanged += Media_StateChanged;
 
-			await media.Parse(MediaParseOptions.ParseNetwork);
+			//await media.Parse(MediaParseOptions.ParseNetwork);
 
 			_mediaPlayer.Stop();
 			_mediaPlayer.Media = null;
+			Duration = TimeSpan.Zero;
+			
 			oldmedia?.Dispose();
 			_mediaPlayer.Media = media;
-
+			
 
 
 			if (autoPlayMedia)

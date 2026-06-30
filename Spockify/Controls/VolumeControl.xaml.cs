@@ -28,5 +28,17 @@ namespace Spockify.Controls
 			ViewModel = App.GetService<PlayerControlViewModel>();
 			InitializeComponent();
 		}
+
+		public static string VolumeIconByDouble(double value)
+		{
+			return value switch
+			{
+				> 80 => "\uE995",
+				> 49 => "\uE994",
+				> 24 => "\uE993",
+				> 0 => "\uE993",
+				_ => "\uE74F"
+			};
+		}
 	}
 }

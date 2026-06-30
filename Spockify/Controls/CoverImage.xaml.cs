@@ -30,17 +30,10 @@ namespace Spockify.Controls
 			get { return (byte[])GetValue(ByteSourceProperty); }
 			set {
 				if (value != null)
-				{
 					sourceImage.Source = Converter(value);
-					sourceImage.Visibility = Visibility.Visible;
-					sourcePath.Visibility = Visibility.Collapsed;
-				}
-				else
-				{
-					sourceImage.Visibility = Visibility.Collapsed;
-					sourcePath.Visibility = Visibility.Visible;
-				}
+		
 				SetValue(ByteSourceProperty, value);
+				SwitchVisiblity();
 			}
 		}
 
@@ -52,12 +45,10 @@ namespace Spockify.Controls
 		{
 			get { return (ImageSource)GetValue(SourceProperty); }
 			set {
-				sourceImage.Visibility = value == null ? Visibility.Collapsed : Visibility.Visible;
-				sourcePath.Visibility = value == null ? Visibility.Visible : Visibility.Collapsed;
-
 				if (value != null)
 					sourceImage.Source = value;
 				SetValue(SourceProperty, value);
+				SwitchVisiblity();
 			}
 		}
 
@@ -69,12 +60,25 @@ namespace Spockify.Controls
 		public string Icon
 		{
 			get { return (string)GetValue(IconProperty); }
-			set { SetValue(IconProperty, value); }
+			set { SetValue(IconProperty, value); SwitchVisiblity(); }
 		}
 
 		// Using a DependencyProperty as the backing store for Icon.  This enables animation, styling, binding, etc...
 		public static readonly DependencyProperty IconProperty =
 			DependencyProperty.Register(nameof(Icon), typeof(string), typeof(CoverImage), new PropertyMetadata("\uE8D6"));
 
+		private void SwitchVisiblity()
+		{
+			if (Source is null && ByteSource is null)
+			{
+				sourcePath.Visibility = Visibility.Visible;
+				sourceImage.Visibility = Visibility.Collapsed;
+			}
+			else
+			{
+				sourcePath.Visibility = Visibility.Collapsed;
+				sourceImage.Visibility = Visibility.Visible;
+			}
+		}
 	}
 }

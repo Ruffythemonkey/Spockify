@@ -8,14 +8,15 @@
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	mc:Ignorable="d">
 
-	<Grid ColumnSpacing="12">
+	<Grid>
 		<Grid.ColumnDefinitions>
 			<ColumnDefinition Width="auto" />
 			<ColumnDefinition Width="*" />
 		</Grid.ColumnDefinitions>
 
-		<FontIcon Glyph="&#xE995;" />
+		<FontIcon Glyph="{x:Bind local:VolumeControl.VolumeIconByDouble(VolumeSlider.Value), Mode=OneWay}" />
 		<Slider
+			x:Name="VolumeSlider"
 			Grid.Column="1"
 			Width="200"
 			VerticalAlignment="Center"
