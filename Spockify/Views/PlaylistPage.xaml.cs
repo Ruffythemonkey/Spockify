@@ -29,7 +29,7 @@ namespace Spockify.Views
 			if (e.ClickedItem is Enums.Sortings se)
 			{
 	
-				Playlist pll = ViewModel.SelecetedPlaylist;
+				Playlist pll = ViewModel.SelectedPlaylist;
 
 				//TODO: hier muss noch mal drüber gefahren werden
 				var sd = pll.SortDirection
@@ -49,7 +49,7 @@ namespace Spockify.Views
 		{
 			if (args.DropResult == Windows.ApplicationModel.DataTransfer.DataPackageOperation.Move)
 			{
-				ViewModel.SongEntities.SetOnReorderItems(ViewModel.SelecetedPlaylist.SortDirection);
+				ViewModel.SongEntities.SetOnReorderItems(ViewModel.SelectedPlaylist.SortDirection);
 				_ = ViewModel.SongEntityService.UpdateSortOrder(ViewModel.SongEntities);
 			}
 		}

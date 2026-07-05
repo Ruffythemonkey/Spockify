@@ -71,6 +71,7 @@
 			Grid.Row="1"
 			Grid.Column="1"
 			Width="200"
+			Foreground="{StaticResource BetterBlueViolet}"
 			Maximum="{x:Bind ViewModel._player.Duration.TotalSeconds, Mode=OneWay}"
 			Value="{Binding ElementName=TrackSlider, Path=Value, Mode=OneWay}" />
 
@@ -88,10 +89,11 @@
 			Maximum="{x:Bind ViewModel._player.Duration.TotalSeconds, Mode=OneWay}"
 			Minimum="0"
 			ThumbToolTipValueConverter="{StaticResource DoubleSecondToString}">
-			<Slider.Resources>
+
+			<!--<Slider.Resources>
 				<SolidColorBrush x:Key="SliderTrackFillPointerOver" Color="Yellow" />
 				<SolidColorBrush x:Key="SliderTrackFillPressed" Color="Transparent" />
-			</Slider.Resources>
+			</Slider.Resources>-->
 		</Slider>
 
 		<TextBlock

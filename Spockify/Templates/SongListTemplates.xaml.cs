@@ -6,20 +6,10 @@ namespace Spockify.Templates
 {
 	public partial class SongListTemplates
 	{
-
 		public SongListTemplates()
 		{
 			InitializeComponent();
 		}
-
-		//public static string AdditionalString(List<string> song)
-		//=> string.Join("", song.SkipLast(1)) ?? "";
-		//public static string TimeString(List<string> song)
-		//=> song.Last();
-
-		//public static string IndexString(SongEntity guid)
-		//=> App.GetService<SongEntityService>().SongEntities.IndexOf(guid).ToString();
-
 		public static string ButifyDateTimeString(DateTime date)
 		{
 			var diff = DateTime.Now - date;
@@ -50,18 +40,6 @@ namespace Spockify.Templates
 
 			return $"am {date:dd.MM.yyyy}";
 		}
-
-		//public static string IntToString(int i)
-		//=> i.ToString();
-
-		//private void PlayIcon_Tapped(object sender, Microsoft.UI.Xaml.Input.TappedRoutedEventArgs e)
-		//{
-		//	if (sender is FrameworkElement fe && fe.DataContext is SongEntity entity)
-		//	{
-		//		_ = App.GetService<PlayerControlViewModel>().SetSource(entity);
-		//	}
-		//}
-
 	}
 
 	public class SongListDataTemplateSelcetor : DataTemplateSelector

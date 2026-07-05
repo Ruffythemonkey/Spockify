@@ -1,4 +1,5 @@
 ﻿using Spockify.Extensions;
+using Spockify.Interfaces;
 using Spockify.Models;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
@@ -12,12 +13,16 @@ using System.Threading.Tasks;
 
 namespace Spockify.ViewModels
 {
-	public partial class SearchViewModel() : BaseViewModel
+	public partial class SearchViewModel() : BaseViewModel, ISongViewModel
 	{
 
 		CancellationTokenSource _searchTokenSource = new();
 
 		private List<SongEntity> _cacheSongs = new();
+
+		public ICollection<SongEntity> _SongEntities => _cacheSongs;
+
+		public Playlist? _Playlist => null;
 
 		public override void OnNavigatedTo(object? parameter)
 			=> Search(parameter as string);

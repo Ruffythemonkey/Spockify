@@ -19,7 +19,7 @@ using System.Threading.Tasks;
 
 namespace Spockify.ViewModels
 {
-	public partial class PlayerControlViewModel(SongCachingService songCaching) : BaseViewModel
+	public partial class PlayerControlViewModel(SongCachingService songCaching, SongEntityService songEntityService) : BaseViewModel
 	{
 
 		public readonly AppPlayer _player = new();
@@ -31,6 +31,34 @@ namespace Spockify.ViewModels
 			if (e.PropertyName == nameof(AppPlayer.State))
 			{
 				SongEntity?.MediaButtonState = PlayerStatusWrapper(_player.State);
+				NextPlay();
+			}
+		}
+
+		private async void NextPlay()
+		{
+			if (_player.State == VLCState.Ended && Playlist is not null)
+			{
+
+
+				var vm = ISongViewModelByFrame.Get();
+		
+
+				var query = (await songEntityService.SongEntitiesFromPlaylist(Playlist))
+				.SongOrder(Playlist.SortDirection, Playlist.Sorting);
+
+				//Todo was ist wenn song gelöscht wurde
+				var idx = query.IndexOf(SongEntity);
+
+				if (idx + 1  < query.Count)
+				{
+					await SetSource(query[idx + 1]);
+				}
+				else
+				{
+					await SetSource(query.First());
+				}
+
 			}
 		}
 
@@ -47,9 +75,8 @@ namespace Spockify.ViewModels
 			};
 		}
 
-
 		[ObservableProperty]
-		public partial Playlist Playlist { get; set; } = null!;
+		public partial Playlist? Playlist { get; set; } = null;
 
 		[ObservableProperty]
 		public partial SongEntity SongEntity { get; set; } = null!;
@@ -57,9 +84,9 @@ namespace Spockify.ViewModels
 		[RelayCommand]
 		private void PlayPause() => _player.TogglePlay();
 
-
 		public async Task SetSource(SongEntity songEntity)
 		{
+
 
 			if (!ItemsValueStateCheck(songEntity))
 				return;
@@ -84,7 +111,7 @@ namespace Spockify.ViewModels
 
 
 				var url = await songCaching.GetCache(songEntity.VideoId, _cts.Token);
-		
+
 				await _player.SetSource(url);
 				_player.PropertyChanged += PlayerStatusChanged;
 
@@ -98,9 +125,15 @@ namespace Spockify.ViewModels
 			}
 		}
 
-
 		private bool ItemsValueStateCheck(SongEntity songEntity)
 		{
+
+			//Set Playlist is Song in a Playlist
+			Playlist = App
+			.GetService<PlaylistService>()
+			.Playlists
+			.FirstOrDefault(x => x.Id == songEntity.PlaylistId);
+
 			if (Equals(songEntity, SongEntity))
 			{
 				if (SongEntity.MediaButtonState == MediaButtonState.Buffering)
@@ -112,8 +145,6 @@ namespace Spockify.ViewModels
 
 			return true;
 		}
-
-
 
 		public void SetSongMediaButtonStatus(IList<SongEntity> entities, StatusFindMode mode)
 		{

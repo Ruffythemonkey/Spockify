@@ -70,20 +70,16 @@ namespace Spockify.Extensions
 		private static void SetItemIndexDsc(IList<SongEntity> entities)
 		{
 			for (int i = entities.Count - 1; i >= 0; i--)
-			{
 				entities[i].ItemIndex = i + 1;
-				//entities[i].PropChange(nameof(SongEntity.ItemIndex));
-			}
 		}
 
 		private static void SetItemIndexAsc(IList<SongEntity> entities)
 		{
 			for (int i = 0; i < entities.Count; i++)
-			{
 				entities[i].ItemIndex = i + 1;
-				//entities[i].PropChange(nameof(SongEntity.ItemIndex));
-			}
 		}
+
+
 
 	}
 }

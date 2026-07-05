@@ -1,12 +1,9 @@
-﻿using Spockify.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Spockify.Extensions;
 using System.Net.Http;
-using System.Linq;
 
 namespace Spockify.Services
 {

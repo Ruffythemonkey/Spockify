@@ -15,7 +15,7 @@
 	mc:Ignorable="d">
 
 	<Page.Resources>
-		<h:BindingProxy x:Key="vm" Data="{x:Bind ViewModel.SelecetedPlaylist, Mode=OneWay}" />
+		<h:BindingProxy x:Key="vm" Data="{x:Bind ViewModel.SelectedPlaylist, Mode=OneWay}" />
 		<converters:AscendingDescendingIconConverter x:Key="IconConverter" />
 		<converters:BoolVisibiltyConverter x:Key="BoolVisbilityConverter" />
 	</Page.Resources>
@@ -25,7 +25,7 @@
 			x:Name="MainListView"
 			AllowDrop="True"
 			CanDragItems="True"
-			CanReorderItems="{x:Bind m:PlaylistViewModel.CanReOrder(ViewModel.SelecetedPlaylist.Sorting), Mode=OneWay}"
+			CanReorderItems="{x:Bind m:PlaylistViewModel.CanReOrder(ViewModel.SelectedPlaylist.Sorting), Mode=OneWay}"
 			DragItemsCompleted="ListView_DragItemsCompleted"
 			DragItemsStarting="MainListView_DragItemsStarting"
 			ItemTemplate="{StaticResource SongListTemplatePlayList}"
@@ -43,13 +43,13 @@
 						<c:CoverImage
 							Width="208"
 							Height="208"
-							ByteSource="{x:Bind ViewModel.SelecetedPlaylist.Cover, Mode=OneWay}" />
+							ByteSource="{x:Bind ViewModel.SelectedPlaylist.Cover, Mode=OneWay}" />
 						<StackPanel VerticalAlignment="Center" Spacing="8">
-							<TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{x:Bind ViewModel.SelecetedPlaylist.Name, Mode=OneWay}" />
+							<TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{x:Bind ViewModel.SelectedPlaylist.Name, Mode=OneWay}" />
 							<TextBlock
 								Foreground="{StaticResource ControlStrongFillColorDefaultBrush}"
 								Style="{StaticResource BodyLargeTextBlockStyle}"
-								Text="{x:Bind ViewModel.SelecetedPlaylist.Description, Mode=OneWay}" />
+								Text="{x:Bind ViewModel.SelectedPlaylist.Description, Mode=OneWay}" />
 						</StackPanel>
 					</StackPanel>
 					<!--#endregion-->
@@ -73,7 +73,7 @@
 									IsItemClickEnabled="True"
 									ItemClick="ListView_ItemClick"
 									ItemsSource="{ui:EnumValues Type=Item:Sortings}"
-									SelectedItem="{x:Bind ViewModel.SelecetedPlaylist.Sorting, Mode=OneWay}">
+									SelectedItem="{x:Bind ViewModel.SelectedPlaylist.Sorting, Mode=OneWay}">
 									<ListView.ItemTemplate>
 										<DataTemplate x:DataType="Item:Sortings">
 											<ListViewItem x:Name="lvi">

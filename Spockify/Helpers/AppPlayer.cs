@@ -36,7 +36,7 @@ namespace Spockify.Helpers
 		}
 
 		private void _mediaPlayer_PositionChanged(object? sender, MediaPlayerPositionChangedEventArgs e)
-			=> App.MainWindow.DispatcherQueue.TryEnqueue(() => PropertyChanged?.Invoke(this, new(nameof(Postion))));
+			=> App.MainWindow?.DispatcherQueue?.TryEnqueue(() => PropertyChanged?.Invoke(this, new(nameof(Postion))));
 
 		private void _mediaPlayer_LengthChanged(object? sender, MediaPlayerLengthChangedEventArgs e)
 		 => Duration = TimeSpan.FromMilliseconds(e.Length);
@@ -58,8 +58,6 @@ namespace Spockify.Helpers
 			
 			oldmedia?.Dispose();
 			_mediaPlayer.Media = media;
-			
-
 
 			if (autoPlayMedia)
 				_mediaPlayer.Play();

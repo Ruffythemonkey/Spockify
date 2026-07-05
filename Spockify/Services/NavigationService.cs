@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Navigation;
 using Spockify.Contracts.ViewModels;
 using Spockify.Extensions;
+using Spockify.Interfaces;
 using Spockify.Views;
 using System;
 using System.Collections.Generic;
@@ -47,6 +48,8 @@ namespace Spockify.Services
 				_frame?.GoBack();
 			}
 		}
+
+		public object? FrameViewModel() => _frame.GetPageViewModel();
 
 		public NavigationViewItem? GetViewItem(Type type)
 		{
@@ -122,11 +125,13 @@ namespace Spockify.Services
 				throw new InvalidOperationException("no frame field, please use init first");
 
 			Helpers.AnimationHelper.FadeOut(_frame);
+			//Animations.Animations.OpacityFade(0, _frame, TimeSpan.FromMilliseconds(300));
 			if (!_frame.PageIsActive(pageName))
 			{
 				_frame.Navigate(type);
 				_frame.BackStack.Clear();
 			}
+			//Animations.Animations.OpacityFade(1, _frame, TimeSpan.FromMilliseconds(300));
 			Helpers.AnimationHelper.FadeIn(_frame);
 
 			if (_frame.GetPageViewModel() is INavigationAware aware)

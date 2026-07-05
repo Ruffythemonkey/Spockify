@@ -1,3 +1,4 @@
+using CommunityToolkit.WinUI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -22,6 +23,7 @@ namespace Spockify.Controls
 	public sealed partial class VolumeControl : UserControl
 	{
 
+		private Thumb? TrackThumb { get; set; }
 		public PlayerControlViewModel ViewModel { get; }
 		public VolumeControl()
 		{
@@ -39,6 +41,25 @@ namespace Spockify.Controls
 				> 0 => "\uE993",
 				_ => "\uE74F"
 			};
+		}
+
+		private void VolumeSlider_PointerEntered(object sender, PointerRoutedEventArgs e)
+		{
+			Animations.Animations.OpacityFade(1, TrackThumb);
+		}
+
+		private void VolumeSlider_PointerExited(object sender, PointerRoutedEventArgs e)
+		{
+			Animations.Animations.OpacityFade(0, TrackThumb);
+		}
+
+		private void VolumeSlider_Loaded(object sender, RoutedEventArgs e)
+		{
+			TrackThumb = ((FrameworkElement)VolumeSlider).FindDescendant<Thumb>();
+			TrackThumb?.Opacity = 0;
+
+			//hide TackSlider Track
+			//((FrameworkElement)VolumeSlider).FindDescendant("HorizontalTrackRect")?.Visibility = Visibility.Collapsed;
 		}
 	}
 }

@@ -26,6 +26,11 @@
 			<x:Double x:Key="CoverSize">64</x:Double>
 			<x:Double x:Key="PlaylistCoverSize">52</x:Double>
 			<!--  Other app resources here  -->
+			<SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="BlueViolet" />
+			<SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="BlueViolet" />
+			<SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="BlueViolet" />
+			<SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="BlueViolet" />
+			<SolidColorBrush x:Key="SliderThumbBackground" Color="BlueViolet" />
 		</ResourceDictionary>
 	</Application.Resources>
 </Application>
