@@ -6,9 +6,15 @@ namespace Spockify.Models
 	{
 
 		/// <summary>
-		/// adttional information last count is track length
+		/// song artist
 		/// </summary>
-		public string addition { get; set; } = null!;
+		public string artist { get; set; } = null!;
+
+		/// <summary>
+		/// song Album
+		/// </summary>
+		public string album { get; set; } = null!;
+
 		/// <summary>
 		/// Tracktitle
 		/// </summary>

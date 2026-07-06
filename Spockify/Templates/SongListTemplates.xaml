@@ -56,10 +56,10 @@
 						Grid.Column="1"
 						Style="{StaticResource BodyLargeTextBlockStyle}"
 						Text="{x:Bind Title}" />
-					<TextBlock
-						Grid.Row="1"
-						Grid.Column="1"
-						Text="{x:Bind Additional}" />
+					<TextBlock Grid.Row="1" Grid.Column="1">
+						<Run Text="{x:Bind Artist}" />
+						<Run Text="{x:Bind Album}" />
+					</TextBlock>
 					<TextBlock
 						Grid.RowSpan="2"
 						Grid.Column="2"
@@ -126,10 +126,10 @@
 						Grid.Column="1"
 						Style="{StaticResource BodyLargeTextBlockStyle}"
 						Text="{x:Bind Title}" />
-					<TextBlock
-						Grid.Row="1"
-						Grid.Column="1"
-						Text="{x:Bind Additional}" />
+					<TextBlock Grid.Row="1" Grid.Column="1">
+						<Run Text="{x:Bind Artist}" />
+						<Run Text="{x:Bind Album}" />
+					</TextBlock>
 					<TextBlock
 						Grid.RowSpan="2"
 						Grid.Column="2"

@@ -26,8 +26,8 @@ namespace Spockify.Extensions
 				? view.OrderByDescending(x => x.TimeStamp)
 				: view.OrderBy(x => x.TimeStamp),
 				Sortings.Artist => direction == SortDirection.Descending
-				? view.OrderByDescending(x => x.Additional)
-				: view.OrderBy(x => x.Additional),
+				? view.OrderByDescending(x => x.Artist)
+				: view.OrderBy(x => x.Artist),
 				Sortings.Title => direction == SortDirection.Descending
 				? view.OrderByDescending(x => x.Title)
 				: view.OrderBy(x => x.Title),

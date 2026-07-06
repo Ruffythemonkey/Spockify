@@ -25,10 +25,18 @@ namespace Spockify.Models.DBEntity
 		public string Thumbnail { get; set; } = null!;
 
 		/// <summary>
-		/// Additional Information
+		/// Song Artist
 		/// </summary>
-		public string Additional { get; set; } = null!;
+		public string Artist { get; set; } = null!;
 
+		/// <summary>
+		/// Song Album
+		/// </summary>
+		public string Album { get; set; } = null!;
+
+		/// <summary>
+		/// Track length
+		/// </summary>
 		public string Playtime { get; set; } = null!;
 
 		public SongEntity()
@@ -40,7 +48,8 @@ namespace Spockify.Models.DBEntity
 			VideoId = yTMusic.videoId;
 			Thumbnail = yTMusic.thumbnail;
 			Playtime = yTMusic.playtime;
-			Additional = yTMusic.addition;
+			Artist = yTMusic.artist;
+			Album = yTMusic.album;
 		}
 	}
 }

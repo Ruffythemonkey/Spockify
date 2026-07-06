@@ -39,26 +39,15 @@ namespace Spockify.ViewModels
 		{
 			if (_player.State == VLCState.Ended && Playlist is not null)
 			{
+				var query = (ISongViewModelByFrame.Get(Playlist) ?? (await songEntityService.SongEntitiesFromPlaylist(Playlist))
+				.SongOrder(Playlist.SortDirection, Playlist.Sorting)).ToList();
 
 
-				var vm = ISongViewModelByFrame.Get();
-		
-
-				var query = (await songEntityService.SongEntitiesFromPlaylist(Playlist))
-				.SongOrder(Playlist.SortDirection, Playlist.Sorting);
-
-				//Todo was ist wenn song gelöscht wurde
-				var idx = query.IndexOf(SongEntity);
-
-				if (idx + 1  < query.Count)
-				{
-					await SetSource(query[idx + 1]);
-				}
-				else
-				{
-					await SetSource(query.First());
-				}
-
+				var idx = SongEntity.ItemIndex;
+				var Item = query.FirstOrDefault(x => x.ItemIndex == idx + 1) 
+				?? query.FirstOrDefault(); //<-- when end of Playlist reach
+				
+				if (Item is SongEntity song) await SetSource(song);					
 			}
 		}
 
