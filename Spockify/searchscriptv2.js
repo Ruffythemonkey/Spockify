@@ -61,17 +61,19 @@ async function main() {
 					?.musicResponsiveListItemFlexColumnRenderer
 					?.text?.runs
 					?.map(x => x.text)
-					.join("")
-					.split(" • ")
+
+			const arrcompiler = mipmap.join("").split(" • ")
 
 			const artist =
-				mipmap[0]
+				arrcompiler[0]
 
 			const album =
-				mipmap[1]
+				arrcompiler.slice(1, -1).join(" - ")
 
 			const playtime =
-				mipmap[2]
+				mipmap
+					.filter(x => x !== " • ")
+					.at(-1);
 
 			const thumbnail =
 				renderer.thumbnail

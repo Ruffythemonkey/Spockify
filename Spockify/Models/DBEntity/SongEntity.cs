@@ -48,7 +48,9 @@ namespace Spockify.Models.DBEntity
 			VideoId = yTMusic.videoId;
 			Thumbnail = yTMusic.thumbnail;
 			Playtime = yTMusic.playtime;
+			//Todo 2 or more artist break with " & "
 			Artist = yTMusic.artist;
+			//Todo 2 or more albums break with " - "
 			Album = yTMusic.album;
 		}
 	}

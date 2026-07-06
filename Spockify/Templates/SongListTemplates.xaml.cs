@@ -1,5 +1,6 @@
 ﻿using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Spockify.Models.DBEntity;
 using System;
 
 namespace Spockify.Templates
@@ -39,6 +40,14 @@ namespace Spockify.Templates
 			}
 
 			return $"am {date:dd.MM.yyyy}";
+		}
+
+		private void Hyperlink_Click(Microsoft.UI.Xaml.Documents.Hyperlink sender, Microsoft.UI.Xaml.Documents.HyperlinkClickEventArgs args)
+		{
+			if (Helpers.XDataHelper.GetXData(sender) is SongEntity entity)
+			{
+				//Todo: Hier gehts dann weiter
+			}
 		}
 	}
 
