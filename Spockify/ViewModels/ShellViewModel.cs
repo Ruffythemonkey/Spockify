@@ -19,9 +19,10 @@ namespace Spockify.ViewModels
 		partial void OnSearchBoxChanged(string value)
 			=> navi.Navigate<SearchPage>(value);
 
+
 		[RelayCommand]
 		private void QuerySubmitted()
-		=> navi.Navigate<SearchPage>();
+		=> navi.Navigate<SearchPage>(SearchBox);
 
 	}
 }

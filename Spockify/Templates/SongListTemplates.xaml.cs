@@ -1,6 +1,9 @@
 ﻿using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Spockify.Models.DBEntity;
+using Spockify.Services;
+using Spockify.ViewModels;
+using Spockify.Views;
 using System;
 
 namespace Spockify.Templates
@@ -46,7 +49,7 @@ namespace Spockify.Templates
 		{
 			if (Helpers.XDataHelper.GetXData(sender) is SongEntity entity)
 			{
-				//Todo: Hier gehts dann weiter
+				App.GetService<NavigationService>().Navigate<SearchPage>(entity.Artist);
 			}
 		}
 	}

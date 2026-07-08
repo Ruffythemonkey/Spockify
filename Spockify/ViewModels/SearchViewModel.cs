@@ -5,7 +5,6 @@ using Spockify.Models.DBEntity;
 using Spockify.Services;
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text.Json;
 using System.Threading;
@@ -22,6 +21,8 @@ namespace Spockify.ViewModels
 
 		public ICollection<SongEntity> _SongEntities => _cacheSongs;
 
+		private string? _cacheSearchString;
+
 		public Playlist? _Playlist => null;
 
 		public override void OnNavigatedTo(object? parameter)
@@ -29,6 +30,11 @@ namespace Spockify.ViewModels
 
 		private void Search(string? e)
 		{
+			if (_cacheSearchString == e)
+				return;
+			_cacheSearchString = e;
+			
+
 			if (SongEntityService.SongEntities.Count > 0)
 				SongEntityService.SongEntities.Clear();
 
@@ -72,7 +78,7 @@ namespace Spockify.ViewModels
 							_cacheSongs.Add(SongEntityService.SongEntities.Last());
 						}
 					App.GetService<PlayerControlViewModel>()
-					.SetSongMediaButtonStatus(SongEntityService.SongEntities, Enums.StatusFindMode.ByVideoId);
+					.SetSongMediaButtonStatus(SongEntityService.SongEntities, Enums.StatusFindMode.ById);
 
 				});
 
