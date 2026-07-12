@@ -46,6 +46,22 @@
 					Text="Spockify" />
 			</Border>
 
+			<Button
+				Grid.Column="1"
+				Width="36"
+				Height="36"
+				Margin="-450,0,0,0"
+				Padding="0"
+				HorizontalAlignment="Center"
+				Click="Button_Click"
+				CornerRadius="18">
+				<FontIcon
+					HorizontalAlignment="Center"
+					VerticalAlignment="Center"
+					FontSize="22"
+					Glyph="&#xE80F;" />
+			</Button>
+
 			<AutoSuggestBox
 				xmlns:b="using:Spockify.Behavior"
 				x:Name="FindBox"

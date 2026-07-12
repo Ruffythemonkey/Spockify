@@ -37,5 +37,10 @@ namespace Spockify.Views
 			//TODO: Hier muss noch geschaut werden ob das Enviroment bei einem Fehler geladen ist
 			FindBox.IsEnabled = true;
 		}
-	}
+
+		private void Button_Click(object sender, RoutedEventArgs e)
+		{
+			App.GetService<NavigationService>().Navigate<MainPage>();
+        }
+    }
 }

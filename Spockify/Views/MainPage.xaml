@@ -4,12 +4,90 @@
 	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:i="using:Microsoft.Xaml.Interactivity"
 	xmlns:local="using:Spockify.Views"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	mc:Ignorable="d">
 
-	<Grid>
-		<TextBlock Text="MainPage" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+	<Page.Resources>
+		<DataTemplate
+			xmlns:model="using:Spockify.Models.DBEntity"
+			x:Key="DataCard"
+			x:DataType="model:SongEntity">
+			<Border
+				Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+				BorderBrush="{StaticResource CardStrokeColorDefaultBrush}"
+				BorderThickness="1"
+				CornerRadius="12"
+				PointerEntered="Border_PointerEntered"
+				PointerExited="Border_PointerExited">
+				<Grid
+					Width="192"
+					Padding="8"
+					RowSpacing="8">
+					<Grid.RowDefinitions>
+						<RowDefinition Height="128" />
+						<RowDefinition Height="64" />
+					</Grid.RowDefinitions>
+					<Border
+						Width="128"
+						Height="128"
+						BorderBrush="{StaticResource CardStrokeColorDefaultBrush}"
+						BorderThickness="1"
+						CornerRadius="8">
+						<Image
+							Width="128"
+							Height="128"
+							Source="{x:Bind Thumbnail}" />
+					</Border>
+					<TextBlock
+						Grid.Row="1"
+						Foreground="{ThemeResource ControlStrongFillColorDefaultBrush}"
+						Style="{StaticResource BodyStrongTextBlockStyle}"
+						Text="{x:Bind Title}"
+						TextTrimming="CharacterEllipsis"
+						TextWrapping="Wrap" />
 
+
+					<Button
+						xmlns:con="using:Spockify.Controls.MediaButton"
+						x:Name="PlayGrid"
+						Width="48"
+						Height="48"
+						Margin="64,0,0,6"
+						HorizontalAlignment="Center"
+						VerticalAlignment="Bottom"
+						BorderBrush="{StaticResource CardStrokeColorDefaultBrush}"
+						BorderThickness="1"
+						CornerRadius="24"
+						Opacity="0"
+						Style="{StaticResource ButtonRevealStyle}">
+						<con:MediaButton
+							ParentFocus="True"
+							SongSource="{x:Bind}"
+							State="{x:Bind MediaButtonState, Mode=OneWay}" />
+						<!--<FontIcon Foreground="White" Glyph="&#xF5B0;" />-->
+						<Button.Resources>
+							<SolidColorBrush
+								x:Key="ButtonRevealBackground"
+								Opacity="0.5"
+								Color="BlueViolet" />
+							<SolidColorBrush
+								x:Key="ButtonRevealBackgroundPointerOver"
+								Opacity="0.9"
+								Color="BlueViolet" />
+						</Button.Resources>
+					</Button>
+				</Grid>
+
+			</Border>
+		</DataTemplate>
+	</Page.Resources>
+
+	<Grid>
+		<GridView
+			ItemTemplate="{StaticResource DataCard}"
+			ItemsSource="{x:Bind ViewModel.SongEntities}"
+			SelectionMode="None" />
 	</Grid>
 </Page>

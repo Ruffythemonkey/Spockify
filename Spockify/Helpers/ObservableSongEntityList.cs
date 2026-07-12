@@ -1,7 +1,10 @@
-﻿using Spockify.Models.DBEntity;
+﻿using Spockify.Extensions;
+using Spockify.Models;
+using Spockify.Models.DBEntity;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace Spockify.Helpers
 {
@@ -20,6 +23,15 @@ namespace Spockify.Helpers
 			{
 				item.SortOrder = Count + 1;
 				Add(item);
+			}
+		}
+
+		public void AddRange(IEnumerable<YTMusicRequest> enities)
+		{
+			foreach (var item in enities)
+			{
+				Add(item.SongEntity());
+				this.Last().SortOrder = Count + 1;
 			}
 		}
 

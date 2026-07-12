@@ -64,7 +64,7 @@ namespace Spockify.Controls.MediaButton
 			{
 				if (ParentFocus) //Fix when cursor over SongItem
 				{
-					if (SongSource.MediaButtonState == MediaButtonState.Buffering)
+					if (SongSource?.MediaButtonState == MediaButtonState.Buffering)
 					{
 						value = MediaButtonState.Buffering;
 					}
