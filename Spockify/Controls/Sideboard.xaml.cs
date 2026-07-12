@@ -117,7 +117,10 @@ public sealed partial class Sideboard : UserControl
 
 	private void ListViewItem_DragEnter(object sender, DragEventArgs e)
 	{
+		if (sender is FrameworkElement element && element.DataContext is Playlist playlist)
+		{
+			e.DragUIOverride.Caption = playlist.Name;
+		}
 		e.AcceptedOperation = DataPackageOperation.Link;
-
 	}
 }

@@ -1,23 +1,12 @@
 using CommunityToolkit.WinUI;
-using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
-using Microsoft.UI.Xaml.Shapes;
+using Spockify.Helpers;
 using Spockify.Models.DBEntity;
 using Spockify.ViewModels;
 using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
-using Windows.UI;
+using System.Text.Json;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -54,6 +43,21 @@ namespace Spockify.Views
 			{
 				await App.GetService<PlayerControlViewModel>().SetSource(entity);
 			}
+		}
+
+		private void GridView_DragItemsStarting(object sender, DragItemsStartingEventArgs e)
+		{
+			if (e.Items[0] is SongEntity entity)
+			{
+				var j = JsonSerializer.Serialize(entity);
+				e.Data.SetText(j);
+				App.GetService<DragAndDropInstanceHelper>().ReOrderItems = false;
+			}
+		}
+
+		private void GridView_DragItemsCompleted(ListViewBase sender, DragItemsCompletedEventArgs args)
+		{
+			App.GetService<DragAndDropInstanceHelper>().ReOrderItems = true;
 		}
 
 	}

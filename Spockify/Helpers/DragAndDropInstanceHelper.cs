@@ -5,9 +5,12 @@ using System.Runtime.CompilerServices;
 
 namespace Spockify.Helpers
 {
-    class DragAndDropInstanceHelper : INotifyPropertyChanged
-    {
-        public bool ReOrderItems { get; set => SetProperty(ref field, value); } = true;
+	class DragAndDropInstanceHelper : INotifyPropertyChanged
+	{
+		/// <summary>
+		/// Can Reorder Playlists
+		/// </summary>
+		public bool ReOrderItems { get; set => SetProperty(ref field, value); } = true;
 
 		private void SetProperty<T>(ref T field, T value, Action? onChanged = null, [CallerMemberName] string propertyName = "")
 		{

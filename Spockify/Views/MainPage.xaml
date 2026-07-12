@@ -26,10 +26,19 @@
 					Padding="8"
 					RowSpacing="8">
 					<Grid.RowDefinitions>
+						<RowDefinition Height="18" />
 						<RowDefinition Height="128" />
-						<RowDefinition Height="64" />
+						<RowDefinition Height="18" />
 					</Grid.RowDefinitions>
+					<TextBlock
+						Grid.Row="0"
+						HorizontalAlignment="Center"
+						Foreground="{ThemeResource ControlStrongFillColorDefaultBrush}"
+						Style="{StaticResource BodyStrongTextBlockStyle}"
+						Text="{x:Bind Artist}"
+						TextTrimming="CharacterEllipsis" />
 					<Border
+						Grid.Row="1"
 						Width="128"
 						Height="128"
 						BorderBrush="{StaticResource CardStrokeColorDefaultBrush}"
@@ -41,17 +50,18 @@
 							Source="{x:Bind Thumbnail}" />
 					</Border>
 					<TextBlock
-						Grid.Row="1"
+						Grid.Row="2"
+						HorizontalAlignment="Center"
 						Foreground="{ThemeResource ControlStrongFillColorDefaultBrush}"
 						Style="{StaticResource BodyStrongTextBlockStyle}"
 						Text="{x:Bind Title}"
 						TextTrimming="CharacterEllipsis"
 						TextWrapping="Wrap" />
 
-
 					<Button
 						xmlns:con="using:Spockify.Controls.MediaButton"
 						x:Name="PlayGrid"
+						Grid.Row="1"
 						Width="48"
 						Height="48"
 						Margin="64,0,0,6"
@@ -66,7 +76,6 @@
 							ParentFocus="True"
 							SongSource="{x:Bind}"
 							State="{x:Bind MediaButtonState, Mode=OneWay}" />
-						<!--<FontIcon Foreground="White" Glyph="&#xF5B0;" />-->
 						<Button.Resources>
 							<SolidColorBrush
 								x:Key="ButtonRevealBackground"
@@ -86,6 +95,9 @@
 
 	<Grid>
 		<GridView
+			CanDragItems="True"
+			DragItemsCompleted="GridView_DragItemsCompleted"
+			DragItemsStarting="GridView_DragItemsStarting"
 			ItemTemplate="{StaticResource DataCard}"
 			ItemsSource="{x:Bind ViewModel.SongEntities}"
 			SelectionMode="None" />
