@@ -1,4 +1,8 @@
-﻿using Microsoft.UI.Xaml;
+﻿using Microsoft.UI.Windowing;
+using Microsoft.UI.Xaml;
+using Spockify.Extensions;
+using Spockify.ViewModels;
+using Spockify.Views;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -12,10 +16,52 @@ namespace Spockify.Models
 		public event PropertyChangedEventHandler? PropertyChanged;
 
 		public ElementTheme ElementTheme
-		{ get; set => SetProperty(ref field, value); }
+		{ get; set => SetProperty(ref field, value, alwaysRun: ChangeTheme, onChanged: this.Save); }
 		= ElementTheme.Default;
 
-		private void SetProperty<T>(ref T field, T value, Action? onChanged = null, [CallerMemberName] string propertyName = "")
+		public int Volume { get; set => SetProperty(ref field, value, CheckVolume); } = 100;
+
+		public double SideMenuWidth { get; set => SetProperty(ref field, value, CheckSideMenu); } = 222;
+
+		#region Const
+		public readonly double SideMenuMaxWidth = 600;
+		public readonly double SideMenuMinWidth = 120;
+		#endregion
+
+		#region Methodes
+		public void ChangeTheme()
+		{
+			if (App.MainWindow?.Content is FrameworkElement element)
+			{
+				App.MainWindow.AppWindow.TitleBar.PreferredTheme = ElementTheme switch
+				{
+					ElementTheme.Default => TitleBarTheme.UseDefaultAppMode,
+					ElementTheme.Dark => TitleBarTheme.Dark,
+					ElementTheme.Light => TitleBarTheme.Light,
+					_ => TitleBarTheme.UseDefaultAppMode
+				};
+				element.RequestedTheme = this.ElementTheme;
+			}
+		}
+		private void CheckSideMenu()
+		{
+			if (SideMenuWidth < SideMenuMinWidth || SideMenuWidth > SideMenuMaxWidth)
+			{
+				SideMenuWidth = 222;
+				return;
+			}
+			this.Save();
+		}
+		private void CheckVolume()
+		{
+			if (Volume < 0 || Volume > 100)
+			{
+				Volume = 100;
+				return;
+			}
+			this.Save();
+		}
+		private void SetProperty<T>(ref T field, T value, Action? onChanged = null, [CallerMemberName] string propertyName = "", Action? alwaysRun = null)
 		{
 			if (!EqualityComparer<T>.Default.Equals(field, value))
 			{
@@ -23,6 +69,8 @@ namespace Spockify.Models
 				onChanged?.Invoke();
 				PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 			}
+			alwaysRun?.Invoke();
 		}
+		#endregion
 	}
 }

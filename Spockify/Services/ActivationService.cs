@@ -15,7 +15,10 @@ namespace Spockify.Services
 				//ShellPage To Window
 				App.MainWindow.Content = _shellPage;
 
+				App.Settings.ChangeTheme();
+
 				App.MainWindow.Activate();
+			
 			}
 		}
 

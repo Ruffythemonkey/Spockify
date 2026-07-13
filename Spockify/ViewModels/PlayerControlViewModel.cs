@@ -51,6 +51,11 @@ namespace Spockify.ViewModels
 			}
 		}
 
+		public override void OnInitialization()
+		{
+			_player.Volume = App.Settings.Volume;
+		}
+
 		private MediaButtonState PlayerStatusWrapper(VLCState state)
 		{
 			return state switch

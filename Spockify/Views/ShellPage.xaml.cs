@@ -22,12 +22,13 @@ namespace Spockify.Views
 			InitializeComponent();
 
 			App.MainWindow.ExtendsContentIntoTitleBar = true;
-			App.MainWindow.AppWindow.TitleBar.PreferredTheme = TitleBarTheme.UseDefaultAppMode;
+			
 
 			//first navigate
 			App.GetService<NavigationService>().SetMainFrame(navFrame);
 			App.GetService<NavigationService>().Navigate<MainPage>();
 		}
+
 
 		private async void Page_Loaded(object sender, RoutedEventArgs e)
 		{
@@ -42,5 +43,10 @@ namespace Spockify.Views
 		{
 			App.GetService<NavigationService>().Navigate<MainPage>();
         }
-    }
+
+		private void GridSplitter_ManipulationCompleted(object sender, Microsoft.UI.Xaml.Input.ManipulationCompletedRoutedEventArgs e)
+		{
+			App.Settings.SideMenuWidth = ViewModel.SideMenuWidth;
+		}
+	}
 }
