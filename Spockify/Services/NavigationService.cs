@@ -1,9 +1,7 @@
 ﻿using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Navigation;
 using Spockify.Contracts.ViewModels;
 using Spockify.Extensions;
-using Spockify.Interfaces;
 using Spockify.Views;
 using System;
 using System.Collections.Generic;

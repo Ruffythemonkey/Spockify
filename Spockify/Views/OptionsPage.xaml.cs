@@ -30,5 +30,15 @@ namespace Spockify.Views
 			ViewModel = App.GetService<OptionsViewModel>();
 			InitializeComponent();
 		}
+
+
+		private void ComboBox_DropDownClosed(object sender, object e)
+		{
+			if (sender is ComboBox box)
+			{
+				App.Settings.ElementTheme = Enum.GetValues<ElementTheme>()[box.SelectedIndex];
+			}
+
+		}
 	}
 }

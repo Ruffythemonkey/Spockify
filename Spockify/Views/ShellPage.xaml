@@ -16,6 +16,12 @@
 
 	<Page.Resources>
 		<con:DoubleToGridLengthConverter x:Key="DoubleToGridLength" />
+		<Style x:Key="TitleBarButton" TargetType="Button">
+			<Setter Property="Width" Value="36" />
+			<Setter Property="Height" Value="36" />
+			<Setter Property="CornerRadius" Value="18" />
+			<Setter Property="Padding" Value="0" />
+		</Style>
 	</Page.Resources>
 
 	<Grid ColumnSpacing="12" RowSpacing="12">
@@ -41,6 +47,7 @@
 				<ColumnDefinition Width="150" />
 			</Grid.ColumnDefinitions>
 
+			<!--#region Logo-->
 			<Border Background="{StaticResource BetterBlueViolet}" CornerRadius="0 0 12 0">
 				<TextBlock
 					HorizontalAlignment="Center"
@@ -49,22 +56,22 @@
 					Style="{StaticResource SubtitleTextBlockStyle}"
 					Text="Spockify" />
 			</Border>
+			<!--#endregion-->
 
+			<!--#region HomeButton-->
 			<Button
 				Grid.Column="1"
-				Width="36"
-				Height="36"
 				Margin="-450,0,0,0"
-				Padding="0"
 				HorizontalAlignment="Center"
 				Click="Button_Click"
-				CornerRadius="18">
+				Style="{StaticResource TitleBarButton}">
 				<FontIcon
 					HorizontalAlignment="Center"
 					VerticalAlignment="Center"
 					FontSize="22"
 					Glyph="&#xE80F;" />
 			</Button>
+			<!--#endregion-->
 
 			<AutoSuggestBox
 				xmlns:b="using:Spockify.Behavior"
@@ -84,6 +91,17 @@
 					</i:EventTriggerBehavior>
 				</i:Interaction.Behaviors>
 			</AutoSuggestBox>
+
+
+
+			<Button
+				Grid.Column="1"
+				HorizontalAlignment="Right"
+				x:Name="OptionsButton"
+				Click="OptionsButton_Click"
+				Style="{StaticResource CommandBarFlyoutEllipsisButtonStyle}">
+				<FontIcon FontSize="22" Glyph="&#xE713;" />
+			</Button>
 
 		</Grid>
 

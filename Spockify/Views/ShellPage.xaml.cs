@@ -48,5 +48,10 @@ namespace Spockify.Views
 		{
 			App.Settings.SideMenuWidth = ViewModel.SideMenuWidth;
 		}
+
+		private void OptionsButton_Click(object sender, RoutedEventArgs e)
+		{
+			App.GetService<NavigationService>().Navigate<OptionsPage>();
+		}
 	}
 }

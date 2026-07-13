@@ -120,6 +120,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
+  <data name="Dark.Content" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Default.Content" xml:space="preserve">
+    <value>System color scheme</value>
+  </data>
   <data name="Description.Text" xml:space="preserve">
     <value>Description</value>
   </data>
@@ -138,6 +144,9 @@
   <data name="library.Text" xml:space="preserve">
     <value>Library</value>
   </data>
+  <data name="Light.Content" xml:space="preserve">
+    <value>Light</value>
+  </data>
   <data name="MyPlaylist" xml:space="preserve">
     <value>My Playlist</value>
   </data>
@@ -152,5 +161,11 @@
   </data>
   <data name="Save" xml:space="preserve">
     <value>Save</value>
+  </data>
+  <data name="Style.Description" xml:space="preserve">
+    <value>Set the App Color Mode</value>
+  </data>
+  <data name="Style.Header" xml:space="preserve">
+    <value>App Style</value>
   </data>
 </root>

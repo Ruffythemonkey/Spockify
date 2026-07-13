@@ -74,6 +74,7 @@
 						Opacity="0"
 						Style="{StaticResource ButtonRevealStyle}">
 						<con:MediaButton
+							Foreground="White"
 							ParentFocus="True"
 							SongSource="{x:Bind}"
 							State="{x:Bind MediaButtonState, Mode=OneWay}"
