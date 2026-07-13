@@ -57,11 +57,24 @@ namespace Spockify.Controls.MediaButton
 			DependencyProperty.Register(nameof(SongSource), typeof(SongEntity), typeof(MediaButton), new PropertyMetadata(null));
 
 
+
+
+		public bool TabbingEnable
+		{
+			get { return (bool)GetValue(TabbingEnableProperty); }
+			set { SetValue(TabbingEnableProperty, value); }
+		}
+
+		// Using a DependencyProperty as the backing store for TabbingEnable.  This enables animation, styling, binding, etc...
+		public static readonly DependencyProperty TabbingEnableProperty =
+			DependencyProperty.Register(nameof(TabbingEnable), typeof(bool), typeof(MediaButton), new PropertyMetadata(true));
+
+
+
 		public MediaButtonState State
 		{
 			get => (MediaButtonState)GetValue(StateProperty);
-			set  
-			{
+			set {
 				if (ParentFocus) //Fix when cursor over SongItem
 				{
 					if (SongSource?.MediaButtonState == MediaButtonState.Buffering)
@@ -73,7 +86,7 @@ namespace Spockify.Controls.MediaButton
 						value = MediaButtonState.Focused;
 					}
 				}
-				SetValue(StateProperty, value); 
+				SetValue(StateProperty, value);
 			}
 		}
 
@@ -87,7 +100,8 @@ namespace Spockify.Controls.MediaButton
 
 		private async void Grid_Tapped(object sender, TappedRoutedEventArgs e)
 		{
-			await App.GetService<PlayerControlViewModel>().SetSource(this.SongSource);
+			if (TabbingEnable)
+				await App.GetService<PlayerControlViewModel>().SetSource(this.SongSource);
 		}
 
 	}

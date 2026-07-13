@@ -69,13 +69,15 @@
 						VerticalAlignment="Bottom"
 						BorderBrush="{StaticResource CardStrokeColorDefaultBrush}"
 						BorderThickness="1"
+						Click="PlayGrid_Click"
 						CornerRadius="24"
 						Opacity="0"
 						Style="{StaticResource ButtonRevealStyle}">
 						<con:MediaButton
 							ParentFocus="True"
 							SongSource="{x:Bind}"
-							State="{x:Bind MediaButtonState, Mode=OneWay}" />
+							State="{x:Bind MediaButtonState, Mode=OneWay}"
+							TabbingEnable="False" />
 						<Button.Resources>
 							<SolidColorBrush
 								x:Key="ButtonRevealBackground"
