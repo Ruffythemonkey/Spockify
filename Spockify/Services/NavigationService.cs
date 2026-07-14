@@ -127,7 +127,7 @@ namespace Spockify.Services
 			if (!_frame.PageIsActive(pageName))
 			{
 				_frame.Navigate(type);
-				_frame.BackStack.Clear();
+				//_frame.BackStack.Clear();
 			}
 			//Animations.Animations.OpacityFade(1, _frame, TimeSpan.FromMilliseconds(300));
 			Helpers.AnimationHelper.FadeIn(_frame);

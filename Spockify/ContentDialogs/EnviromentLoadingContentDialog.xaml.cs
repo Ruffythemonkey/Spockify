@@ -14,8 +14,10 @@ namespace Spockify.ContentDialogs;
 /// <summary>
 /// An empty page that can be used on its own or navigated to within a Frame.
 /// </summary>
-public sealed partial class EnviromentLoadingContentDialog : Page
+public sealed partial class EnviromentLoadingContentDialog : Page, IDisposable
 {
+
+	public static ContentDialog EnviromentLoadingDialog = new EnviromentLoadingContentDialog().ContentDialog; 
 	public EnviromentLoadingContentDialog()
 	{
 		InitializeComponent();
@@ -40,6 +42,12 @@ public sealed partial class EnviromentLoadingContentDialog : Page
 		}
 	}
 
+	public void Dispose()
+	{	
+	}
+
+	~EnviromentLoadingContentDialog(){ }
+
 	private void EnviromentLoadingContentDialog_Loaded(object sender, RoutedEventArgs e)
 	{
 		ContentDialog.Loaded -= EnviromentLoadingContentDialog_Loaded;
@@ -55,6 +63,7 @@ public sealed partial class EnviromentLoadingContentDialog : Page
 			await service.UpgradeNodeJs();
 
 			ContentDialog.Hide();
+			
 		}
 		catch (Exception ex)
 		{

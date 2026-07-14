@@ -104,9 +104,9 @@ namespace Spockify.ViewModels
 				});
 
 
-				var url = await songCaching.GetCache(songEntity.VideoId, _cts.Token);
+				var stream = await songCaching.GetCache(songEntity.VideoId, _cts.Token);
 
-				await _player.SetSource(url);
+				await _player.SetSourceStream(stream);
 				_player.PropertyChanged += PlayerStatusChanged;
 
 			}

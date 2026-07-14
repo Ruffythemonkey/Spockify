@@ -1,42 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Threading;
+﻿using System.Threading;
 using System.Threading.Tasks;
 using Spockify.Extensions;
-using System.Net.Http;
+using System.IO;
 
 namespace Spockify.Services
 {
 	public class SongCachingService
 	{
-		private Dictionary<string, string> _cache = new();
 
-		public async Task<string> GetCache(string vID, CancellationToken token)
+		public async Task<Stream> GetCache(string vID, CancellationToken token)
 		{
-			if (_cache.TryGetValue(vID, out var value))
+			string file = LocalDataAppPath.LocalDataFile($"data/cache/{vID}.cache");
+			if (File.Exists(file))
 			{
-				//Todo: Http Check
-				try
-				{
-					using HttpClient http = new();
-					var resp = await http.GetAsync(value, HttpCompletionOption.ResponseHeadersRead, token);
-					resp.EnsureSuccessStatusCode();
-					return value;
-				}
-				catch(OperationCanceledException)
-				{
-					throw;
-				}
-				catch (Exception)
-				{
-				}
+				return File.OpenRead(file);
 			}
 
 			string req = await AppPlayerExtensions.FetchSourceUrl(vID, token);
-			
-			_cache.Add(vID, req);
-			return req;
+			return new RangeCachedStream(req, file);
 		}
-
 	}
 }

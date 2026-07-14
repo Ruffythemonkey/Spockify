@@ -30,15 +30,6 @@ namespace Spockify.Views
 		}
 
 
-		private async void Page_Loaded(object sender, RoutedEventArgs e)
-		{
-			ContentDialogs.EnviromentLoadingContentDialog envUpgrade = new();
-			await envUpgrade.ContentDialog.ShowAsync();
-
-			//TODO: Hier muss noch geschaut werden ob das Enviroment bei einem Fehler geladen ist
-			FindBox.IsEnabled = true;
-		}
-
 		private void Button_Click(object sender, RoutedEventArgs e)
 		{
 			App.GetService<NavigationService>().Navigate<MainPage>();

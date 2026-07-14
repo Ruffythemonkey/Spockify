@@ -1,6 +1,8 @@
 ﻿using LibVLCSharp.Shared;
+using Spockify.Extensions;
 using System;
 using System.ComponentModel;
+using System.IO;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 
@@ -45,7 +47,7 @@ namespace Spockify.Helpers
 		{
 			var oldmedia = _mediaPlayer.Media;
 			oldmedia?.StateChanged -= Media_StateChanged;
-			
+
 
 			Media media = new(_libvlc, new Uri(url));
 			media.StateChanged += Media_StateChanged;
@@ -55,7 +57,29 @@ namespace Spockify.Helpers
 			_mediaPlayer.Stop();
 			_mediaPlayer.Media = null;
 			Duration = TimeSpan.Zero;
-			
+
+			oldmedia?.Dispose();
+			_mediaPlayer.Media = media;
+
+			if (autoPlayMedia)
+				_mediaPlayer.Play();
+		}
+
+		public async Task SetSourceStream(Stream stream, bool autoPlayMedia = true)
+		{
+			var oldmedia = _mediaPlayer.Media;
+			oldmedia?.StateChanged -= Media_StateChanged;
+
+
+			Media media = new(_libvlc, new StreamMediaInput(stream));
+			media.StateChanged += Media_StateChanged;
+
+			//await media.Parse(MediaParseOptions.ParseNetwork);
+
+			_mediaPlayer.Stop();
+			_mediaPlayer.Media = null;
+			Duration = TimeSpan.Zero;
+
 			oldmedia?.Dispose();
 			_mediaPlayer.Media = media;
 

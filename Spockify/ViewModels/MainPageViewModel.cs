@@ -1,6 +1,7 @@
 ﻿using Spockify.Extensions;
 using Spockify.Helpers;
 using Spockify.Models;
+using Spockify.Services;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -24,6 +25,10 @@ namespace Spockify.ViewModels
 
 		private async Task FetchStartData()
 		{
+			await ActivationService.isReady.Task;
+			await ContentDialogs.EnviromentLoadingContentDialog
+			.EnviromentLoadingDialog
+			.ShowAsync();
 
 			var nodejs = new nodeprovider.Helpers.NodeProcess();
 
