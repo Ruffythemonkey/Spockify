@@ -52,7 +52,7 @@ public sealed partial class EditPlaylistContentControl : Page, INotifyPropertyCh
 	public EditPlaylistContentControl(Playlist playlist)
 	{
 		_binPlaylist = playlist;
-		_playlist = playlist.DeepClone(); //new(){ Cover = playlist.Cover,Name = playlist.Name,Description = playlist.Description};
+		_playlist = playlist.DeepClone();
 		ImageIcon = _playlist.Cover is null ? Visibility.Visible : Visibility.Collapsed;
 		InitializeComponent();
 	}
