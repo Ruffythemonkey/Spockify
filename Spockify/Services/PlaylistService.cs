@@ -83,6 +83,8 @@ public class PlaylistService
 			song.Id = new Guid();
 			song.PlaylistId = playlist.Id;
 			song.SortOrder = 1;
+			song.TimeStamp = DateTime.Now;
+
 			await db.SongEntities.AddAsync(song);
 			await db.SaveChangesAsync();
 		}
