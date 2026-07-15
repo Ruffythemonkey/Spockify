@@ -12,7 +12,8 @@
 	xmlns:m="using:Spockify.ViewModels"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	xmlns:ui="using:CommunityToolkit.WinUI"
-	mc:Ignorable="d" NavigationCacheMode="Enabled">
+	NavigationCacheMode="Enabled"
+	mc:Ignorable="d">
 
 	<Page.Resources>
 		<h:BindingProxy x:Key="vm" Data="{x:Bind ViewModel.SelectedPlaylist, Mode=OneWay}" />
