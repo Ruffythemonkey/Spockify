@@ -54,13 +54,13 @@
 
 
   <ItemGroup>
-	  <PackageReference Include="CommunityToolkit.Labs.WinUI.MarqueeText" Version="0.1.250828-build.2223" />
 	  <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 	  <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.2.251219" />
 	  <PackageReference Include="CommunityToolkit.WinUI.Controls.Sizers" Version="8.2.251219" />
 	  <PackageReference Include="CommunityToolkit.WinUI.Converters" Version="8.2.251219" />
 	  <PackageReference Include="CommunityToolkit.WinUI.Extensions" Version="8.2.251219" />
 	  <PackageReference Include="dlpprovider" Version="1.1.0" />
+	  <PackageReference Include="escsoft.MarqueeTextBlock" Version="1.0.1" />
 	  <PackageReference Include="LibVLCSharp" Version="3.10.0" />
 	  <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.9" />
 	  <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.9" />

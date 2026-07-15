@@ -48,8 +48,9 @@ namespace Spockify.Controls
 			TrackThumb = ((FrameworkElement)VolumeSlider).FindDescendant<Thumb>();
 			TrackThumb?.Opacity = 0;
 
+
 			//hide TackSlider Track
-			//((FrameworkElement)VolumeSlider).FindDescendant("HorizontalTrackRect")?.Visibility = Visibility.Collapsed;
+			((FrameworkElement)VolumeSlider).FindDescendant("HorizontalTrackRect")?.Visibility = Visibility.Collapsed;
 		}
 
 		private void VolumeSlider_ManipulationCompleted(object sender, ManipulationCompletedRoutedEventArgs e)

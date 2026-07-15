@@ -15,13 +15,18 @@
 		</Grid.ColumnDefinitions>
 
 		<FontIcon Glyph="{x:Bind local:VolumeControl.VolumeIconByDouble(VolumeSlider.Value), Mode=OneWay}" />
+		<ProgressBar
+			Grid.Column="1"
+			Width="{Binding ElementName=VolumeSlider, Path=Width}"
+			Foreground="{StaticResource BetterBlueViolet}"
+			Value="{x:Bind ViewModel._player.Volume, Mode=OneWay}" />
 		<Slider
 			x:Name="VolumeSlider"
 			Grid.Column="1"
 			Width="200"
 			VerticalAlignment="Center"
 			Background="Transparent"
-			Foreground="{StaticResource BetterBlueViolet}"
+			Foreground="Transparent"
 			Loaded="VolumeSlider_Loaded"
 			ManipulationCompleted="VolumeSlider_ManipulationCompleted"
 			ManipulationMode="TranslateX"
@@ -29,15 +34,14 @@
 			Minimum="0"
 			PointerEntered="VolumeSlider_PointerEntered"
 			PointerExited="VolumeSlider_PointerExited"
-			Style="{StaticResource DefaultSliderStyle}"
 			Value="{x:Bind ViewModel._player.Volume, Mode=TwoWay}">
-			<Slider.Resources>
+			<!--<Slider.Resources>
 				<SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="BlueViolet" />
 				<SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="BlueViolet" />
 				<SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="BlueViolet" />
 				<SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="BlueViolet" />
 				<SolidColorBrush x:Key="SliderThumbBackground" Color="BlueViolet" />
-			</Slider.Resources>
+			</Slider.Resources>-->
 		</Slider>
 	</Grid>
 </UserControl>
