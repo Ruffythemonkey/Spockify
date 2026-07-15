@@ -66,8 +66,9 @@ public sealed partial class Sideboard : UserControl
 
 	private void ListView_DragItemsCompleted(ListViewBase sender, DragItemsCompletedEventArgs args)
 	{
-		if (args.DropResult == Windows.ApplicationModel.DataTransfer.DataPackageOperation.Move)
+		if (args.DropResult == DataPackageOperation.Move)
 		{
+			SetListViewItemAllowDrop(true);
 			_ = PlaylistService.SortAsync();
 		}
 	}
@@ -122,5 +123,21 @@ public sealed partial class Sideboard : UserControl
 			e.DragUIOverride.Caption = playlist.Name;
 		}
 		e.AcceptedOperation = DataPackageOperation.Link;
+	}
+
+	private void SideListView_DragItemsStarting(object sender, DragItemsStartingEventArgs e)
+	{
+		SetListViewItemAllowDrop(false);
+	}
+
+	private void SetListViewItemAllowDrop(bool v)
+	{
+		foreach (var item in SideListView.Items)
+		{
+			if (SideListView.ContainerFromItem(item) is ListViewItem lvi)
+			{
+				lvi.AllowDrop = v;
+			}
+		}
 	}
 }

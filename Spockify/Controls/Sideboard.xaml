@@ -19,7 +19,6 @@
 		<StandardUICommand x:Key="PlaylistNavigate" Command="{x:Bind NavigateCommand}" />
 		<DataTemplate x:Name="ListViewFull" x:DataType="model:Playlist">
 			<ListViewItem
-				AllowDrop="True"
 				DragEnter="ListViewItem_DragEnter"
 				DragOver="ListViewItem_DragEnter"
 				Drop="ListViewItem_Drop">
@@ -69,7 +68,6 @@
 		</DataTemplate>
 		<DataTemplate x:Name="ListViewCompact" x:DataType="model:Playlist">
 			<ListViewItem
-				AllowDrop="True"
 				DragEnter="ListViewItem_DragEnter"
 				DragOver="ListViewItem_DragEnter"
 				Drop="ListViewItem_Drop">
@@ -147,6 +145,7 @@
 			CanDragItems="True"
 			CanReorderItems="{x:Bind DragAndDropHelper.ReOrderItems, Mode=OneWay}"
 			DragItemsCompleted="ListView_DragItemsCompleted"
+			DragItemsStarting="SideListView_DragItemsStarting"
 			IsItemClickEnabled="True"
 			ItemClick="ListView_ItemClick"
 			ItemTemplate="{ThemeResource ListViewFull}"
@@ -155,6 +154,7 @@
 				<Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
 					<Setter Property="Padding" Value="8" />
 					<Setter Property="MinWidth" Value="10" />
+					<Setter Property="AllowDrop" Value="True" />
 				</Style>
 			</ListView.Resources>
 		</ListView>
