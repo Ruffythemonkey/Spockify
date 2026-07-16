@@ -44,12 +44,16 @@ namespace Spockify.Helpers
 
 		public new void Remove(SongEntity entity)
 		{
-			for (int i = entity.SortOrder; i < Count; i++)
+			int idx = entity.ItemIndex;
+			for (int i = 0; i < Count; i++)
 			{
-				this[i].SortOrder -= 1;
+				if (this[i].ItemIndex > idx)
+				{
+					this[i].ItemIndex -= 1;
+					this[i].SortOrder -= 1;
+				}
 			}
 			base.Remove(entity);
-			this.TrySortOrder();
 		}
 	}
 }

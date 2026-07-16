@@ -17,7 +17,7 @@ namespace Spockify.Templates
 		private readonly PlaylistService _playlistService;
 
 		public IAsyncRelayCommand<(Playlist playlist, SongEntity song)> AddPlaylistCommand { get; }
-		
+
 
 		public SongListTemplates()
 		{
@@ -103,9 +103,9 @@ namespace Spockify.Templates
 		private async Task RemoveSong(SongEntity data)
 		{
 			await _playlistService.DeleteSongAsync(data);
-			if(App.GetService<NavigationService>().FrameViewModel() is ISongViewModel songView)
+			if (App.GetService<NavigationService>().FrameViewModel() is ISongViewModel songView)
 			{
-				songView.SongEntities.Remove(data);
+				DispatcherQueue.TryEnqueue(() => songView.SongEntities.Remove(data));
 			}
 		}
 		private async Task AddPlaylist((Playlist playlist, SongEntity song) data)
