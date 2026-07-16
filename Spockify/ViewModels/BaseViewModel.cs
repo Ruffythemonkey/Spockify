@@ -1,13 +1,9 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Dispatching;
 using Spockify.Contracts.ViewModels;
-using Spockify.Helpers;
-using Spockify.Models.DBEntity;
 using Spockify.Services;
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
 
 namespace Spockify.ViewModels
 {
@@ -25,9 +21,6 @@ namespace Spockify.ViewModels
 
 		public PlaylistService PlaylistService => App.GetService<PlaylistService>();
 
-		//public ObservableList<SongEntity> SongEntities { get => App.GetService<SongEntityService>().SongEntities; }
-
-		//public ObservableCollection<Playlist> Playlists { get => App.GetService<PlaylistService>().Playlists; }
 
 		protected BaseViewModel()
 		{

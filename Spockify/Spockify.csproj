@@ -30,7 +30,6 @@
     <None Remove="Controls\MediaButton.xaml" />
     <None Remove="Controls\PlayerControl.xaml" />
     <None Remove="Controls\Sideboard.xaml" />
-    <None Remove="Controls\SongList.xaml" />
     <None Remove="Controls\VolumeControl.xaml" />
     <None Remove="Templates\SongListTemplates.xaml" />
     <None Remove="Views\MainPage.xaml" />
@@ -102,9 +101,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Update="ContentDialogs\CreatePlaylistContentControl.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Controls\SongList.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Update="Controls\PlayerControl.xaml">

@@ -10,6 +10,18 @@
 	mc:Ignorable="d">
 
 	<Grid>
-		<c:SongList CanReorder="False" CompactMode="True" />
+		<ListView
+			CanDragItems="True"
+			CanReorderItems="False"
+			DragItemsCompleted="ListView_DragItemsCompleted"
+			DragItemsStarting="ListView_DragItemsStarting"
+			ItemTemplate="{StaticResource SongListTemplateSearch}"
+			ItemsSource="{x:Bind ViewModel.SongEntities}">
+			<ListView.ItemContainerStyle>
+				<Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+					<Setter Property="Padding" Value="12" />
+				</Style>
+			</ListView.ItemContainerStyle>
+		</ListView>
 	</Grid>
 </Page>

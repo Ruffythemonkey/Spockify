@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Spockify.ContentDialogs;
+using Spockify.Interfaces;
 using Spockify.Services;
 using Spockify.Views;
 using System;
@@ -8,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Spockify.ViewModels
 {
-	public partial class ShellViewModel(NavigationService navi) : BaseViewModel
+	public partial class ShellViewModel(NavigationService navi, SearchViewModel search) : BaseViewModel
 	{
 
 		//public event EventHandler<string>? SearchBoxArgs;
@@ -21,16 +22,26 @@ namespace Spockify.ViewModels
 
 
 		partial void OnSearchBoxChanged(string value)
-			=> navi.Navigate<SearchPage>(value);
+			=> GoNavigate();
 
 
 		[RelayCommand]
 		private void QuerySubmitted()
-		=> navi.Navigate<SearchPage>(SearchBox);
+		=> GoNavigate();
 
 		public double SideMenuMaxWidth = App.Settings.SideMenuMaxWidth;
 		public double SideMenuMinWidth = App.Settings.SideMenuMinWidth;
-		
 
+		private void GoNavigate()
+		{
+			if (!string.IsNullOrWhiteSpace(SearchBox) && !navi.FrameType<SearchPage>())
+			{
+				navi.Navigate<SearchPage>(SearchBox);
+			}
+			else
+			{
+				search.Search(SearchBox);
+			}
+		}
 	}
 }

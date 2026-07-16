@@ -5,6 +5,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Spockify.Extensions;
 using Spockify.Helpers;
+using Spockify.Interfaces;
 using Spockify.Models;
 using Spockify.Services;
 using Spockify.ViewModels;
@@ -64,7 +65,7 @@ namespace Spockify
 			.CreateDefaultBuilder()
 			.ConfigureLogging(loggin =>
 			{
-			loggin.AddFilter("Microsoft.EntityFrameworkCore",LogLevel.Warning);
+				loggin.AddFilter("Microsoft.EntityFrameworkCore", LogLevel.Warning);
 			})
 		.ConfigureServices((context, services) =>
 		{
@@ -77,7 +78,7 @@ namespace Spockify
 			services.AddSingleton<SongCachingService>();
 
 			//Helpers
-			
+
 
 			//Pages
 			services.AddSingleton<ShellPage>();
@@ -92,16 +93,17 @@ namespace Spockify
 			services.AddSingleton<MainPageViewModel>();
 			services.AddSingleton<PlayerControlViewModel>();
 
+
 			//DatabaseContext Entity
 			services.AddDbContextFactory<SpockifyDbContext>(options =>
 			{
 				var path = LocalDataAppPath.LocalDataFile("Data/spocky.db");
 				options.UseSqlite($"Data source={path}")
 				.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
-				
+
 			});
 
-		
+
 
 
 		})

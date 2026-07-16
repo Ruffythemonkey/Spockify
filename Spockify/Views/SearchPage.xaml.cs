@@ -5,12 +5,15 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using Spockify.Helpers;
+using Spockify.Models.DBEntity;
 using Spockify.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
+using System.Text.Json;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
 
@@ -25,10 +28,27 @@ namespace Spockify.Views
 	public sealed partial class SearchPage : Page
 	{
 		public SearchViewModel ViewModel { get; }
+		private DragAndDropInstanceHelper DragAndDropHelper { get => App.GetService<DragAndDropInstanceHelper>(); }
+
 		public SearchPage()
 		{
 			ViewModel = App.GetService<SearchViewModel>();
 			InitializeComponent();
 		}
-	}
+
+		private void ListView_DragItemsStarting(object sender, DragItemsStartingEventArgs e)
+		{
+			if (e.Items[0] is SongEntity song)
+			{
+				DragAndDropHelper.ReOrderItems = false;
+				var str = JsonSerializer.Serialize(song);
+				e.Data.SetText(str);
+			}
+		}
+
+		private void ListView_DragItemsCompleted(ListViewBase sender, DragItemsCompletedEventArgs args)
+		{
+			DragAndDropHelper.ReOrderItems = true;
+		}
+    }
 }

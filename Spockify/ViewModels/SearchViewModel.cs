@@ -9,17 +9,19 @@ using System.Linq;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using Spockify.Helpers;
+using Spockify.Views;
 
 namespace Spockify.ViewModels
 {
-	public partial class SearchViewModel() : BaseViewModel, ISongViewModel
+	public partial class SearchViewModel(NavigationService navi) : BaseViewModel, ISongViewModel
 	{
 
 		CancellationTokenSource _searchTokenSource = new();
 
-		private List<SongEntity> _cacheSongs = new();
+		public ObservableListSongEntity SongEntities = new();
 
-		public ICollection<SongEntity> _SongEntities => _cacheSongs;
+		public ICollection<SongEntity> _SongEntities => SongEntities;
 
 		private string? _cacheSearchString;
 
@@ -28,32 +30,27 @@ namespace Spockify.ViewModels
 		public override void OnNavigatedTo(object? parameter)
 			=> Search(parameter as string);
 
-		private void Search(string? e)
+		public void Search(string? e)
 		{
-			if (_cacheSearchString == e)
-				return;
-			_cacheSearchString = e;
-			
-
-			if (SongEntityService.SongEntities.Count > 0)
-				SongEntityService.SongEntities.Clear();
 
 			if (string.IsNullOrWhiteSpace(e))
 			{
-				FillFromChache();
 				_searchTokenSource.Cancel();
+				if (navi.FrameType<SearchPage>())
+					navi.Navigate<MainPage>();
+
 				return;
 			}
-			_cacheSongs.Clear();
-			_ = FetchAsync(e);
-		}
 
-		private void FillFromChache()
-		{
-			foreach (var item in _cacheSongs)
-			{
-				SongEntityService.SongEntities.Add(item);
-			}
+			if (_cacheSearchString == e?.ToLower())
+				return;
+
+			_cacheSearchString = e?.ToLower();
+
+			if (SongEntities.Count > 0)
+				SongEntities.Clear();
+
+			_ = FetchAsync(e!);
 		}
 
 		private async Task FetchAsync(string e)
@@ -71,14 +68,10 @@ namespace Spockify.ViewModels
 				_dispatcher.TryEnqueue(() =>
 				{
 					if (data is List<YTMusicRequest> yTs && yTs.Count > 0)
-						foreach (var (item, index) in yTs.WithCount())
-						{
+						SongEntities.AddRange(data);
 
-							SongEntityService.SongEntities.Add(item.SongEntity(index));
-							_cacheSongs.Add(SongEntityService.SongEntities.Last());
-						}
 					App.GetService<PlayerControlViewModel>()
-					.SetSongMediaButtonStatus(SongEntityService.SongEntities, Enums.StatusFindMode.ById);
+					.SetSongMediaButtonStatus(SongEntities, Enums.StatusFindMode.ById);
 
 				});
 

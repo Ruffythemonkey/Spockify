@@ -47,6 +47,8 @@ namespace Spockify.Services
 			}
 		}
 
+		public bool FrameType<T>() => _frame.Content is T;
+
 		public object? FrameViewModel() => _frame.GetPageViewModel();
 
 		public NavigationViewItem? GetViewItem(Type type)
