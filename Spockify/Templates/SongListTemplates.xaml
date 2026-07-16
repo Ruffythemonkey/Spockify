@@ -155,6 +155,15 @@
 						Text="{x:Bind Playtime}" />
 				</Grid>
 			</Grid>
+			<ListViewItem.ContextFlyout>
+				<MenuFlyout Opening="MenuFlyout_Opening">
+					<MenuFlyoutSubItem x:Name="MenuPlaylist" x:Uid="Playlist">
+						<MenuFlyoutSubItem.Icon>
+							<FontIcon Glyph="&#xE8D6;" />
+						</MenuFlyoutSubItem.Icon>
+					</MenuFlyoutSubItem>
+				</MenuFlyout>
+			</ListViewItem.ContextFlyout>
 		</ListViewItem>
 
 	</DataTemplate>
