@@ -11,7 +11,7 @@
 	<Grid>
 		<Image x:Name="sourceImage" Stretch="UniformToFill" />
 		<Viewbox x:Name="sourcePath" Visibility="Collapsed">
-			<FontIcon Glyph="{x:Bind Icon}" />
+			<FontIcon Foreground="{ThemeResource ContrastText}" Glyph="{x:Bind Icon}" />
 		</Viewbox>
 	</Grid>
 </UserControl>

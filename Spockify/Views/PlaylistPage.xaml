@@ -46,9 +46,12 @@
 							Height="208"
 							ByteSource="{x:Bind ViewModel.SelectedPlaylist.Cover, Mode=OneWay}" />
 						<StackPanel VerticalAlignment="Center" Spacing="8">
-							<TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{x:Bind ViewModel.SelectedPlaylist.Name, Mode=OneWay}" />
 							<TextBlock
-								Foreground="{StaticResource ControlStrongFillColorDefaultBrush}"
+								Foreground="{ThemeResource ContrastText}"
+								Style="{ThemeResource TitleTextBlockStyle}"
+								Text="{x:Bind ViewModel.SelectedPlaylist.Name, Mode=OneWay}" />
+							<TextBlock
+								Foreground="{ThemeResource ControlStrongFillColorDefaultBrush}"
 								Style="{StaticResource BodyLargeTextBlockStyle}"
 								Text="{x:Bind ViewModel.SelectedPlaylist.Description, Mode=OneWay}" />
 						</StackPanel>
@@ -64,8 +67,11 @@
 						Background="Transparent"
 						BorderThickness="0">
 						<StackPanel Orientation="Horizontal" Spacing="8">
-							<TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Sorting" />
-							<FontIcon Glyph="&#xE71D;" />
+							<TextBlock
+								Foreground="{ThemeResource ContrastText}"
+								Style="{StaticResource BodyStrongTextBlockStyle}"
+								Text="Sorting" />
+							<FontIcon Foreground="{ThemeResource ContrastText}" Glyph="&#xE71D;" />
 						</StackPanel>
 						<Button.Flyout>
 							<Flyout Placement="Bottom">
