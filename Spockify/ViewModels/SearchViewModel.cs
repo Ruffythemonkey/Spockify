@@ -71,7 +71,7 @@ namespace Spockify.ViewModels
 				_dispatcher.TryEnqueue(() =>
 				{
 					if (data is List<YTMusicRequest> yTs && yTs.Count > 0)
-						foreach (var (item, index) in yTs.Select((item, index) => (item, index + 1)))
+						foreach (var (item, index) in yTs.WithCount())
 						{
 
 							SongEntityService.SongEntities.Add(item.SongEntity(index));

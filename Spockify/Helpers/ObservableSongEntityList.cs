@@ -30,8 +30,9 @@ namespace Spockify.Helpers
 		{
 			foreach (var item in enities)
 			{
-				Add(item.SongEntity());
-				this.Last().SortOrder = Count + 1;
+				var a = item.SongEntity(Count + 1);
+				a.SortOrder = Count;
+				Add(a);
 			}
 		}
 
