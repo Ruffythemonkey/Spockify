@@ -19,9 +19,8 @@ namespace Spockify.ViewModels
 
 		CancellationTokenSource _searchTokenSource = new();
 
-		public ObservableListSongEntity SongEntities = new();
+		public ObservableListSongEntity SongEntities { get; } = new();
 
-		public ICollection<SongEntity> _SongEntities => SongEntities;
 
 		private string? _cacheSearchString;
 

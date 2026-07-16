@@ -1,19 +1,31 @@
-﻿using Microsoft.UI.Xaml;
+﻿using CommunityToolkit.Mvvm.Input;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Spockify.Interfaces;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
-using Spockify.ViewModels;
 using Spockify.Views;
 using System;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Input;
 
 namespace Spockify.Templates
 {
 	public partial class SongListTemplates
 	{
+		private readonly PlaylistService _playlistService;
+
+		public IAsyncRelayCommand<(Playlist playlist, SongEntity song)> AddPlaylistCommand { get; }
+		
+
 		public SongListTemplates()
 		{
 			InitializeComponent();
+			AddPlaylistCommand = new AsyncRelayCommand<(Playlist playlist, SongEntity song)>(AddPlaylist);
+			this._playlistService = App.GetService<PlaylistService>();
 		}
+
 		public static string ButifyDateTimeString(DateTime date)
 		{
 			var diff = DateTime.Now - date;
@@ -50,6 +62,62 @@ namespace Spockify.Templates
 			if (Helpers.XDataHelper.GetXData(sender) is SongEntity entity)
 			{
 				App.GetService<NavigationService>().Navigate<SearchPage>(entity.Artist);
+			}
+		}
+
+		private void MenuFlyout_Opening(object sender, object e)
+		{
+			if (sender is MenuFlyout menuFlyout
+			&& menuFlyout.Target is FrameworkElement fe
+			&& fe.DataContext is SongEntity entity)
+			{
+				var menuPlaylist = menuFlyout.Items.FirstOrDefault(x => x.Name == "MenuPlaylist");
+				if (menuPlaylist is MenuFlyoutSubItem submenu)
+				{
+
+					submenu.Items.Clear();
+					var playlists = _playlistService.Playlists;
+
+					foreach (var item in playlists)
+					{
+						if (item.Id == entity.PlaylistId)
+						{
+							continue;
+						}
+
+						var m = new MenuFlyoutItem()
+						{
+							Text = item.Name,
+							Command = AddPlaylistCommand,
+							CommandParameter = (item, entity)
+						};
+						submenu.Items.Add(m);
+					}
+
+					submenu.IsEnabled = submenu.Items.Count > 0;
+
+				}
+			}
+		}
+
+		private async Task RemoveSong(SongEntity data)
+		{
+			await _playlistService.DeleteSongAsync(data);
+			if(App.GetService<NavigationService>().FrameViewModel() is ISongViewModel songView)
+			{
+				songView.SongEntities.Remove(data);
+			}
+		}
+		private async Task AddPlaylist((Playlist playlist, SongEntity song) data)
+		{
+			await _playlistService.AddSong(data.playlist, data.song);
+		}
+
+		private void RemoveMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
+		{
+			if (sender is FrameworkElement fe && fe.DataContext is SongEntity song)
+			{
+				_ = RemoveSong(song);
 			}
 		}
 	}

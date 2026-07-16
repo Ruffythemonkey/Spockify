@@ -153,6 +153,9 @@
   <data name="Ok" xml:space="preserve">
     <value>Ok</value>
   </data>
+  <data name="Playlist.Text" xml:space="preserve">
+    <value>Playlist</value>
+  </data>
   <data name="Playlistname.Text" xml:space="preserve">
     <value>Playlistname</value>
   </data>

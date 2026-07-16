@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.UI.Dispatching;
 using Spockify.Models.DBEntity;
 using System;
 using System.Collections.ObjectModel;
@@ -16,6 +17,8 @@ public class PlaylistService
 		this.dbFactory = dbContext;
 		_ = FillObservable();
 	}
+
+	private DispatcherQueue _dispatcher = DispatcherQueue.GetForCurrentThread();
 
 	public ObservableCollection<Playlist> Playlists { get; } = new();
 
@@ -120,6 +123,23 @@ public class PlaylistService
 		finally { }
 	}
 
+	public async Task DeleteSongAsync(SongEntity song){
+		try
+		{
+			var db = await dbFactory.CreateDbContextAsync();
+			db.SongEntities.Remove(song);
+			await db.SaveChangesAsync();
+		}
+		catch (Exception)
+		{
+		}
+	}
+
+	/// <summary>
+	/// Delete Playlist
+	/// </summary>
+	/// <param name="playlist"></param>
+	/// <returns></returns>
 	public async Task DeleteAsync(Playlist playlist)
 	{
 		try
@@ -140,7 +160,7 @@ public class PlaylistService
 	{
 		await Task.Run(() =>
 		{
-			App.MainWindow.DispatcherQueue.TryEnqueue(() => Playlists.Insert(0, playlist));
+			_dispatcher.TryEnqueue(() => Playlists.Insert(0, playlist));
 		});
 	}
 
@@ -161,11 +181,11 @@ public class PlaylistService
 		{
 			foreach (var item in missing)
 			{
-				App.MainWindow.DispatcherQueue.TryEnqueue(() => Playlists.Add(item));
+				_dispatcher.TryEnqueue(() => Playlists.Add(item));
 			}
 			foreach (var item in discraded)
 			{
-				App.MainWindow.DispatcherQueue.TryEnqueue(() => Playlists.Remove(item));
+				_dispatcher.TryEnqueue(() => Playlists.Remove(item));
 			}
 		});
 

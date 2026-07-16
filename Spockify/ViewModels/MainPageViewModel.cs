@@ -16,9 +16,7 @@ namespace Spockify.ViewModels
 	{
 		private string[] Interests = { "#tekk", "#80s" };
 
-		public ObservableListSongEntity SongEntities = new();
-
-		public ICollection<SongEntity> _SongEntities => SongEntities;
+		public ObservableListSongEntity SongEntities { get; } = new();
 
 		public Playlist? _Playlist => null;
 

@@ -3,11 +3,22 @@ using System.Collections.Generic;
 using System.Linq;
 using Spockify.Enums;
 using System.Collections.ObjectModel;
+using Spockify.Services;
 
 namespace Spockify.Extensions
 {
 	public static class SongEntitiesExtensions
 	{
+
+		public static void TrySortOrder(this ObservableCollection<SongEntity> songs)
+		{
+			var p = App.GetService<PlaylistService>().Playlists.FirstOrDefault(x => x.Id == songs.FirstOrDefault()?.PlaylistId);
+			if (p is Playlist playlist)
+			{
+				songs.SongOrder(p.SortDirection, p.Sorting);
+			}
+
+		}
 		public static void SongOrder(this ObservableCollection<SongEntity> view, SortDirection direction, Sortings sorting)
 		{
 			var queryList = (view as IEnumerable<SongEntity>).SongOrder(direction, sorting);
@@ -39,6 +50,11 @@ namespace Spockify.Extensions
 			return queryList;
 		}
 
+		/// <summary>
+		/// Only by User own Sorting!
+		/// </summary>
+		/// <param name="view"></param>
+		/// <param name="direction"></param>
 		public static void SetOnReorderItems(this ObservableCollection<SongEntity> view, SortDirection direction)
 		{
 			if (direction == SortDirection.Descending)

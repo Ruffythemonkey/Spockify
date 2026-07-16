@@ -76,7 +76,20 @@
 				</Grid>
 
 			</Grid>
-
+			<ListViewItem.ContextFlyout>
+				<MenuFlyout Opening="MenuFlyout_Opening">
+					<MenuFlyoutSubItem x:Name="MenuPlaylist" x:Uid="Playlist">
+						<MenuFlyoutSubItem.Icon>
+							<FontIcon Glyph="&#xE8D6;" />
+						</MenuFlyoutSubItem.Icon>
+					</MenuFlyoutSubItem>
+					<MenuFlyoutItem x:Uid="Remove" Click="RemoveMenuFlyoutItem_Click">
+						<MenuFlyoutItem.Icon>
+							<FontIcon Glyph="&#xE74D;" />
+						</MenuFlyoutItem.Icon>
+					</MenuFlyoutItem>
+				</MenuFlyout>
+			</ListViewItem.ContextFlyout>
 		</ListViewItem>
 
 	</DataTemplate>

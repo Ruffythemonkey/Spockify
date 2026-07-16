@@ -49,6 +49,7 @@ namespace Spockify.Helpers
 				this[i].SortOrder -= 1;
 			}
 			base.Remove(entity);
+			this.TrySortOrder();
 		}
 	}
 }

@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Spockify.Enums;
 using Spockify.Extensions;
+using Spockify.Helpers;
 using Spockify.Interfaces;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
@@ -17,9 +18,7 @@ namespace Spockify.ViewModels
 		[ObservableProperty]
 		public partial Playlist SelectedPlaylist { get; set; } = null!;
 
-		public ObservableCollection<SongEntity> SongEntities { get; set; } = [];
-
-		public ICollection<SongEntity> _SongEntities => SongEntities;
+		public ObservableListSongEntity SongEntities { get; } = [];
 
 		public Playlist? _Playlist => SelectedPlaylist;
 
