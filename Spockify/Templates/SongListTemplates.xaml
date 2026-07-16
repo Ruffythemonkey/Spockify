@@ -78,7 +78,7 @@
 			</Grid>
 			<ListViewItem.ContextFlyout>
 				<MenuFlyout Opening="MenuFlyout_Opening">
-					<MenuFlyoutSubItem x:Name="MenuPlaylist" x:Uid="Playlist">
+					<MenuFlyoutSubItem x:Name="MenuPlaylist" x:Uid="AddToPlaylist">
 						<MenuFlyoutSubItem.Icon>
 							<FontIcon Glyph="&#xE8D6;" />
 						</MenuFlyoutSubItem.Icon>
@@ -157,7 +157,7 @@
 			</Grid>
 			<ListViewItem.ContextFlyout>
 				<MenuFlyout Opening="MenuFlyout_Opening">
-					<MenuFlyoutSubItem x:Name="MenuPlaylist" x:Uid="Playlist">
+					<MenuFlyoutSubItem x:Name="MenuPlaylist" x:Uid="AddToPlaylist">
 						<MenuFlyoutSubItem.Icon>
 							<FontIcon Glyph="&#xE8D6;" />
 						</MenuFlyoutSubItem.Icon>
