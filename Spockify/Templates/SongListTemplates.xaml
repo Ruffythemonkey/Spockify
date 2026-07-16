@@ -9,8 +9,38 @@
 	xmlns:mbutton="using:Spockify.Controls.MediaButton"
 	xmlns:model="using:Spockify.Models.DBEntity">
 
+
+	<MenuFlyout x:Key="PlaylistMenu" Opening="MenuFlyout_Opening">
+		<MenuFlyoutSubItem x:Uid="AddToPlaylist" Tag="MenuPlaylist">
+			<MenuFlyoutSubItem.Icon>
+				<FontIcon Glyph="&#xE8D6;" />
+			</MenuFlyoutSubItem.Icon>
+		</MenuFlyoutSubItem>
+		<MenuFlyoutItem x:Uid="Remove" Click="RemoveMenuFlyoutItem_Click">
+			<MenuFlyoutItem.Icon>
+				<FontIcon Glyph="&#xE74D;" />
+			</MenuFlyoutItem.Icon>
+		</MenuFlyoutItem>
+	</MenuFlyout>
+
+	<MenuFlyout x:Key="SearchMenu" Opening="MenuFlyout_Opening">
+		<MenuFlyoutSubItem x:Uid="AddToPlaylist" Tag="MenuPlaylist">
+			<MenuFlyoutSubItem.Icon>
+				<FontIcon Glyph="&#xE8D6;" />
+			</MenuFlyoutSubItem.Icon>
+		</MenuFlyoutSubItem>
+	</MenuFlyout>
+
+	<MenuFlyout x:Key="MainMenu" Opening="MenuFlyout_Opening">
+		<MenuFlyoutSubItem x:Uid="AddToPlaylist" Tag="MenuPlaylist">
+			<MenuFlyoutSubItem.Icon>
+				<FontIcon Glyph="&#xE8D6;" />
+			</MenuFlyoutSubItem.Icon>
+		</MenuFlyoutSubItem>
+	</MenuFlyout>
+
 	<DataTemplate x:Key="SongListTemplatePlayList" x:DataType="model:SongEntity">
-		<ListViewItem Padding="12">
+		<ListViewItem Padding="12" ContextFlyout="{StaticResource PlaylistMenu}">
 			<a:Interaction.Behaviors>
 				<a:EventTriggerBehavior EventName="PointerEntered">
 					<a:ChangePropertyAction
@@ -74,28 +104,12 @@
 						VerticalAlignment="Center"
 						Text="{x:Bind local:SongListTemplates.ButifyDateTimeString(TimeStamp)}" />
 				</Grid>
-
 			</Grid>
-			<ListViewItem.ContextFlyout>
-				<MenuFlyout Opening="MenuFlyout_Opening">
-					<MenuFlyoutSubItem x:Name="MenuPlaylist" x:Uid="AddToPlaylist">
-						<MenuFlyoutSubItem.Icon>
-							<FontIcon Glyph="&#xE8D6;" />
-						</MenuFlyoutSubItem.Icon>
-					</MenuFlyoutSubItem>
-					<MenuFlyoutItem x:Uid="Remove" Click="RemoveMenuFlyoutItem_Click">
-						<MenuFlyoutItem.Icon>
-							<FontIcon Glyph="&#xE74D;" />
-						</MenuFlyoutItem.Icon>
-					</MenuFlyoutItem>
-				</MenuFlyout>
-			</ListViewItem.ContextFlyout>
 		</ListViewItem>
-
 	</DataTemplate>
 
 	<DataTemplate x:Key="SongListTemplateSearch" x:DataType="model:SongEntity">
-		<ListViewItem>
+		<ListViewItem ContextFlyout="{StaticResource SearchMenu}">
 			<a:Interaction.Behaviors>
 				<a:EventTriggerBehavior EventName="PointerEntered">
 					<a:ChangePropertyAction
@@ -155,15 +169,6 @@
 						Text="{x:Bind Playtime}" />
 				</Grid>
 			</Grid>
-			<ListViewItem.ContextFlyout>
-				<MenuFlyout Opening="MenuFlyout_Opening">
-					<MenuFlyoutSubItem x:Name="MenuPlaylist" x:Uid="AddToPlaylist">
-						<MenuFlyoutSubItem.Icon>
-							<FontIcon Glyph="&#xE8D6;" />
-						</MenuFlyoutSubItem.Icon>
-					</MenuFlyoutSubItem>
-				</MenuFlyout>
-			</ListViewItem.ContextFlyout>
 		</ListViewItem>
 
 	</DataTemplate>

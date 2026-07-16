@@ -71,7 +71,9 @@ namespace Spockify.Templates
 			&& menuFlyout.Target is FrameworkElement fe
 			&& fe.DataContext is SongEntity entity)
 			{
-				var menuPlaylist = menuFlyout.Items.FirstOrDefault(x => x.Name == "MenuPlaylist");
+				var menuPlaylist = menuFlyout.Items
+				.FirstOrDefault(x => (x.Tag is string s) && s == "MenuPlaylist");
+				
 				if (menuPlaylist is MenuFlyoutSubItem submenu)
 				{
 

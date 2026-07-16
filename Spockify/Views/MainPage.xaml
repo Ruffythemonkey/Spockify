@@ -7,7 +7,8 @@
 	xmlns:i="using:Microsoft.Xaml.Interactivity"
 	xmlns:local="using:Spockify.Views"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-	mc:Ignorable="d" NavigationCacheMode="Enabled">
+	NavigationCacheMode="Enabled"
+	mc:Ignorable="d">
 
 	<Page.Resources>
 		<DataTemplate
@@ -18,6 +19,7 @@
 				Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
 				BorderBrush="{StaticResource CardStrokeColorDefaultBrush}"
 				BorderThickness="1"
+				ContextFlyout="{StaticResource MainMenu}"
 				CornerRadius="12"
 				PointerEntered="Border_PointerEntered"
 				PointerExited="Border_PointerExited">

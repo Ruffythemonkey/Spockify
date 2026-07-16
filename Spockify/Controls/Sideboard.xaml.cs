@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Spockify.ContentDialogs;
 using Spockify.Helpers;
+using Spockify.Interfaces;
 using Spockify.Models;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
@@ -44,7 +45,14 @@ public sealed partial class Sideboard : UserControl
 
 	[RelayCommand]
 	private async Task Remove(Playlist e)
-	=> await PlaylistService.DeleteAsync(e);
+	{
+		if (_navi.FrameViewModel() is ISongViewModel songView && Equals(songView._Playlist,e))
+		{
+			_navi.Navigate<MainPage>();
+		}
+		await PlaylistService.DeleteAsync(e);
+	}
+
 
 	[RelayCommand]
 	private async Task Edit(Playlist e)
