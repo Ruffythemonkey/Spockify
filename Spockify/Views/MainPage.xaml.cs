@@ -41,7 +41,7 @@ namespace Spockify.Views
 		{
 			if (sender is Button button && button.DataContext is SongEntity entity)
 			{
-				await App.GetService<PlayerControlViewModel>().SetSource(entity);
+				await App.GetService<PlayerControlViewModel>().SetSourceAsync(entity);
 			}
 		}
 

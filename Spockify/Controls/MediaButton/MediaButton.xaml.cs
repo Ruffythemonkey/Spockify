@@ -101,7 +101,7 @@ namespace Spockify.Controls.MediaButton
 		private async void Grid_Tapped(object sender, TappedRoutedEventArgs e)
 		{
 			if (TabbingEnable)
-				await App.GetService<PlayerControlViewModel>().SetSource(this.SongSource);
+				await App.GetService<PlayerControlViewModel>().SetSourceAsync(this.SongSource);
 		}
 
 	}

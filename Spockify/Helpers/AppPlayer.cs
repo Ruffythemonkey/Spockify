@@ -81,6 +81,7 @@ namespace Spockify.Helpers
 			Duration = TimeSpan.Zero;
 
 			oldmedia?.Dispose();
+			
 			_mediaPlayer.Media = media;
 
 			if (autoPlayMedia)

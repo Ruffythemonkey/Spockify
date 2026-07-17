@@ -1,5 +1,6 @@
 ﻿using dlpprovider.Args;
 using dlpprovider.Extensions;
+using Microsoft.WindowsAppSDK.Runtime;
 using Spockify.Helpers;
 using Spockify.Models.DBEntity;
 using System;
@@ -16,10 +17,12 @@ namespace Spockify.Extensions
 		{
 			public static string SourceString(SongEntity entity) => $"https://music.youtube.com/watch?v={entity.VideoId}";
 
+			public static string SourceString(string vID) => $"https://music.youtube.com/watch?v={vID}";
+
 			public static async Task<string> FetchSourceUrl(string vID, CancellationToken token)
 			{
 				DlpArgs args = new DlpArgs().BestAudio().GetUrl().NoWarnings().UseNodeJs().QuiteMode()
-				.UserArgs(vID);
+				.DownloadUrl(SourceString(vID));
 
 				var d = DateTime.Now;
 
