@@ -15,6 +15,9 @@
 		<converter:GlyphCalculatorPlayPause x:Key="GlyphCalc" />
 		<converter:TimeSpanToStringConverter x:Key="TimeSpanToSting" />
 		<converter:DoubleTotalSecondToStringConverter x:Key="DoubleSecondToString" />
+		<SolidColorBrush x:Key="AppBarToggleButtonBackgroundCheckedPointerOver" Color="{StaticResource BetterBlueVioletColor}" />
+		<SolidColorBrush x:Key="AppBarToggleButtonBackgroundChecked" Color="{StaticResource BetterBlueVioletColor}" />
+		<SolidColorBrush x:Key="AppBarToggleButtonBackgroundCheckedPressed" Color="{StaticResource BetterBlueVioletColor}" />
 	</UserControl.Resources>
 
 
@@ -33,11 +36,11 @@
 			Grid.ColumnSpan="3"
 			HorizontalAlignment="Center"
 			OverflowButtonVisibility="Collapsed">
-			<AppBarButton>
-				<AppBarButton.Icon>
+			<AppBarToggleButton IsChecked="{x:Bind ViewModel.AppSettings.RandomPlay, Mode=TwoWay}" Style="{StaticResource DefaultAppBarToggleButtonStyle}">
+				<AppBarToggleButton.Icon>
 					<FontIcon Glyph="&#xE8B1;" />
-				</AppBarButton.Icon>
-			</AppBarButton>
+				</AppBarToggleButton.Icon>
+			</AppBarToggleButton>
 			<AppBarButton>
 				<AppBarButton.Icon>
 					<FontIcon Glyph="&#xE892;" />
@@ -53,11 +56,11 @@
 					<FontIcon Glyph="&#xE893;" />
 				</AppBarButton.Icon>
 			</AppBarButton>
-			<AppBarButton>
-				<AppBarButton.Icon>
+			<AppBarToggleButton IsChecked="{x:Bind ViewModel.AppSettings.LoopPlay, Mode=TwoWay}">
+				<AppBarToggleButton.Icon>
 					<FontIcon Glyph="&#xE8EE;" />
-				</AppBarButton.Icon>
-			</AppBarButton>
+				</AppBarToggleButton.Icon>
+			</AppBarToggleButton>
 		</CommandBar>
 
 		<TextBlock

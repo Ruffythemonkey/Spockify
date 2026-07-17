@@ -6,6 +6,7 @@ using Spockify.Controls.MediaButton;
 using Spockify.Enums;
 using Spockify.Extensions;
 using Spockify.Helpers;
+using Spockify.Models;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
 using System;
@@ -25,6 +26,8 @@ namespace Spockify.ViewModels
 		public readonly AppPlayer _player = new();
 
 		private CancellationTokenSource _cts = new();
+
+		public AppSettings AppSettings = App.Settings;
 
 		private void PlayerStatusChanged(object? sender, PropertyChangedEventArgs e)
 		{
@@ -55,7 +58,7 @@ namespace Spockify.ViewModels
 
 		public override void OnInitialization()
 		{
-			_player.Volume = App.Settings.Volume;
+			_player.Volume = AppSettings.Volume;
 		}
 
 		private MediaButtonState PlayerStatusWrapper(VLCState state)
@@ -76,6 +79,8 @@ namespace Spockify.ViewModels
 
 		[ObservableProperty]
 		public partial SongEntity SongEntity { get; set; } = null!;
+
+
 
 		[RelayCommand]
 		private void PlayPause() => _player.TogglePlay();

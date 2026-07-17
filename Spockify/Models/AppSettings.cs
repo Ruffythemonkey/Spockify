@@ -19,9 +19,13 @@ namespace Spockify.Models
 		{ get; set => SetProperty(ref field, value, alwaysRun: ChangeTheme, onChanged: this.Save); }
 		= ElementTheme.Default;
 
-		public int Volume { get; set => SetProperty(ref field, value, CheckVolume); } = 100;
+		public int Volume { get; set => SetProperty(ref field, value, onChanged: CheckVolume); } = 75;
 
-		public double SideMenuWidth { get; set => SetProperty(ref field, value, CheckSideMenu); } = 222;
+		public double SideMenuWidth { get; set => SetProperty(ref field, value, onChanged: CheckSideMenu); } = 222;
+
+		public bool LoopPlay { get; set => SetProperty(ref field, value, onChanged: this.Save); } = false;
+
+		public bool RandomPlay { get; set => SetProperty(ref field, value, onChanged: this.Save); } = false;
 
 		#region Const
 		public readonly double SideMenuMaxWidth = 600;

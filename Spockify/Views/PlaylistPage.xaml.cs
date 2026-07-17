@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml.Controls;
 using Spockify.Enums;
 using Spockify.Extensions;
+using Spockify.Helpers;
 using Spockify.Models.DBEntity;
 using Spockify.ViewModels;
 using System.Linq;
@@ -17,6 +18,9 @@ namespace Spockify.Views
 	public sealed partial class PlaylistPage : Page
 	{
 		public PlaylistViewModel ViewModel { get; }
+
+		private DragAndDropInstanceHelper DragHelper = App.GetService<DragAndDropInstanceHelper>();
+
 		public PlaylistPage()
 		{
 			ViewModel = App.GetService<PlaylistViewModel>();
@@ -47,6 +51,7 @@ namespace Spockify.Views
 
 		private void ListView_DragItemsCompleted(ListViewBase sender, DragItemsCompletedEventArgs args)
 		{
+			DragHelper.ReOrderItems = true;
 			if (args.DropResult == Windows.ApplicationModel.DataTransfer.DataPackageOperation.Move)
 			{
 				ViewModel.SongEntities.SetOnReorderItems(ViewModel.SelectedPlaylist.SortDirection);
@@ -56,6 +61,7 @@ namespace Spockify.Views
 
 		private void MainListView_DragItemsStarting(object sender, DragItemsStartingEventArgs e)
 		{
+			DragHelper.ReOrderItems = false;
 			if (e.Items.First() is SongEntity song)
 			{
 				var j = JsonSerializer.Serialize(song);
