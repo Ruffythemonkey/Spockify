@@ -116,6 +116,7 @@
 			<ctrl:Sideboard />
 		</Border>
 
+		<!--#region Main Frame-->
 		<Border
 			Grid.Row="1"
 			Grid.Column="1"
@@ -127,6 +128,7 @@
 			CornerRadius="12">
 			<Frame x:Name="navFrame" IsNavigationStackEnabled="False" />
 		</Border>
+		<!--#endregion-->
 
 		<ctc:GridSplitter
 			Grid.Row="1"
@@ -135,11 +137,13 @@
 			ManipulationCompleted="GridSplitter_ManipulationCompleted" />
 
 
+		<!--#region Player Controls-->
 		<Grid
 			Grid.Row="2"
 			Grid.ColumnSpan="3"
 			HorizontalAlignment="Stretch"
 			ColumnSpacing="12">
+
 			<Grid.Resources>
 				<Style x:Key="ControlBorder" TargetType="Border">
 					<Setter Property="Padding" Value="12" />
@@ -161,8 +165,21 @@
 			</Border>
 
 		</Grid>
+		<!--#endregion-->
 
-
+		<InfoBar
+			x:Name="AppInfoBar"
+			Grid.RowSpan="2"
+			Grid.ColumnSpan="3"
+			Margin="0,0,0,12"
+			HorizontalAlignment="Center"
+			VerticalAlignment="Bottom"
+			IsOpen="False"
+			Severity="Informational">
+			<InfoBar.Resources>
+				<SolidColorBrush x:Key="InfoBarInformationalSeverityBackgroundBrush" Color="{ThemeResource CardStrokeColorDefaultSolid}" />
+			</InfoBar.Resources>
+		</InfoBar>
 
 		<TextBlock
 			Grid.Row="3"

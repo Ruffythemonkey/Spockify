@@ -46,7 +46,7 @@ public sealed partial class Sideboard : UserControl
 	[RelayCommand]
 	private async Task Remove(Playlist e)
 	{
-		if (_navi.FrameViewModel() is ISongViewModel songView && Equals(songView._Playlist,e))
+		if (_navi.FrameViewModel() is ISongViewModel songView && Equals(songView._Playlist, e))
 		{
 			_navi.Navigate<MainPage>();
 		}
@@ -121,6 +121,9 @@ public sealed partial class Sideboard : UserControl
 		{
 			//Todo: Wenn Song schon in Playlist ist wie soll damit umgegangen werden
 			await PlaylistService.AddSong(playlists, request);
+			App.GetService<InfoService>().Message($"Playlist: {request.Title}", $"➡️ {playlists.Name}", 
+			autoclose: TimeSpan.FromSeconds(3),
+			InfoBarSeverity.Success);
 		}
 	}
 

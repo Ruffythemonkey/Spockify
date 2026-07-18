@@ -27,6 +27,7 @@ namespace Spockify.Views
 			//first navigate
 			App.GetService<NavigationService>().SetMainFrame(navFrame);
 			App.GetService<NavigationService>().Navigate<MainPage>();
+			App.GetService<InfoService>().SetInfoBar(AppInfoBar);
 		}
 
 

@@ -30,6 +30,11 @@
 				Opacity="0.5"
 				Color="{StaticResource BetterBlueVioletColor}" />
 
+			<SolidColorBrush
+				x:Key="InfoBackground"
+				Opacity="0.9"
+				Color="{StaticResource BetterBlueVioletColor}" />
+
 			<LinearGradientBrush x:Key="BetterBlueVioletLinear" StartPoint="0,0.5" EndPoint="1,0.5">
 				<GradientStop Offset="0.0" Color="#008A2BE2" />
 				<GradientStop Offset="0.55" Color="#408A2BE2" />
