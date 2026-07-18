@@ -26,6 +26,8 @@ namespace Spockify
 		public MainWindow()
 		{
 			InitializeComponent();
+			this.AppWindow.SetTaskbarIcon("Spockify.ico");
+			this.AppWindow.SetIcon("Spockify.ico");
 		}
 	}
 }

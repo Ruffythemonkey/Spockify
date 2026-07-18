@@ -2,6 +2,7 @@
 using Spockify.Extensions;
 using System;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
@@ -25,18 +26,18 @@ namespace Spockify.Helpers
 
 		public VLCState State { get; set => SetProperty(ref field, value); }
 
-		public int Volume { get; set => SetProperty(ref field, value, () => _mediaPlayer.Volume = value); }
+		public int Volume { get; set => SetProperty(ref field, value, () => _mediaPlayer?.Volume = value); }
 
 		public AppPlayer()
 		{
 			_libvlc = new();
+			_libvlc.SetUserAgent("Spockify", "Spockify");
+			_libvlc.Log += (_, e) => Debug.WriteLine(e.FormattedLog);
 			_mediaPlayer = new(_libvlc);
-			Volume = 50;
 			_mediaPlayer.Playing += _mediaPlayer_Playing;
 			_mediaPlayer.LengthChanged += _mediaPlayer_LengthChanged;
 			_mediaPlayer.PositionChanged += _mediaPlayer_PositionChanged;
 		}
-
 		private void _mediaPlayer_PositionChanged(object? sender, MediaPlayerPositionChangedEventArgs e)
 			=> App.MainWindow?.DispatcherQueue?.TryEnqueue(() => PropertyChanged?.Invoke(this, new(nameof(Postion))));
 
@@ -81,7 +82,7 @@ namespace Spockify.Helpers
 			Duration = TimeSpan.Zero;
 
 			oldmedia?.Dispose();
-			
+
 			_mediaPlayer.Media = media;
 
 			if (autoPlayMedia)

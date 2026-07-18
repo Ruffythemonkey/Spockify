@@ -41,7 +41,7 @@
 					<FontIcon Glyph="&#xE8B1;" />
 				</AppBarToggleButton.Icon>
 			</AppBarToggleButton>
-			<AppBarButton>
+			<AppBarButton Command="{x:Bind ViewModel.UiPreviousPlayCommand}">
 				<AppBarButton.Icon>
 					<FontIcon Glyph="&#xE892;" />
 				</AppBarButton.Icon>
@@ -51,7 +51,7 @@
 					<FontIcon Glyph="{x:Bind ViewModel.SongEntity.MediaButtonState, Converter={StaticResource GlyphCalc}, Mode=OneWay, FallbackValue=&#xE768;}" />
 				</AppBarButton.Icon>
 			</AppBarButton>
-			<AppBarButton>
+			<AppBarButton Command="{x:Bind ViewModel.UiNextPlayCommand}">
 				<AppBarButton.Icon>
 					<FontIcon Glyph="&#xE893;" />
 				</AppBarButton.Icon>

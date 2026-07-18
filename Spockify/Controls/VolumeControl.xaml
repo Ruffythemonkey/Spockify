@@ -34,14 +34,6 @@
 			Minimum="0"
 			PointerEntered="VolumeSlider_PointerEntered"
 			PointerExited="VolumeSlider_PointerExited"
-			Value="{x:Bind ViewModel._player.Volume, Mode=TwoWay}">
-			<!--<Slider.Resources>
-				<SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="BlueViolet" />
-				<SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="BlueViolet" />
-				<SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="BlueViolet" />
-				<SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="BlueViolet" />
-				<SolidColorBrush x:Key="SliderThumbBackground" Color="BlueViolet" />
-			</Slider.Resources>-->
-		</Slider>
+			Value="{x:Bind ViewModel._player.Volume, Mode=TwoWay}" />
 	</Grid>
 </UserControl>

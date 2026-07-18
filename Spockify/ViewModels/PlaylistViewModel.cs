@@ -32,7 +32,7 @@ namespace Spockify.ViewModels
 				SelectedPlaylist = value;
 			});
 
-			var list = (await SongEntityService.SongEntitiesFromPlaylist(value))
+			var list = (await SongEntityService.SongEntitiesAsync(value))
 							.SongOrder(value.SortDirection, value.Sorting);
 
 			//Set the Status if Song Play

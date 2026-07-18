@@ -30,6 +30,16 @@ namespace Spockify.Extensions
 			return values.Select((item, index) => (item, index + 1));
 		}
 
+		public static T? RandomItem<T>(this IEnumerable<T> source)
+		{
+			var list = source as IList<T> ?? source.ToList();
+			if (list.Count == 0)
+			{
+				return default;
+			}
+			return list[Random.Shared.Next(list.Count)];
+		}
+
 	}
 
 }

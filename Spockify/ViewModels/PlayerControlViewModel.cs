@@ -6,6 +6,7 @@ using Spockify.Controls.MediaButton;
 using Spockify.Enums;
 using Spockify.Extensions;
 using Spockify.Helpers;
+using Spockify.Interfaces;
 using Spockify.Models;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
@@ -29,28 +30,50 @@ namespace Spockify.ViewModels
 
 		public AppSettings AppSettings = App.Settings;
 
+		public IQueryable<SongEntity>? Entities;
+
 		private void PlayerStatusChanged(object? sender, PropertyChangedEventArgs e)
 		{
 			if (e.PropertyName == nameof(AppPlayer.State))
 			{
 				SongEntity?.MediaButtonState = PlayerStatusWrapper(_player.State);
-				NextPlay();
+
+				//play next when Song Ended
+				if (_player.State == VLCState.Ended) _ = NextPlay();
 			}
 		}
 
-		private async void NextPlay()
+		private async Task NextPlay(int next = 1)
 		{
-			if (_player.State == VLCState.Ended && Playlist is not null)
+			if (Playlist is not null)
+			{
+				if (ISongViewModelByFrame.Get(Playlist) is ICollection<SongEntity> songs)
+					Entities = songs.AsQueryable();
+				//Is Object in View
+				else
+					Entities = await songEntityService.SongEntitiesUiSortetAsync(Playlist);
+				//Is Object not in View
+			}
+
+			if (Entities is not null)
 			{
 
-
-				var query = (ISongViewModelByFrame.Get(Playlist) ?? (await songEntityService.SongEntitiesFromPlaylist(Playlist))
-				.SongOrder(Playlist.SortDirection, Playlist.Sorting)).ToList();
-
-
+				var query = Entities.ToList();
 				var idx = SongEntity.ItemIndex;
-				var Item = query.FirstOrDefault(x => x.ItemIndex == idx + 1)
-				?? query.FirstOrDefault(); //<-- when end of Playlist reach
+
+				var Item = query.FirstOrDefault(x => x.ItemIndex == idx + next);
+				//<-- when end of Playlist reach
+
+				if (AppSettings.LoopPlay && Item is null)
+				{
+					Item = query.FirstOrDefault();
+				}
+
+				if (AppSettings.RandomPlay)
+				{
+					Item = query.RandomItem();
+				}
+
 
 				if (Item is SongEntity song) await SetSourceHardAsync(song);
 			}
@@ -58,7 +81,9 @@ namespace Spockify.ViewModels
 
 		public override void OnInitialization()
 		{
-			_player.Volume = AppSettings.Volume;
+			//var x = AppSettings.Volume;
+		_player.Volume = AppSettings.Volume;
+			
 		}
 
 		private MediaButtonState PlayerStatusWrapper(VLCState state)
@@ -80,10 +105,14 @@ namespace Spockify.ViewModels
 		[ObservableProperty]
 		public partial SongEntity SongEntity { get; set; } = null!;
 
-
-
 		[RelayCommand]
 		private void PlayPause() => _player.TogglePlay();
+
+		[RelayCommand]
+		private async Task UiNextPlay() => await NextPlay();
+
+		[RelayCommand]
+		private async Task UiPreviousPlay() => await NextPlay(-1);
 
 		private async Task SetSourceHardAsync(SongEntity songEntity)
 			=> await PlayerInitialisation(songEntity);
@@ -102,6 +131,9 @@ namespace Spockify.ViewModels
 
 			try
 			{
+				//cache Queryable
+				Entities = ISongViewModelByFrame.Get()?.SongEntities.AsQueryable();
+
 				_player.PropertyChanged -= PlayerStatusChanged;
 				_player.Stop();
 
