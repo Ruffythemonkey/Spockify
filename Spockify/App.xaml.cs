@@ -77,6 +77,7 @@ namespace Spockify
 			services.AddSingleton<DragAndDropInstanceHelper>();
 			services.AddSingleton<SongCachingService>();
 			services.AddSingleton<InfoService>();
+		
 			//Helpers
 
 

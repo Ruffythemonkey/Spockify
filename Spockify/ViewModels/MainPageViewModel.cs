@@ -1,13 +1,11 @@
-﻿using Spockify.Extensions;
+﻿using escsoft.YoutubeMusic.Data;
+using Spockify.Extensions;
 using Spockify.Helpers;
 using Spockify.Interfaces;
-using Spockify.Models;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
 using System;
 using System.Collections.Generic;
-using System.Text;
-using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace Spockify.ViewModels
@@ -17,6 +15,9 @@ namespace Spockify.ViewModels
 		private string[] Interests = { "#tekk", "#80s" };
 
 		public ObservableListSongEntity SongEntities { get; } = new();
+
+		//TODO: For later LazyLoading
+		private Dictionary<string, YTRequestData> IntrestDict = new();
 
 		public Playlist? _Playlist => null;
 
@@ -29,25 +30,30 @@ namespace Spockify.ViewModels
 		private async Task FetchStartData()
 		{
 			await ActivationService.isReady.Task;
-			await ContentDialogs.EnviromentLoadingContentDialog
-			.EnviromentLoadingDialog
-			.ShowAsync();
-
-			var nodejs = new nodeprovider.Helpers.NodeProcess();
-
-			foreach (var item in Interests)
+			try
 			{
-				var req = await nodejs.Console($"searchscriptv2.js \"{item}\"");
-				var data = JsonSerializer.Deserialize<List<YTMusicRequest>>(req);
+				await ContentDialogs.EnviromentLoadingContentDialog
+					.EnviromentLoadingDialog
+					.ShowAsync();
 
-				_dispatcher.TryEnqueue(() =>
+				var nodejs = new nodeprovider.Helpers.NodeProcess();
+
+				foreach (var item in Interests)
 				{
-					if (data is List<YTMusicRequest> requests)
-						SongEntities.AddRange(requests);
-				});
-
-
+					var req = await escsoft.YoutubeMusic.Youtubebei.FetchDataAsync(item);
+					_dispatcher.TryEnqueue(() =>
+					{
+						this.IntrestDict.Add(item, req);
+						if (req.YTEndpoints.Count > 0)
+							SongEntities.AddRange(req.YTEndpoints);
+					});
+				}
 			}
+			catch (Exception ex)
+			{
+				ex.UiErrorMessage();
+			}
+
 		}
 	}
 }

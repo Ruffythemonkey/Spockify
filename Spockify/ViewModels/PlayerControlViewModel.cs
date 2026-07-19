@@ -159,12 +159,7 @@ namespace Spockify.ViewModels
 			}
 			catch (Exception ex)
 			{
-				_dispatcher.TryEnqueue(() =>
-				{
-					App.GetService<InfoService>().Message("Error", ex.Message, Microsoft.UI.Xaml.Controls.InfoBarSeverity.Error);
-				});
-
-
+				ex.UiErrorMessage();
 				SongEntity.MediaButtonState = MediaButtonState.Idle;
 				SongEntity = null!;
 			}

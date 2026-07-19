@@ -38,19 +38,16 @@ namespace Spockify.Views
 			InitializeComponent();
 		}
 
-		private bool CanScroll = true;
+		private bool _isLazyLoading;
 		private async void SearchPage_ViewChanged(object? sender, ScrollViewerViewChangedEventArgs e)
 		{
-			if (!CanScroll) return;
+			if (_isLazyLoading) return;
 
-			var sv = (ScrollViewer)sender;
-
-			if (sv.VerticalOffset >= sv.ScrollableHeight - 300)
+			if (sender is ScrollViewer sv && sv.VerticalOffset >= sv.ScrollableHeight - 300)
 			{
-				CanScroll = false;
+				_isLazyLoading = true;
 				await ViewModel.LazyLoadDataAsync();
-				//await Task.Delay(1000);
-				CanScroll = true;
+				_isLazyLoading = false;
 			}
 		}
 

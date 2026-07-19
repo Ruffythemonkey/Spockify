@@ -1,12 +1,8 @@
 ﻿using Spockify.Extensions;
 using Spockify.Interfaces;
-using Spockify.Models;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Spockify.Helpers;
@@ -20,8 +16,6 @@ namespace Spockify.ViewModels
 	{
 
 		CancellationTokenSource _searchTokenSource = new();
-
-		SemaphoreSlim _lazySlim = new(1, 1);
 
 		public ObservableListSongEntity SongEntities { get; } = new();
 
@@ -65,7 +59,6 @@ namespace Spockify.ViewModels
 			{
 
 				await Task.Delay(250, _searchTokenSource.Token);
-
 				_data = await Youtubebei.FetchDataAsync(e, cancellationToken: _searchTokenSource.Token);
 
 				_dispatcher.TryEnqueue(() =>
@@ -75,17 +68,15 @@ namespace Spockify.ViewModels
 
 					App.GetService<PlayerControlViewModel>()
 					.SetSongMediaButtonStatus(SongEntities, Enums.StatusFindMode.ById);
-
 				});
 
 			}
 			catch (OperationCanceledException)
 			{
-
 			}
-			catch (Exception)
+			catch (Exception ex)
 			{
-
+				ex.UiErrorMessage();
 			}
 
 		}
@@ -94,7 +85,6 @@ namespace Spockify.ViewModels
 		{
 			try
 			{
-				await _lazySlim.WaitAsync(_searchTokenSource.Token);
 				if (_data is not null && _data.CanNext)
 				{
 					_data = await Youtubebei.FetchDataAsync(_data, cancellationToken: _searchTokenSource.Token);
@@ -110,9 +100,12 @@ namespace Spockify.ViewModels
 			}
 			catch (OperationCanceledException)
 			{ }
+			catch (Exception ex)
+			{
+				ex.UiErrorMessage();
+			}
 			finally
 			{
-				_lazySlim.Release();
 			}
 		}
 	}
