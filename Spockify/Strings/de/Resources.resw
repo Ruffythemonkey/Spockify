@@ -123,6 +123,12 @@
   <data name="Cancel" xml:space="preserve">
     <value>Abbrechen</value>
   </data>
+  <data name="Cookie.Description" xml:space="preserve">
+    <value>Gib deinen Browser und das dazugehörige Profil an in dem dein YT Cookie liegt bsp. firefox:lwkshjsdasTrash</value>
+  </data>
+  <data name="Cookie.Header" xml:space="preserve">
+    <value>Browser Cookies</value>
+  </data>
   <data name="Dark.Content" xml:space="preserve">
     <value>Dunkel</value>
   </data>

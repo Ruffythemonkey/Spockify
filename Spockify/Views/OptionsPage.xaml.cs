@@ -40,5 +40,16 @@ namespace Spockify.Views
 			}
 
 		}
+
+		private void TextBox_FocusDisengaged(Control sender, FocusDisengagedEventArgs args)
+		{
+
+        }
+
+		private void TextBox_LostFocus(object sender, RoutedEventArgs e)
+		{
+			var x = App.Settings.CookieBrowserProfile;
+
+		}
 	}
 }

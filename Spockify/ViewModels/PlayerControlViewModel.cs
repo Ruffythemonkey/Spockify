@@ -82,8 +82,8 @@ namespace Spockify.ViewModels
 		public override void OnInitialization()
 		{
 			//var x = AppSettings.Volume;
-		_player.Volume = AppSettings.Volume;
-			
+			_player.Volume = AppSettings.Volume;
+
 		}
 
 		private MediaButtonState PlayerStatusWrapper(VLCState state)
@@ -157,9 +157,16 @@ namespace Spockify.ViewModels
 			catch (OperationCanceledException)
 			{
 			}
-			catch (Exception)
+			catch (Exception ex)
 			{
+				_dispatcher.TryEnqueue(() =>
+				{
+					App.GetService<InfoService>().Message("Error", ex.Message, Microsoft.UI.Xaml.Controls.InfoBarSeverity.Error);
+				});
+
+
 				SongEntity.MediaButtonState = MediaButtonState.Idle;
+				SongEntity = null!;
 			}
 		}
 

@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Threading;
 
 namespace Spockify.Models
 {
@@ -15,9 +16,10 @@ namespace Spockify.Models
 	{
 		public event PropertyChangedEventHandler? PropertyChanged;
 
+		#region Propertys
 		public ElementTheme ElementTheme
 		{ get; set => SetProperty(ref field, value, alwaysRun: ChangeTheme, onChanged: this.Save); }
-		= ElementTheme.Default;
+			= ElementTheme.Default;
 
 		public int Volume { get; set => SetProperty(ref field, value, onChanged: CheckVolume); } = 75;
 
@@ -27,7 +29,11 @@ namespace Spockify.Models
 
 		public bool RandomPlay { get; set => SetProperty(ref field, value, onChanged: this.Save); } = false;
 
+		public string CookieBrowserProfile { get; set => SetProperty(ref field, value, onChanged: this.Save); } = string.Empty;
+		#endregion
+
 		#region Const
+
 		public readonly double SideMenuMaxWidth = 600;
 		public readonly double SideMenuMinWidth = 120;
 		#endregion

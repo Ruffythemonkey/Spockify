@@ -8,18 +8,29 @@
 	xmlns:local="using:Spockify.Views"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	xmlns:ui="using:CommunityToolkit.WinUI"
-	mc:Ignorable="d" NavigationCacheMode="Enabled">
+	NavigationCacheMode="Enabled"
+	mc:Ignorable="d">
 
 	<Grid>
-		<StackPanel Spacing="16">
+		<StackPanel Spacing="0">
 			<ctc:SettingsCard x:Uid="Style" HeaderIcon="{ui:FontIcon Glyph=&#xF08C;}">
-				<ComboBox DropDownClosed="ComboBox_DropDownClosed" SelectedIndex="{x:Bind ViewModel.StyleIndex}">
+				<ComboBox
+					MinWidth="200"
+					DropDownClosed="ComboBox_DropDownClosed"
+					SelectedIndex="{x:Bind ViewModel.StyleIndex}">
 					<ComboBoxItem x:Uid="Default" />
 					<ComboBoxItem x:Uid="Light" />
 					<ComboBoxItem x:Uid="Dark" />
 				</ComboBox>
 			</ctc:SettingsCard>
-
+			<ctc:SettingsCard x:Uid="Cookie" HeaderIcon="{ui:FontIcon Glyph=&#xF6FA;}">
+				<TextBox
+					MinWidth="200"
+					IsSpellCheckEnabled="False"
+					LostFocus="TextBox_LostFocus"
+					PlaceholderText="firefox:sadyxcw.Trash"
+					Text="{x:Bind ViewModel.Data.CookieBrowserProfile, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+			</ctc:SettingsCard>
 		</StackPanel>
 	</Grid>
 </Page>
