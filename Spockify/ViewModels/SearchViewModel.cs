@@ -9,6 +9,7 @@ using Spockify.Helpers;
 using Spockify.Views;
 using escsoft.YoutubeMusic;
 using escsoft.YoutubeMusic.Data;
+using System.Net.Http;
 
 namespace Spockify.ViewModels
 {
@@ -59,7 +60,7 @@ namespace Spockify.ViewModels
 			{
 
 				await Task.Delay(250, _searchTokenSource.Token);
-				_data = await Youtubebei.FetchDataAsync(e, cancellationToken: _searchTokenSource.Token);
+				_data = await Youtubebei.FetchDataAsync(e, HttpCli(), cancellationToken: _searchTokenSource.Token);
 
 				_dispatcher.TryEnqueue(() =>
 				{
@@ -87,7 +88,7 @@ namespace Spockify.ViewModels
 			{
 				if (_data is not null && _data.CanNext)
 				{
-					_data = await Youtubebei.FetchDataAsync(_data, cancellationToken: _searchTokenSource.Token);
+					_data = await Youtubebei.FetchDataAsync(_data, HttpCli(),cancellationToken: _searchTokenSource.Token);
 					_dispatcher.TryEnqueue(() =>
 					{
 						if (_data.YTEndpoints.Count > 0)

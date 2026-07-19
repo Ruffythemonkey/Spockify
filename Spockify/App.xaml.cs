@@ -12,6 +12,7 @@ using Spockify.ViewModels;
 using Spockify.Views;
 using System;
 using System.IO;
+using System.Net.Http;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -39,6 +40,8 @@ namespace Spockify
 		/// </summary>
 		public static NavigationService NavigationService { get; } = App.GetService<NavigationService>();
 
+		public static HttpClient Http() => App.GetService<IHttpClientFactory>().CreateClient();
+
 		/// <summary>
 		/// Get Service From Host ;-D
 		/// </summary>
@@ -60,6 +63,8 @@ namespace Spockify
 		/// </summary>
 		public App()
 		{
+
+		
 			InitializeComponent();
 			Host = Microsoft.Extensions.Hosting.Host
 			.CreateDefaultBuilder()
@@ -77,7 +82,7 @@ namespace Spockify
 			services.AddSingleton<DragAndDropInstanceHelper>();
 			services.AddSingleton<SongCachingService>();
 			services.AddSingleton<InfoService>();
-		
+			services.AddHttpClient();
 			//Helpers
 
 

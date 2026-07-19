@@ -4,6 +4,7 @@ using Spockify.Contracts.ViewModels;
 using Spockify.Services;
 using System;
 using System.Collections.Generic;
+using System.Net.Http;
 
 namespace Spockify.ViewModels
 {
@@ -32,6 +33,7 @@ namespace Spockify.ViewModels
 
 		public virtual void OnInitialization() { }
 
+		public HttpClient HttpCli() => App.GetService<IHttpClientFactory>().CreateClient();
 		public void SetProperty<T>(ref T field, T value, Action? action)
 		{
 			if (!EqualityComparer<T>.Default.Equals(field, value))

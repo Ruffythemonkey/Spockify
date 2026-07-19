@@ -40,7 +40,7 @@ namespace Spockify.ViewModels
 
 				foreach (var item in Interests)
 				{
-					var req = await escsoft.YoutubeMusic.Youtubebei.FetchDataAsync(item);
+					var req = await escsoft.YoutubeMusic.Youtubebei.FetchDataAsync(item, HttpCli());
 					_dispatcher.TryEnqueue(() =>
 					{
 						this.IntrestDict.Add(item, req);
