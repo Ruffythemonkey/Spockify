@@ -23,12 +23,13 @@
 			x:Name="GlyphMediaStatus"
 			Glyph="{x:Bind SongSource.MediaButtonState, Converter={StaticResource GlyphCalc}, Mode=OneWay}"
 			Visibility="Collapsed" />
-		<TextBlock
-			x:Name="TextIndex"
-			VerticalAlignment="Center"
-			Style="{StaticResource BodyLargeStrongTextBlockStyle}"
-			Text="{x:Bind SongSource.ItemIndex.ToString(), Mode=OneWay}"
-			Visibility="Collapsed" />
+		<Canvas VerticalAlignment="Center">
+			<TextBlock
+				x:Name="TextIndex"
+				Style="{StaticResource BodyLargeStrongTextBlockStyle}"
+				Text="{x:Bind SongSource.ItemIndex.ToString(), Mode=OneWay}"
+				Visibility="Collapsed" />
+		</Canvas>
 		<Image
 			x:Name="ImageEquilizer"
 			Source="/Assets/equilizer.gif"

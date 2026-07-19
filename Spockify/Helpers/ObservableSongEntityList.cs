@@ -26,6 +26,16 @@ namespace Spockify.Helpers
 			}
 		}
 
+		public void AddRange(IEnumerable<escsoft.YoutubeMusic.Data.YTEndpointData> datas)
+		{
+			foreach (var item in datas)
+			{
+				var a = item.SongEntity(Count + 1);
+				a.SortOrder = Count;
+				Add(a);
+			}
+		}
+
 		public void AddRange(IEnumerable<YTMusicRequest> enities)
 		{
 			foreach (var item in enities)

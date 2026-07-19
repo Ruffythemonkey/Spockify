@@ -11,6 +11,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Spockify.Helpers;
 using Spockify.Views;
+using escsoft.YoutubeMusic;
+using escsoft.YoutubeMusic.Data;
 
 namespace Spockify.ViewModels
 {
@@ -19,8 +21,11 @@ namespace Spockify.ViewModels
 
 		CancellationTokenSource _searchTokenSource = new();
 
+		SemaphoreSlim _lazySlim = new(1, 1);
+
 		public ObservableListSongEntity SongEntities { get; } = new();
 
+		private YTRequestData? _data;
 
 		private string? _cacheSearchString;
 
@@ -60,14 +65,13 @@ namespace Spockify.ViewModels
 			{
 
 				await Task.Delay(250, _searchTokenSource.Token);
-				var _searchEngine = new nodeprovider.Helpers.NodeProcess();
-				var req = await _searchEngine.Console($"searchscriptv2.js \"{e}\"", _searchTokenSource.Token);
 
-				var data = JsonSerializer.Deserialize<List<YTMusicRequest>>(req);
+				_data = await Youtubebei.FetchDataAsync(e, cancellationToken: _searchTokenSource.Token);
+
 				_dispatcher.TryEnqueue(() =>
 				{
-					if (data is List<YTMusicRequest> yTs && yTs.Count > 0)
-						SongEntities.AddRange(data);
+					if (_data.YTEndpoints.Count > 0)
+						SongEntities.AddRange(_data.YTEndpoints);
 
 					App.GetService<PlayerControlViewModel>()
 					.SetSongMediaButtonStatus(SongEntities, Enums.StatusFindMode.ById);
@@ -84,6 +88,32 @@ namespace Spockify.ViewModels
 
 			}
 
+		}
+
+		public async Task LazyLoadDataAsync()
+		{
+			try
+			{
+				await _lazySlim.WaitAsync(_searchTokenSource.Token);
+				if (_data is not null && _data.CanNext)
+				{
+					_data = await Youtubebei.FetchDataAsync(_data, cancellationToken: _searchTokenSource.Token);
+					_dispatcher.TryEnqueue(() =>
+					{
+						if (_data.YTEndpoints.Count > 0)
+						{
+							SongEntities.AddRange(_data.YTEndpoints);
+						}
+					});
+				}
+
+			}
+			catch (OperationCanceledException)
+			{ }
+			finally
+			{
+				_lazySlim.Release();
+			}
 		}
 	}
 }

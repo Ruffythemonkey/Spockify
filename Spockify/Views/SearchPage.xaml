@@ -11,6 +11,8 @@
 
 	<Grid>
 		<ListView
+			x:Name="ListViewSearch"
+			Loaded="ListViewSearch_Loaded"
 			CanDragItems="True"
 			CanReorderItems="False"
 			DragItemsCompleted="ListView_DragItemsCompleted"

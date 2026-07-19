@@ -1,11 +1,9 @@
 ﻿using dlpprovider.Args;
 using dlpprovider.Extensions;
-using Microsoft.WindowsAppSDK.Runtime;
 using Spockify.Helpers;
 using Spockify.Models.DBEntity;
 using System;
 using System.Diagnostics;
-using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 

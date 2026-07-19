@@ -1,3 +1,4 @@
+using CommunityToolkit.WinUI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -14,6 +15,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text.Json;
+using System.Threading.Tasks;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
 
@@ -36,6 +38,22 @@ namespace Spockify.Views
 			InitializeComponent();
 		}
 
+		private bool CanScroll = true;
+		private async void SearchPage_ViewChanged(object? sender, ScrollViewerViewChangedEventArgs e)
+		{
+			if (!CanScroll) return;
+
+			var sv = (ScrollViewer)sender;
+
+			if (sv.VerticalOffset >= sv.ScrollableHeight - 300)
+			{
+				CanScroll = false;
+				await ViewModel.LazyLoadDataAsync();
+				//await Task.Delay(1000);
+				CanScroll = true;
+			}
+		}
+
 		private void ListView_DragItemsStarting(object sender, DragItemsStartingEventArgs e)
 		{
 			if (e.Items[0] is SongEntity song)
@@ -50,5 +68,11 @@ namespace Spockify.Views
 		{
 			DragAndDropHelper.ReOrderItems = true;
 		}
-    }
+
+		private void ListViewSearch_Loaded(object sender, RoutedEventArgs e)
+		{
+			ListViewSearch.FindDescendant<ScrollViewer>()?.ViewChanged += SearchPage_ViewChanged;
+		}
+
+	}
 }

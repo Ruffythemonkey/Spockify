@@ -53,5 +53,15 @@ namespace Spockify.Models.DBEntity
 			//Todo 2 or more albums break with " - "
 			Album = yTMusic.album;
 		}
+
+		public SongEntity(escsoft.YoutubeMusic.Data.YTEndpointData data)
+		{
+			Title = data.title;
+			VideoId = data.videoId;
+			Thumbnail = data.thumbnail;
+			Playtime = data.playtime;
+			Artist = data.artist;
+			Album = data.album;
+		}
 	}
 }
