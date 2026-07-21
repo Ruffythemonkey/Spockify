@@ -12,7 +12,7 @@ namespace Spockify.Helpers
 	public class AppPlayer : INotifyPropertyChanged
 	{
 
-		private LibVLC _libvlc;
+		public readonly LibVLC _libvlc;
 
 		public readonly MediaPlayer _mediaPlayer;
 

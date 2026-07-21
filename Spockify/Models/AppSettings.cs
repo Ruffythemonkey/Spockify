@@ -1,14 +1,10 @@
 ﻿using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Spockify.Extensions;
-using Spockify.ViewModels;
-using Spockify.Views;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading;
 
 namespace Spockify.Models
 {
@@ -30,6 +26,10 @@ namespace Spockify.Models
 		public bool RandomPlay { get; set => SetProperty(ref field, value, onChanged: this.Save); } = false;
 
 		public string CookieBrowserProfile { get; set => SetProperty(ref field, value, onChanged: this.Save); } = string.Empty;
+
+		public string AudioOutputDevice { get; set => SetProperty(ref field, value, onChanged: this.Save); } = string.Empty;
+
+		public string[] Tags { get; set => SetProperty(ref field, value, onChanged: this.Save); } = ["#tekk", "#80s"]; 
 		#endregion
 
 		#region Const

@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.WinUI;
 using LibVLCSharp.Shared;
+using LibVLCSharp.Shared.Structures;
 using Spockify.Controls.MediaButton;
 using Spockify.Enums;
 using Spockify.Extensions;
@@ -83,6 +84,7 @@ namespace Spockify.ViewModels
 		{
 			//var x = AppSettings.Volume;
 			_player.Volume = AppSettings.Volume;
+			_player._mediaPlayer.SetOutputDevice(App.Settings.AudioOutputDevice);
 
 		}
 
@@ -113,6 +115,13 @@ namespace Spockify.ViewModels
 
 		[RelayCommand]
 		private async Task UiPreviousPlay() => await NextPlay(-1);
+
+		[RelayCommand]
+		public void SetAudioDevice(AudioOutputDevice device)
+		{
+			_player._mediaPlayer.SetOutputDevice(device.DeviceIdentifier);
+			AppSettings.AudioOutputDevice = device.DeviceIdentifier;
+		}
 
 		private async Task SetSourceHardAsync(SongEntity songEntity)
 			=> await PlayerInitialisation(songEntity);

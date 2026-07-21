@@ -57,5 +57,23 @@ namespace Spockify.Controls
 		{
 			App.Settings.Volume = (int)VolumeSlider.Value;
         }
-    }
+
+		private void MenuFlyout_Opening(object sender, object e)
+		{
+			if (sender is MenuFlyout flyout && flyout.Items.Count == 0)
+			{
+				var selectd = ViewModel._player._mediaPlayer.OutputDevice;
+				var devices = ViewModel._player._mediaPlayer.AudioOutputDeviceEnum;//vLC.AudioOutputs;
+
+				foreach (var item in devices)
+				{
+					flyout.Items.Add(new RadioMenuFlyoutItem() { Text = item.Description, 
+					IsChecked = selectd == null && item.DeviceIdentifier == "" ? true : selectd == item.DeviceIdentifier,
+					Command=ViewModel.SetAudioDeviceCommand,
+					CommandParameter=item});
+				}
+
+			}
+		}
+	}
 }
