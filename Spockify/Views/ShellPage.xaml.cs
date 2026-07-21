@@ -1,3 +1,4 @@
+using CommunityToolkit.WinUI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -45,5 +46,10 @@ namespace Spockify.Views
 		{
 			App.GetService<NavigationService>().Navigate<OptionsPage>();
 		}
-	}
+
+		private void FindBox_Loaded(object sender, RoutedEventArgs e)
+		{
+			((UIElement)sender).FindDescendant<TextBox>()?.IsSpellCheckEnabled = false;
+        }
+    }
 }

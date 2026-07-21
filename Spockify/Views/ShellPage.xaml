@@ -78,6 +78,7 @@
 				x:Uid="FindBox"
 				Grid.Column="1"
 				Width="400"
+		Loaded="FindBox_Loaded"
 				HorizontalAlignment="Center"
 				VerticalAlignment="Center"
 				QueryIcon="Find"
