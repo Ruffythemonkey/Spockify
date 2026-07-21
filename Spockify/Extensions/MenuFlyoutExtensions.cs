@@ -61,10 +61,5 @@ namespace Spockify.Extensions
 				await viewModel.FetchFullPlaylist(data.playlist);
 			}
 		}
-
-		//private static int VirtualPlalistViewCalculation(SongEntity item, Playlist playlist, IEnumerable<SongEntity> viewList)
-		//{ 
-
-		//}
 	}
 }

@@ -24,7 +24,6 @@ namespace Spockify.Helpers
 			}
 		}
 
-
 		public new void Add(SongEntity entity)
 		{
 			entity.SortOrder = Count + 1;

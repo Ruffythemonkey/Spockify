@@ -6,8 +6,6 @@ using Spockify.Interfaces;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
 using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 
 namespace Spockify.ViewModels
@@ -29,8 +27,6 @@ namespace Spockify.ViewModels
 				_ = FetchFullPlaylist(playlist);
 			}
 		}
-
-
 
 		public async Task FetchFullPlaylist(Playlist value)
 		{
