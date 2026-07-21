@@ -1,14 +1,12 @@
-﻿using CommunityToolkit.Mvvm.Input;
-using Microsoft.UI.Xaml;
+﻿using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Spockify.Interfaces;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
 using Spockify.Views;
 using System;
-using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Input;
+using Spockify.Extensions;
 
 namespace Spockify.Templates
 {
@@ -16,13 +14,9 @@ namespace Spockify.Templates
 	{
 		private readonly PlaylistService _playlistService;
 
-		public IAsyncRelayCommand<(Playlist playlist, SongEntity song)> AddPlaylistCommand { get; }
-
-
 		public SongListTemplates()
 		{
 			InitializeComponent();
-			AddPlaylistCommand = new AsyncRelayCommand<(Playlist playlist, SongEntity song)>(AddPlaylist);
 			this._playlistService = App.GetService<PlaylistService>();
 		}
 
@@ -68,37 +62,10 @@ namespace Spockify.Templates
 		private void MenuFlyout_Opening(object sender, object e)
 		{
 			if (sender is MenuFlyout menuFlyout
-			&& menuFlyout.Target is FrameworkElement fe
-			&& fe.DataContext is SongEntity entity)
+			&&  menuFlyout.Target.DataContext is SongEntity song)
 			{
-				var menuPlaylist = menuFlyout.Items
-				.FirstOrDefault(x => (x.Tag is string s) && s == "MenuPlaylist");
-				
-				if (menuPlaylist is MenuFlyoutSubItem submenu)
-				{
-
-					submenu.Items.Clear();
-					var playlists = _playlistService.Playlists;
-
-					foreach (var item in playlists)
-					{
-						if (item.Id == entity.PlaylistId)
-						{
-							continue;
-						}
-
-						var m = new MenuFlyoutItem()
-						{
-							Text = item.Name,
-							Command = AddPlaylistCommand,
-							CommandParameter = (item, entity)
-						};
-						submenu.Items.Add(m);
-					}
-
-					submenu.IsEnabled = submenu.Items.Count > 0;
-
-				}
+				var cache = song;
+				menuFlyout.CreatePlaylistItems(cache);
 			}
 		}
 
@@ -109,10 +76,6 @@ namespace Spockify.Templates
 			{
 				DispatcherQueue.TryEnqueue(() => songView.SongEntities.Remove(data));
 			}
-		}
-		private async Task AddPlaylist((Playlist playlist, SongEntity song) data)
-		{
-			await _playlistService.AddSong(data.playlist, data.song);
 		}
 
 		private void RemoveMenuFlyoutItem_Click(object sender, RoutedEventArgs e)

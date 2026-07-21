@@ -23,9 +23,16 @@ namespace Spockify.ViewModels
 		public Playlist? _Playlist => SelectedPlaylist;
 
 		public override void OnNavigatedTo(object? parameter)
-			=> _ = FetchFullPlaylist((parameter as Playlist)!);
+		{
+			if (parameter is Playlist playlist && !Equals(SelectedPlaylist, playlist))
+			{
+				_ = FetchFullPlaylist(playlist);
+			}
+		}
 
-		private async Task FetchFullPlaylist(Playlist value)
+
+
+		public async Task FetchFullPlaylist(Playlist value)
 		{
 			_dispatcher.TryEnqueue(() =>
 			{

@@ -1,10 +1,7 @@
 ﻿using Spockify.Extensions;
-using Spockify.Models;
 using Spockify.Models.DBEntity;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
 
 namespace Spockify.Helpers
 {
@@ -17,15 +14,6 @@ namespace Spockify.Helpers
 		public void BaseRemove(SongEntity entity)
 		=> base.Remove(entity);
 
-		public void AddRange(IEnumerable<SongEntity> entities)
-		{
-			foreach (var item in entities)
-			{
-				item.SortOrder = Count + 1;
-				Add(item);
-			}
-		}
-
 		public void AddRange(IEnumerable<escsoft.YoutubeMusic.Data.YTEndpointData> datas)
 		{
 			foreach (var item in datas)
@@ -36,15 +24,6 @@ namespace Spockify.Helpers
 			}
 		}
 
-		public void AddRange(IEnumerable<YTMusicRequest> enities)
-		{
-			foreach (var item in enities)
-			{
-				var a = item.SongEntity(Count + 1);
-				a.SortOrder = Count;
-				Add(a);
-			}
-		}
 
 		public new void Add(SongEntity entity)
 		{

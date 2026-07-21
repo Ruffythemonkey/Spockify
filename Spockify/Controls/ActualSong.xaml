@@ -9,7 +9,11 @@
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	mc:Ignorable="d">
 
-	<StackPanel Orientation="Horizontal" Spacing="12">
+	<StackPanel
+		ContextFlyout="{StaticResource MainMenu}"
+		DataContext="{x:Bind ViewModel.SongEntity, Mode=OneWay}"
+		Orientation="Horizontal"
+		Spacing="12">
 		<local:CoverImage
 			Width="{StaticResource CoverSize}"
 			Height="{StaticResource CoverSize}"
