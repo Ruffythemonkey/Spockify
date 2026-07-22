@@ -29,13 +29,18 @@ namespace Spockify.Models
 
 		public string AudioOutputDevice { get; set => SetProperty(ref field, value, onChanged: this.Save); } = string.Empty;
 
-		public string[] Tags { get; set => SetProperty(ref field, value, onChanged: this.Save); } = ["#tekk", "#80s"]; 
+		public List<string> Tags { get; set => SetProperty(ref field, value); } = ["#tekk", "#80s"];
 		#endregion
 
 		#region Const
 
 		public readonly double SideMenuMaxWidth = 600;
 		public readonly double SideMenuMinWidth = 120;
+
+		public readonly string[] _tags = ["#tekk","#80s","#70s","#schlaga","#soul"
+		,"#gaming","#pop","#rock","#dance","#classic","#90s","#rap"
+		,"#anime"];
+
 		#endregion
 
 		#region Methodes

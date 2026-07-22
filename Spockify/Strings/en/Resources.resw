@@ -180,4 +180,13 @@
   <data name="Style.Header" xml:space="preserve">
     <value>App Style</value>
   </data>
+  <data name="Tags.Description" xml:space="preserve">
+    <value>Select the musical taste that appeals to you the most here.</value>
+  </data>
+  <data name="Tags.Header" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="TagsTooFew" xml:space="preserve">
+    <value>You must have selected at least {0} tags.</value>
+  </data>
 </root>

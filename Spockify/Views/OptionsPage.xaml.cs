@@ -1,3 +1,4 @@
+using CommunityToolkit.WinUI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -5,6 +6,7 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using Spockify.Extensions;
 using Spockify.ViewModels;
 using System;
 using System.Collections.Generic;
@@ -31,7 +33,6 @@ namespace Spockify.Views
 			InitializeComponent();
 		}
 
-
 		private void ComboBox_DropDownClosed(object sender, object e)
 		{
 			if (sender is ComboBox box)
@@ -41,15 +42,41 @@ namespace Spockify.Views
 
 		}
 
-		private void TextBox_FocusDisengaged(Control sender, FocusDisengagedEventArgs args)
+		private void ToggleButton_Click(object sender, RoutedEventArgs e)
 		{
 
-        }
 
-		private void TextBox_LostFocus(object sender, RoutedEventArgs e)
+			if (sender is ToggleButton b && b.IsChecked is bool IsChecked && b.Content is string str)
+			{
+				if (IsChecked)
+				{
+					App.Settings.Tags.Add(str);
+				}
+				else
+				{
+					if (App.Settings.Tags.Count <= 2)
+					{
+						App.AppInfo().Message("Info",
+						string.Format("TagsTooFew".GetLocalized()!, "2")
+						, autoclose: TimeSpan.FromSeconds(3));
+
+						App.AppInfo().Open();
+						b.IsChecked = true;
+						return;
+					}
+					App.Settings.Tags.Remove(str);
+				}
+				App.Settings.Save();
+			}
+
+		}
+
+		private void ToggleButton_Loaded(object sender, RoutedEventArgs e)
 		{
-			var x = App.Settings.CookieBrowserProfile;
-
+			if (sender is ToggleButton button && button.Content is string str)
+			{
+				button.IsChecked = App.Settings.Tags.Contains(str);
+			}
 		}
 	}
 }

@@ -42,6 +42,8 @@ namespace Spockify
 
 		public static HttpClient Http() => App.GetService<IHttpClientFactory>().CreateClient();
 
+		public static InfoService AppInfo() => App.GetService<InfoService>();
+
 		/// <summary>
 		/// Get Service From Host ;-D
 		/// </summary>

@@ -12,25 +12,55 @@
 	mc:Ignorable="d">
 
 	<Grid>
-		<StackPanel Spacing="0">
-			<ctc:SettingsCard x:Uid="Style" HeaderIcon="{ui:FontIcon Glyph=&#xF08C;}">
-				<ComboBox
-					MinWidth="200"
-					DropDownClosed="ComboBox_DropDownClosed"
-					SelectedIndex="{x:Bind ViewModel.StyleIndex}">
-					<ComboBoxItem x:Uid="Default" />
-					<ComboBoxItem x:Uid="Light" />
-					<ComboBoxItem x:Uid="Dark" />
-				</ComboBox>
-			</ctc:SettingsCard>
-			<ctc:SettingsCard x:Uid="Cookie" HeaderIcon="{ui:FontIcon Glyph=&#xF6FA;}">
-				<TextBox
-					MinWidth="200"
-					IsSpellCheckEnabled="False"
-					LostFocus="TextBox_LostFocus"
-					PlaceholderText="firefox:sadyxcw.Trash"
-					Text="{x:Bind ViewModel.Data.CookieBrowserProfile, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
-			</ctc:SettingsCard>
-		</StackPanel>
+
+		<ScrollViewer>
+			<StackPanel Spacing="0">
+
+				<ctc:SettingsCard x:Uid="Style" HeaderIcon="{ui:FontIcon Glyph=&#xF08C;}">
+					<ComboBox
+						MinWidth="200"
+						DropDownClosed="ComboBox_DropDownClosed"
+						SelectedIndex="{x:Bind ViewModel.StyleIndex}">
+						<ComboBoxItem x:Uid="Default" />
+						<ComboBoxItem x:Uid="Light" />
+						<ComboBoxItem x:Uid="Dark" />
+					</ComboBox>
+				</ctc:SettingsCard>
+
+				<ctc:SettingsCard x:Uid="Cookie" HeaderIcon="{ui:FontIcon Glyph=&#xF6FA;}">
+					<TextBox
+						MinWidth="200"
+						IsSpellCheckEnabled="False"
+						PlaceholderText="firefox:sadyxcw.Trash"
+						Text="{x:Bind ViewModel.Data.CookieBrowserProfile, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+				</ctc:SettingsCard>
+
+				<ctc:SettingsExpander x:Uid="Tags" HeaderIcon="{ui:FontIcon Glyph=&#xE8EC;}">
+					<ctc:SettingsExpander.Items>
+						<ctc:SettingsCard>
+							<ItemsControl MaxWidth="700" ItemsSource="{x:Bind ViewModel.Data._tags}">
+								<ItemsControl.ItemsPanel>
+									<ItemsPanelTemplate>
+										<ctc:WrapPanel
+											HorizontalSpacing="8"
+											Orientation="Horizontal"
+											VerticalSpacing="4" />
+									</ItemsPanelTemplate>
+								</ItemsControl.ItemsPanel>
+								<ItemsControl.ItemTemplate>
+									<DataTemplate>
+										<ToggleButton
+											Click="ToggleButton_Click"
+											Content="{Binding Mode=OneTime}"
+											Loaded="ToggleButton_Loaded" />
+									</DataTemplate>
+								</ItemsControl.ItemTemplate>
+							</ItemsControl>
+						</ctc:SettingsCard>
+					</ctc:SettingsExpander.Items>
+				</ctc:SettingsExpander>
+
+			</StackPanel>
+		</ScrollViewer>
 	</Grid>
 </Page>
