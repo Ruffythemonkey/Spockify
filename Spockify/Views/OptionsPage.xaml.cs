@@ -56,11 +56,11 @@ namespace Spockify.Views
 				{
 					if (App.Settings.Tags.Count <= 2)
 					{
-						App.AppInfo().Message("Info",
+						App.AppInfo.Message("Info",
 						string.Format("TagsTooFew".GetLocalized()!, "2")
 						, autoclose: TimeSpan.FromSeconds(3));
 
-						App.AppInfo().Open();
+						App.AppInfo.Open();
 						b.IsChecked = true;
 						return;
 					}

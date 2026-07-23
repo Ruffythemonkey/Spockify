@@ -7,6 +7,7 @@ using Spockify.Views;
 using System;
 using System.Threading.Tasks;
 using Spockify.Extensions;
+using System.Linq;
 
 namespace Spockify.Templates
 {
@@ -61,11 +62,24 @@ namespace Spockify.Templates
 
 		private void MenuFlyout_Opening(object sender, object e)
 		{
-			if (sender is MenuFlyout menuFlyout
-			&&  menuFlyout.Target.DataContext is SongEntity song)
+			if (sender is MenuFlyout menuFlyout)
 			{
-				var cache = song;
-				menuFlyout.CreatePlaylistItems(cache);
+				if (menuFlyout.Items.FirstOrDefault(x => (x.Tag is string s) && s == "MenuPlaylist")
+				is MenuFlyoutSubItem item)
+				{
+					item.IsEnabled = menuFlyout.Target.DataContext != null;
+					if (!item.IsEnabled)
+					{
+						return;
+					}
+
+					item.Items.Clear();
+					if (menuFlyout.Target.DataContext is SongEntity song)
+					{
+						var cache = song;
+						item.CreatePlaylistItems(cache);
+					}
+				}
 			}
 		}
 

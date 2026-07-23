@@ -15,6 +15,7 @@ using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.DataTransfer;
+using Spockify.Extensions;
 using Windows.Graphics.Printing.PrintSupport;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -121,9 +122,7 @@ public sealed partial class Sideboard : UserControl
 		{
 			//Todo: Wenn Song schon in Playlist ist wie soll damit umgegangen werden
 			await PlaylistService.AddSong(playlists, request);
-			App.GetService<InfoService>().Message($"Playlist: {request.Title}", $"➡️ {playlists.Name}", 
-			autoclose: TimeSpan.FromSeconds(3),
-			InfoBarSeverity.Success);
+			App.AppInfo.CopyToInfoMessage(request.Title, playlists.Name);
 		}
 	}
 

@@ -62,7 +62,7 @@ namespace Spockify
 		/// Ui Message-System
 		/// </summary>
 		/// <returns></returns>
-		public static InfoService AppInfo() => App.GetService<InfoService>();
+		public static InfoService AppInfo { get => App.GetService<InfoService>(); }
 
 		/// <summary>
 		/// Get Service From Host ;-D

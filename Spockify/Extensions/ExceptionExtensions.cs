@@ -10,7 +10,7 @@ namespace Spockify.Extensions
 		{
 			App.MainWindow.DispatcherQueue
 			.TryEnqueue(() 
-			=> App.GetService<InfoService>().Message("Error", ex.Message, InfoBarSeverity.Error));
+			=> App.AppInfo.Message("Error", ex.Message, InfoBarSeverity.Error));
 		}
 	}
 }
