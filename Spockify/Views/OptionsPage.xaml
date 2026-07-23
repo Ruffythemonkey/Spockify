@@ -88,7 +88,10 @@
 
 				<ctc:SettingsExpander Header="Spockify Analytics" HeaderIcon="{ui:FontIcon Glyph=&#xEB05;}">
 					<ctc:SettingsExpander.Items>
-						<ListView ItemTemplate="{StaticResource Analytics}" ItemsSource="{x:Bind ViewModel.Analytics}" />
+						<ctc:SettingsCard ContentAlignment="Left" IsActionIconVisible="False">
+							<ListView ItemTemplate="{StaticResource Analytics}" ItemsSource="{x:Bind ViewModel.Analytics}" />
+						</ctc:SettingsCard>
+
 					</ctc:SettingsExpander.Items>
 				</ctc:SettingsExpander>
 
