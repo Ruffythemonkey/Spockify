@@ -8,5 +8,6 @@ namespace Spockify
 		public DbSet<MainEntity> MainEntities { get; set; }
 		public DbSet<SongEntity> SongEntities { get; set; }
 		public DbSet<Playlist> Playlists { get; set; }
+		public DbSet<Analytics> Analytics { get; set; }
 	}
 }

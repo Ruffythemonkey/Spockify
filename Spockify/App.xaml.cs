@@ -7,6 +7,7 @@ using Spockify.Extensions;
 using Spockify.Helpers;
 using Spockify.Interfaces;
 using Spockify.Models;
+using Spockify.Models.DBEntity;
 using Spockify.Services;
 using Spockify.ViewModels;
 using Spockify.Views;
@@ -33,6 +34,14 @@ namespace Spockify
 
 		public IHost Host { get; }
 
+		/// <summary>
+		/// Service for Analytics
+		/// </summary>
+		public static AnalyticsService Analytics { get; } = App.GetService<AnalyticsService>();
+
+		/// <summary>
+		/// App Settings
+		/// </summary>
 		public static AppSettings Settings { get; } = AppSettingsExtensions.GetSettings;
 
 		/// <summary>
@@ -40,8 +49,16 @@ namespace Spockify
 		/// </summary>
 		public static NavigationService NavigationService { get; } = App.GetService<NavigationService>();
 
+		/// <summary>
+		/// Created HttpClient from Factory
+		/// </summary>
+		/// <returns></returns>
 		public static HttpClient Http() => App.GetService<IHttpClientFactory>().CreateClient();
 
+		/// <summary>
+		/// Ui Message-System
+		/// </summary>
+		/// <returns></returns>
 		public static InfoService AppInfo() => App.GetService<InfoService>();
 
 		/// <summary>
@@ -84,6 +101,7 @@ namespace Spockify
 			services.AddSingleton<DragAndDropInstanceHelper>();
 			services.AddSingleton<SongCachingService>();
 			services.AddSingleton<InfoService>();
+			services.AddSingleton<AnalyticsService>();
 			services.AddHttpClient();
 			//Helpers
 

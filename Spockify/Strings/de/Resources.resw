@@ -129,6 +129,9 @@
   <data name="Cookie.Header" xml:space="preserve">
     <value>Browser Cookies</value>
   </data>
+  <data name="Cookie.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Diese Einstellung ermöglicht es Spockify, das YouTube-Cookie aus Ihrem Browser auszulesen, sodass Sie Titel anhören können, die altersbeschränkt (ab 18 Jahren) oder geografisch gesperrt sind. Wenn Sie unsicher sind, erstellen Sie ein neues YouTube-Konto in einem separaten Profil.</value>
+  </data>
   <data name="Dark.Content" xml:space="preserve">
     <value>Dunkel</value>
   </data>
@@ -181,10 +184,13 @@
     <value>App-Stil</value>
   </data>
   <data name="Tags.Description" xml:space="preserve">
-    <value>Wähle hier aus welcher Musikgeschmack dir am meisten zusagt</value>
+    <value>Wähle hier aus welcher Musikgeschmack dir am meisten zusagt.</value>
   </data>
   <data name="Tags.Header" xml:space="preserve">
     <value>Tags</value>
+  </data>
+  <data name="Tags.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Spockify wird mit der Zeit lernen was du wirklich magst und auf Grundlage dessen dir neue Interessante Song präsentieren. Die Tags dienen nur als Starthilfe :D</value>
   </data>
   <data name="TagsTooFew" xml:space="preserve">
     <value>Du musst mindestens {0} Tags ausgewählt haben</value>

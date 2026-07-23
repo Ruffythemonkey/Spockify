@@ -1,5 +1,4 @@
 ﻿using Spockify.Controls.MediaButton;
-using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Spockify.Models.DBEntity

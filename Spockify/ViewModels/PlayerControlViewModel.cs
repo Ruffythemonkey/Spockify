@@ -162,6 +162,9 @@ namespace Spockify.ViewModels
 				await _player.SetSourceStream(stream);
 				_player.PropertyChanged += PlayerStatusChanged;
 
+				//Analitycs
+				await App.Analytics.AddAnalysticsCountAsync(songEntity.Artist);
+
 			}
 			catch (OperationCanceledException)
 			{

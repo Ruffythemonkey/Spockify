@@ -22,10 +22,7 @@ namespace Spockify.ViewModels
 
 		public override void OnNavigatedTo(object? parameter)
 		{
-			if (parameter is Playlist playlist && !Equals(SelectedPlaylist, playlist))
-			{
-				_ = FetchFullPlaylist(playlist);
-			}
+				_ = FetchFullPlaylist((parameter as Playlist)!);
 		}
 
 		public async Task FetchFullPlaylist(Playlist value)

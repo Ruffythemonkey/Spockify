@@ -129,6 +129,9 @@
   <data name="Cookie.Header" xml:space="preserve">
     <value>Browser Cookies</value>
   </data>
+  <data name="Cookie.ToolTipService.ToolTip" xml:space="preserve">
+    <value>This setting allows Spockify to read the YouTube cookie from your browser, enabling you to listen to songs that are age-restricted (18+) or geo-blocked. If you are unsure, create a new YouTube account in a separate profile.</value>
+  </data>
   <data name="Dark.Content" xml:space="preserve">
     <value>Dark</value>
   </data>
@@ -185,6 +188,9 @@
   </data>
   <data name="Tags.Header" xml:space="preserve">
     <value>Tags</value>
+  </data>
+  <data name="Tags.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Over time, Spockify will learn what you really like and present you with new, interesting songs based on that. The tags just serve as a starting point :D</value>
   </data>
   <data name="TagsTooFew" xml:space="preserve">
     <value>You must have selected at least {0} tags.</value>
