@@ -169,7 +169,9 @@ public class PlaylistService
 		//App.MainWindow.DispatcherQueue.TryEnqueue(() => Playlists.Clear());
 		var db = await dbFactory.CreateDbContextAsync();
 
-		var p = await db.Playlists.OrderBy(x => x.SortOrder).ToListAsync();
+		var p = await db.Playlists.OrderBy(x => x.SortOrder)
+		.Where(x=> x.Id != App._hpId)
+		.ToListAsync();
 
 		//missing
 		var missing = p.Except(Playlists);

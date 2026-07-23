@@ -1,12 +1,10 @@
 ﻿using escsoft.YoutubeMusic.Data;
 using Microsoft.EntityFrameworkCore;
 using Spockify.Extensions;
-using Spockify.Models;
 using Spockify.Models.DBEntity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace Spockify.Services
@@ -15,12 +13,34 @@ namespace Spockify.Services
 	{
 		private readonly IDbContextFactory<SpockifyDbContext> _dbFactory;
 
+		/// <summary>
+		/// Die maximale Anzahl der Songs die erfasst werden sollen
+		/// Ansonsten werden die mit dem kleinsten Count gelöscht
+		/// </summary>
+		private readonly int MaxAnaliticArtists = 20;
+
+		/// <summary>
+		/// Ab wann soll die Analyse starten
+		/// </summary>
+		private readonly int StartAtClick = 3;
+
+		/// <summary>
+		/// Gibt die maximale Anzahl der Artist und Random Layer an 
+		/// </summary>
+		private readonly int MaxLayer = 10;
+
 		public AnalyticsService(IDbContextFactory<SpockifyDbContext> dbContextFactory)
 		{
 			this._dbFactory = dbContextFactory;
 		}
 
 		private Task<SpockifyDbContext> _dbAsync => _dbFactory.CreateDbContextAsync();
+
+		public async Task<List<Analytics>> GetAnalyticsAsync()
+		{
+			using var db = await _dbAsync;
+			return await db.Analytics.OrderByDescending(x => x.Count).ToListAsync();
+		}
 
 		public async Task AddAnalysticsCountAsync(string artistName)
 		{
@@ -34,6 +54,12 @@ namespace Spockify.Services
 
 				if (updated == 0)
 				{
+
+					if ( (await GetAnalyticsAsync()) is var x && x.Count >= MaxAnaliticArtists)
+					{
+						db.Analytics.Remove(x.Last());
+					}
+
 					await db.Analytics.AddAsync(new Analytics
 					{
 						Artist = artistName,
@@ -51,7 +77,76 @@ namespace Spockify.Services
 			}
 		}
 
-		public async Task<List<SongEntity>> GetMoastWantedAsync()
+		/// <summary>
+		/// Generated Spockify Analytics Songs
+		/// </summary>
+		/// <returns>SongEntitys</returns>
+		public async Task<List<SongEntity>> AnalyticsGeneratedSongsAsync()
+		{
+			List<SongEntity> ret = new();
+			using var db = await _dbAsync;
+			
+			//cached Analytics
+			if ((await db.SongEntities.Where(x=> x.PlaylistId == App._hpId).ToListAsync()) is var dbList 
+			&& dbList.Count > 0)
+			{
+				for (int i = 0; i < dbList.Count; i++)
+				{
+					dbList[i].PlaylistId = Guid.Empty;
+					dbList[i].ItemIndex = i + 1;
+					ret.Add(dbList[i]);
+				}
+				_ = HiddenGenerateAsync();
+				return ret;
+			}
+			//new Analytics
+			else
+			{
+				dbList = await GetMoastWantedAsync();
+				foreach (var item in dbList)
+				{
+					item.PlaylistId = App._hpId;
+				}
+
+				await db.SongEntities.AddRangeAsync(dbList);
+				await db.SaveChangesAsync();
+
+				for (int i = 0; i < dbList.Count; i++)
+				{
+					dbList[i].PlaylistId = Guid.Empty;
+					dbList[i].ItemIndex = i + 1;
+					ret.Add(dbList[i]);
+				}
+			}
+
+			return ret;
+		}
+
+		private async Task HiddenGenerateAsync()
+		{
+			try
+			{
+				using var db = await _dbAsync;
+				var dbList = db.SongEntities.Where(x => x.PlaylistId == App._hpId);
+				db.SongEntities.RemoveRange(dbList);
+				await db.SaveChangesAsync();
+
+				var reqList = await GetMoastWantedAsync();
+				foreach (var item in reqList)
+				{
+					item.PlaylistId = App._hpId;
+				}
+				await db.SongEntities.AddRangeAsync(reqList);
+				await db.SaveChangesAsync();
+			}
+			catch (Exception ex)
+			{
+
+				ex.UiErrorMessage();
+			}
+		}
+
+		private async Task<List<SongEntity>> GetMoastWantedAsync()
 		{
 			try
 			{
@@ -60,7 +155,7 @@ namespace Spockify.Services
 
 				using var db = await _dbAsync;
 
-				var best = await db.Analytics.Where(x => x.Count >= 5).ToListAsync();
+				var best = await db.Analytics.Where(x => x.Count >= StartAtClick).ToListAsync();
 
 				if (best.Count < 2)
 				{
@@ -73,9 +168,18 @@ namespace Spockify.Services
 
 				best.Remove(first);
 				var second = WeightedRandom(best);
+				
 				ret.AddRange(await FromArtistAsync(second));
 
-				return ret.Shuffle().ToList();
+				ret = ret.Shuffle().ToList();
+
+				//addItemIndex
+				for (int i = 0; i < ret.Count; i++)
+				{
+					ret[i].ItemIndex = i + 1;
+				}
+
+				return ret;
 
 			}
 			catch (Exception ex)
@@ -114,8 +218,8 @@ namespace Spockify.Services
 					else
 						Randoms.Add(item);
 				}
-				
-				if (Artist.Count >= 10 && Randoms.Count >= 10)
+
+				if (Artist.Count >= MaxLayer && Randoms.Count >= MaxLayer)
 				{
 					break;
 				}

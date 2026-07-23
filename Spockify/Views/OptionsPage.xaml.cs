@@ -26,7 +26,7 @@ namespace Spockify.Views
 	/// </summary>
 	public sealed partial class OptionsPage : Page
 	{
-		OptionsViewModel ViewModel { get; }
+		public OptionsViewModel ViewModel { get; }
 		public OptionsPage()
 		{
 			ViewModel = App.GetService<OptionsViewModel>();

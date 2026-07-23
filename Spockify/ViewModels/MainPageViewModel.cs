@@ -38,7 +38,7 @@ namespace Spockify.ViewModels
 					.ShowAsync();
 
 
-				var req = await App.Analytics.GetMoastWantedAsync();
+				var req = await App.Analytics.AnalyticsGeneratedSongsAsync();
 				//var req = await escsoft.YoutubeMusic.Youtubebei.FetchDataAsync(item, HttpCli());
 				_dispatcher.TryEnqueue(() =>
 				{

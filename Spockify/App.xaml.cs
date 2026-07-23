@@ -25,6 +25,9 @@ namespace Spockify
 	/// </summary>
 	public partial class App : Application
 	{
+
+		public static readonly Guid _hpId = new("34a040ab-be52-48e8-a9ad-aad422ca6cff");
+
 		private static Window? _window;
 
 		/// <summary>
@@ -83,7 +86,7 @@ namespace Spockify
 		public App()
 		{
 
-		
+
 			InitializeComponent();
 			Host = Microsoft.Extensions.Hosting.Host
 			.CreateDefaultBuilder()
@@ -136,7 +139,14 @@ namespace Spockify
 		.Build();
 
 			//create database when not exist
-			Host.Services.GetService<SpockifyDbContext>()!.Database.EnsureCreated();
+			using var db = Host.Services.GetService<IDbContextFactory<SpockifyDbContext>>()!.CreateDbContext();
+			if(db.Database.EnsureCreated())
+			{
+				db.Playlists.Add(new(){ Id = _hpId});
+				db.SaveChanges();
+			}
+			
+
 
 		}
 
