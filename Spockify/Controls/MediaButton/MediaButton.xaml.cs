@@ -13,9 +13,6 @@ namespace Spockify.Controls.MediaButton
 {
 	public sealed partial class MediaButton : UserControl
 	{
-
-		public BitmapImage _equlizerImage { get; set; } = ImageFromRessource.FromAssets("equilizer.gif");
-
 		public MediaButton()
 		{
 			InitializeComponent();

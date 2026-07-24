@@ -63,7 +63,7 @@
 	  <PackageReference Include="dlpprovider" Version="1.1.0.1" />
 	  <PackageReference Include="escsoft.localdata" Version="1.0.0" />
 	  <PackageReference Include="escsoft.MarqueeTextBlock" Version="1.0.1" />
-	  <PackageReference Include="escsoft.ressource.image" Version="1.0.0.1" />
+	  <PackageReference Include="escsoft.ressource.image" Version="1.0.0.2" />
 	  <PackageReference Include="escsoft.ytmusic" Version="1.0.0" />
 	  <PackageReference Include="LibVLCSharp" Version="3.10.0" />
 	  <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.9" />

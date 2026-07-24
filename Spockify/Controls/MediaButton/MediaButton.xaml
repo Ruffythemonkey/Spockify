@@ -5,6 +5,7 @@
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 	xmlns:c="using:Spockify.Converters"
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:esc="using:escsoft.Controls.Winui3"
 	xmlns:local="using:Spockify.Controls.MediaButton"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	xmlns:uicon="using:CommunityToolkit.WinUI.Converters"
@@ -30,10 +31,10 @@
 				Text="{x:Bind SongSource.ItemIndex.ToString(), Mode=OneWay}"
 				Visibility="Collapsed" />
 		</Canvas>
-		<Image
+		<esc:EmbeddedImage
 			x:Name="ImageEquilizer"
-			Source="{x:Bind _equlizerImage}"
-			Visibility="Collapsed" />
+			SourceName="equilizer.gif"
+			Visibility="Collapsed" Stretch="None" />
 		<ProgressRing
 			x:Name="ProgressBuffering"
 			Width="16"
