@@ -7,18 +7,19 @@
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 	xmlns:local="using:Spockify.Views"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	NavigationCacheMode="Enabled"
 	mc:Ignorable="d">
 
 	<Grid>
 		<ListView
 			x:Name="ListViewSearch"
-			Loaded="ListViewSearch_Loaded"
 			CanDragItems="True"
 			CanReorderItems="False"
 			DragItemsCompleted="ListView_DragItemsCompleted"
 			DragItemsStarting="ListView_DragItemsStarting"
 			ItemTemplate="{StaticResource SongListTemplateSearch}"
-			ItemsSource="{x:Bind ViewModel.SongEntities}">
+			ItemsSource="{x:Bind ViewModel.SongEntities}"
+			Loaded="ListViewSearch_Loaded">
 			<ListView.ItemContainerStyle>
 				<Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
 					<Setter Property="Padding" Value="12" />
