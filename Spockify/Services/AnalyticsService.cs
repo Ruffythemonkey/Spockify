@@ -48,25 +48,31 @@ namespace Spockify.Services
 			{
 
 				using var db = await _dbAsync;
-				var updated = await db.Analytics
-					.Where(x => x.Artist == artistName)
+
+				var s = artistName.Split(['&', ','], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+				foreach (var item in s)
+				{
+					var updated = await db.Analytics
+					.Where(x => x.Artist == item)
 					.ExecuteUpdateAsync(x => x.SetProperty(s => s.Count, s => s.Count + 1));
 
-				if (updated == 0)
-				{
-
-					if ( (await GetAnalyticsAsync()) is var x && x.Count >= MaxAnaliticArtists)
+					if (updated == 0)
 					{
-						db.Analytics.Remove(x.Last());
+
+						if ((await GetAnalyticsAsync()) is var x && x.Count >= MaxAnaliticArtists)
+						{
+							db.Analytics.Remove(x.Last());
+						}
+
+						await db.Analytics.AddAsync(new Analytics
+						{
+							Artist = item,
+							Count = 1
+						});
+
+						await db.SaveChangesAsync();
 					}
-
-					await db.Analytics.AddAsync(new Analytics
-					{
-						Artist = artistName,
-						Count = 1
-					});
-
-					await db.SaveChangesAsync();
 				}
 
 			}
@@ -85,9 +91,9 @@ namespace Spockify.Services
 		{
 			List<SongEntity> ret = new();
 			using var db = await _dbAsync;
-			
+
 			//cached Analytics
-			if ((await db.SongEntities.Where(x=> x.PlaylistId == App._hpId).ToListAsync()) is var dbList 
+			if ((await db.SongEntities.Where(x => x.PlaylistId == App._hpId).ToListAsync()) is var dbList
 			&& dbList.Count > 0)
 			{
 				for (int i = 0; i < dbList.Count; i++)
@@ -168,7 +174,7 @@ namespace Spockify.Services
 
 				best.Remove(first);
 				var second = WeightedRandom(best);
-				
+
 				ret.AddRange(await FromArtistAsync(second));
 
 				ret = ret.Shuffle().ToList();
