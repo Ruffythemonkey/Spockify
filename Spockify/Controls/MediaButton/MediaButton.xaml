@@ -32,7 +32,7 @@
 		</Canvas>
 		<Image
 			x:Name="ImageEquilizer"
-			Source="/Assets/equilizer.gif"
+			Source="{x:Bind _equlizerImage}"
 			Visibility="Collapsed" />
 		<ProgressRing
 			x:Name="ProgressBuffering"

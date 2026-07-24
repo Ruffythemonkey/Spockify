@@ -29,7 +29,6 @@
 					Minimum="0"
 					Value="{x:Bind vm:OptionsViewModel.AnalyticsPercent(Count)}" />
 				<TextBlock Grid.Column="2">
-					<Run Text="Anteil" />
 					<Run Text="{Binding ElementName=Progress, Path=Value}" />
 					<Run Text="%" />
 				</TextBlock>
@@ -89,12 +88,10 @@
 				<ctc:SettingsExpander Header="Spockify Analytics" HeaderIcon="{ui:FontIcon Glyph=&#xEB05;}">
 					<ctc:SettingsExpander.Items>
 						<ctc:SettingsCard ContentAlignment="Left" IsActionIconVisible="False">
-							<ListView ItemTemplate="{StaticResource Analytics}" ItemsSource="{x:Bind ViewModel.Analytics}" />
+							<ItemsRepeater ItemTemplate="{StaticResource Analytics}" ItemsSource="{x:Bind ViewModel.Analytics}" />
 						</ctc:SettingsCard>
-
 					</ctc:SettingsExpander.Items>
 				</ctc:SettingsExpander>
-
 			</StackPanel>
 		</ScrollViewer>
 	</Grid>

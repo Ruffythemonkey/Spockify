@@ -1,20 +1,10 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
+using Microsoft.UI.Xaml.Media.Imaging;
 using Spockify.Models.DBEntity;
 using Spockify.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
-using System.Threading.Tasks;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
+using escsoft.Ressources.Image;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -23,6 +13,9 @@ namespace Spockify.Controls.MediaButton
 {
 	public sealed partial class MediaButton : UserControl
 	{
+
+		public BitmapImage _equlizerImage { get; set; } = ImageFromRessource.FromAssets("equilizer.gif");
+
 		public MediaButton()
 		{
 			InitializeComponent();
@@ -56,9 +49,6 @@ namespace Spockify.Controls.MediaButton
 		public static readonly DependencyProperty SongSourceProperty =
 			DependencyProperty.Register(nameof(SongSource), typeof(SongEntity), typeof(MediaButton), new PropertyMetadata(null));
 
-
-
-
 		public bool TabbingEnable
 		{
 			get { return (bool)GetValue(TabbingEnableProperty); }
@@ -68,8 +58,6 @@ namespace Spockify.Controls.MediaButton
 		// Using a DependencyProperty as the backing store for TabbingEnable.  This enables animation, styling, binding, etc...
 		public static readonly DependencyProperty TabbingEnableProperty =
 			DependencyProperty.Register(nameof(TabbingEnable), typeof(bool), typeof(MediaButton), new PropertyMetadata(true));
-
-
 
 		public MediaButtonState State
 		{
@@ -96,7 +84,6 @@ namespace Spockify.Controls.MediaButton
 				typeof(MediaButtonState),
 				typeof(MediaButton),
 				new PropertyMetadata(MediaButtonState.Idle));
-
 
 		private async void Grid_Tapped(object sender, TappedRoutedEventArgs e)
 		{
