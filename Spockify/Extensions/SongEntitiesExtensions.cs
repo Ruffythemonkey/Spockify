@@ -4,6 +4,8 @@ using System.Linq;
 using Spockify.Enums;
 using System.Collections.ObjectModel;
 using Spockify.Services;
+using escsoft.YoutubeMusic.Data;
+using Microsoft.UI.System;
 
 namespace Spockify.Extensions
 {
@@ -95,6 +97,18 @@ namespace Spockify.Extensions
 				entities[i].ItemIndex = i + 1;
 		}
 
+		public static List<SongEntity> ToSongEntitys(this YTRequestData data)
+		{
+			List<SongEntity> songs = new();
+			foreach (var item in data.YTEndpoints)
+			{
+				songs.Add(new(item));
+			}
+			return songs;
+		}
+
+		public static List<SongEntity> ToSongEntitys(this IEnumerable<YTEndpointData> datas)
+		=> datas.Select(x => new SongEntity(x)).ToList();
 
 
 	}

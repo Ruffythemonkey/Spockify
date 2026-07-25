@@ -1,6 +1,7 @@
 ﻿using escsoft.YoutubeMusic.Data;
 using Microsoft.EntityFrameworkCore;
 using Spockify.Extensions;
+using Spockify.Models;
 using Spockify.Models.DBEntity;
 using System;
 using System.Collections.Generic;
@@ -28,6 +29,11 @@ namespace Spockify.Services
 		/// Gibt die maximale Anzahl der Artist und Random Layer an 
 		/// </summary>
 		private readonly int MaxLayer = 10;
+
+		/// <summary>
+		/// Maximale Songs für die Ui
+		/// </summary>
+		private readonly int MaxReturns = 30;
 
 		public AnalyticsService(IDbContextFactory<SpockifyDbContext> dbContextFactory)
 		{
@@ -112,14 +118,8 @@ namespace Spockify.Services
 			//new Analytics
 			else
 			{
-				dbList = await GetMoastWantedAsync();
-				foreach (var item in dbList)
-				{
-					item.PlaylistId = App._hpId;
-				}
-
-				await db.SongEntities.AddRangeAsync(dbList);
-				await db.SaveChangesAsync();
+				await HiddenGenerateAsync();
+				dbList = await db.SongEntities.Where(x => x.PlaylistId == App._hpId).ToListAsync();
 
 				for (int i = 0; i < dbList.Count; i++)
 				{
@@ -161,35 +161,37 @@ namespace Spockify.Services
 			try
 			{
 
-				var ret = new List<SongEntity>();
-
 				using var db = await _dbAsync;
 
-				var best = await db.Analytics.Where(x => x.Count >= StartAtClick).ToListAsync();
+				var clickList = await db.Analytics.Where(x => x.Count >= StartAtClick).ToListAsync();
 
-				if (best.Count < 2)
+				if (clickList.Count < 2)
 				{
 					return await FromTagsAsync();
 				}
 
-				var first = WeightedRandom(best);
 
-				ret.AddRange(await FromArtistAsync(first));
+				List<Analytics> weightList = new();
 
-				best.Remove(first);
-				var second = WeightedRandom(best);
-
-				ret.AddRange(await FromArtistAsync(second));
-
-				ret = ret.Shuffle().ToList();
-
-				//addItemIndex
-				for (int i = 0; i < ret.Count; i++)
+				while (clickList.Count > 0 && weightList.Count < 3)
 				{
-					ret[i].ItemIndex = i + 1;
+					var weightAnalitic = WeightedRandom(clickList);
+					weightList.Add(weightAnalitic);
+					clickList.Remove(weightAnalitic);
 				}
 
-				return ret;
+				// "Sia" OR "Heino" OR "Sido"
+				var sString = string.Join(" OR ", weightList.Select(x => $"\"{x.Artist}\""));
+				HashSet<string> matchSongsList = await db.SongEntities.Select(x => x.VideoId).ToHashSetAsync();
+
+				var find = await FinderAsync(matchSongsList, sString);
+				find = find.Shuffle().Take(MaxReturns).ToList();
+
+				for (int i = 0; i < find.Count; i++)
+				{
+					find[i].ItemIndex = i + 1;
+				}
+				return find;
 
 			}
 			catch (Exception ex)
@@ -199,6 +201,25 @@ namespace Spockify.Services
 				return [];
 			}
 
+		}
+
+		private async Task<List<SongEntity>> FinderAsync(HashSet<string> matchSongsList, string sString)
+		{
+			using var http = App.Http();
+			List<SongEntity> ret = new();
+			YTRequestData? data = null;
+
+			while ((data == null || data.CanNext) && ret.Count < MaxReturns)
+			{
+
+				data = data == null
+				? data = await escsoft.YoutubeMusic.Youtubebei.FetchDataAsync(sString, http)
+				: data = await escsoft.YoutubeMusic.Youtubebei.FetchDataAsync(data, http);
+
+				ret.AddRange(data.YTEndpoints.Where(x => !matchSongsList.Contains(x.videoId)).ToSongEntitys());
+			}
+
+			return ret;
 		}
 
 		private async Task<List<SongEntity>> FromArtistAsync(Analytics first)
@@ -260,7 +281,7 @@ namespace Spockify.Services
 					ret.Add(new SongEntity(item));
 				}
 			}
-			return ret;
+			return ret.Take(MaxReturns).ToList();
 		}
 
 		private static Analytics WeightedRandom(IReadOnlyList<Analytics> items)
