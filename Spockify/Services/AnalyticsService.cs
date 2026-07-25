@@ -252,12 +252,12 @@ namespace Spockify.Services
 		{
 			List<SongEntity> ret = new();
 			using var http = App.Http();
-			foreach (var item in RandomTags().ToList())
+			foreach (var tag in RandomTags().ToList())
 			{
-				var req = await escsoft.YoutubeMusic.Youtubebei.FetchDataAsync(item, http);
-				foreach (var item1 in req.YTEndpoints)
+				var req = await escsoft.YoutubeMusic.Youtubebei.FetchDataAsync(tag, http);
+				foreach (var item in req.YTEndpoints)
 				{
-					ret.Add(new SongEntity(item1));
+					ret.Add(new SongEntity(item));
 				}
 			}
 			return ret;
@@ -287,17 +287,7 @@ namespace Spockify.Services
 			if (tags.Count <= 2)
 				return tags.ToArray();
 
-			List<string> result = new(2);
-
-			while (result.Count < 2)
-			{
-				string tag = tags[Random.Shared.Next(tags.Count)];
-
-				if (!result.Contains(tag))
-					result.Add(tag);
-			}
-
-			return result.ToArray();
+			return tags.Shuffle().Take(2).ToArray();
 		}
 
 	}
