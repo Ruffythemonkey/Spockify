@@ -48,7 +48,6 @@ namespace Spockify.Services
 			{
 
 				using var db = await _dbAsync;
-
 				var s = artistName.Split(['&', ','], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
 				foreach (var item in s)
@@ -60,10 +59,15 @@ namespace Spockify.Services
 					if (updated == 0)
 					{
 
-						if ((await GetAnalyticsAsync()) is var x && x.Count >= MaxAnaliticArtists)
+						if (await db.Analytics.CountAsync() >= MaxAnaliticArtists)
 						{
-							db.Analytics.Remove(x.Last());
+							var last = await db.Analytics
+								.OrderBy(x => x.Count)
+								.AsTracking()
+								.FirstAsync();
+							db.Analytics.Remove(last);
 						}
+
 
 						await db.Analytics.AddAsync(new Analytics
 						{
