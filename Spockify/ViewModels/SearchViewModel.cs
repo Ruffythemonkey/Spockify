@@ -60,7 +60,8 @@ namespace Spockify.ViewModels
 			{
 
 				await Task.Delay(250, _searchTokenSource.Token);
-				_data = await Youtubebei.FetchDataAsync(e, HttpCli(), cancellationToken: _searchTokenSource.Token);
+				using var http = App.Http();
+				_data = await Youtubebei.FetchDataAsync(e, http, cancellationToken: _searchTokenSource.Token);
 
 				_dispatcher.TryEnqueue(() =>
 				{
@@ -88,7 +89,7 @@ namespace Spockify.ViewModels
 			{
 				if (_data is not null && _data.CanNext)
 				{
-					_data = await Youtubebei.FetchDataAsync(_data, HttpCli(),cancellationToken: _searchTokenSource.Token);
+					_data = await Youtubebei.FetchDataAsync(_data, HttpCli(), cancellationToken: _searchTokenSource.Token);
 					_dispatcher.TryEnqueue(() =>
 					{
 						if (_data.YTEndpoints.Count > 0)

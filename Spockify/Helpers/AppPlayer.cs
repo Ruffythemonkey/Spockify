@@ -16,6 +16,9 @@ namespace Spockify.Helpers
 
 		public readonly MediaPlayer _mediaPlayer;
 
+		private Stream? _streamCache;
+		private StreamMediaInput? _streamMedia;
+
 		public event PropertyChangedEventHandler? PropertyChanged;
 
 		public bool IsPlaying { get; set => SetProperty(ref field, value); }
@@ -70,9 +73,13 @@ namespace Spockify.Helpers
 		{
 			var oldmedia = _mediaPlayer.Media;
 			oldmedia?.StateChanged -= Media_StateChanged;
+			
+			_streamCache?.Dispose();
+			_streamCache = stream;
+			_streamMedia?.Dispose();
+			_streamMedia = new StreamMediaInput(_streamCache);
 
-
-			Media media = new(_libvlc, new StreamMediaInput(stream));
+			Media media = new(_libvlc, _streamMedia);
 			media.StateChanged += Media_StateChanged;
 
 			//await media.Parse(MediaParseOptions.ParseNetwork);

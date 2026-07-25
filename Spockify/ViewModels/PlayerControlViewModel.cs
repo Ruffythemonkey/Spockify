@@ -59,6 +59,8 @@ namespace Spockify.ViewModels
 			if (Entities is not null)
 			{
 
+				//TODO: Wenn ein Song von der Suche kommt und SongEnitys in der Suche gelöscht werden Dann
+				//Song Entity null	
 				var query = Entities.ToList();
 				var idx = SongEntity.ItemIndex;
 

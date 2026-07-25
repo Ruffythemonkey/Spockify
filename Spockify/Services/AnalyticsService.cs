@@ -225,7 +225,8 @@ namespace Spockify.Services
 						Randoms.Add(item);
 				}
 
-				if (Artist.Count >= MaxLayer && Randoms.Count >= MaxLayer)
+				//TODO: das || OrElse muss nochmal übderdacht werden
+				if (Artist.Count >= MaxLayer || Randoms.Count >= MaxLayer)
 				{
 					break;
 				}

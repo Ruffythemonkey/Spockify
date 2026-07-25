@@ -20,61 +20,61 @@ namespace Spockify.Services
 			await db.SaveChangesAsync();
 		}
 
-		public IQueryable<SongEntity> SongEntities(SongEntity entity)
+		//public IQueryable<SongEntity> SongEntities(SongEntity entity)
+		//{
+		//	try
+		//	{
+		//		var db = dbFactory.CreateDbContext();
+		//		return db.SongEntities.Where(x => x.PlaylistId == entity.PlaylistId);
+		//	}
+		//	catch (Exception)
+		//	{
+
+		//		return Enumerable.Empty<SongEntity>().AsQueryable();
+		//	}
+		//}
+
+		//public async Task<IQueryable<SongEntity>> SongEntitiesAsync(SongEntity entity)
+		//{
+		//	try
+		//	{
+		//		var db = await dbFactory.CreateDbContextAsync();
+		//		return db.SongEntities.Where(x => x.PlaylistId == entity.PlaylistId);
+		//	}
+		//	catch (Exception)
+		//	{
+
+		//		return Enumerable.Empty<SongEntity>().AsQueryable();
+		//	}
+
+		//}
+
+		//public IQueryable<SongEntity> SongEntities(Playlist playlist)
+		//{
+		//	try
+		//	{
+		//		var db = dbFactory.CreateDbContext();
+		//		return db.SongEntities.Where(x => x.PlaylistId == playlist.Id);
+		//	}
+		//	catch (Exception)
+		//	{
+
+		//		return Enumerable.Empty<SongEntity>().AsQueryable();
+		//	}
+		//}
+
+		public async Task<List<SongEntity>> SongEntitiesAsync(Playlist playlist)
 		{
 			try
 			{
-				var db = dbFactory.CreateDbContext();
-				return db.SongEntities.Where(x => x.PlaylistId == entity.PlaylistId);
-			}
-			catch (Exception)
-			{
-
-				return Enumerable.Empty<SongEntity>().AsQueryable();
-			}
-		}
-
-		public async Task<IQueryable<SongEntity>> SongEntitiesAsync(SongEntity entity)
-		{
-			try
-			{
-				var db = await dbFactory.CreateDbContextAsync();
-				return db.SongEntities.Where(x => x.PlaylistId == entity.PlaylistId);
-			}
-			catch (Exception)
-			{
-
-				return Enumerable.Empty<SongEntity>().AsQueryable();
-			}
-
-		}
-
-		public IQueryable<SongEntity> SongEntities(Playlist playlist)
-		{
-			try
-			{
-				var db = dbFactory.CreateDbContext();
-				return db.SongEntities.Where(x => x.PlaylistId == playlist.Id);
-			}
-			catch (Exception)
-			{
-
-				return Enumerable.Empty<SongEntity>().AsQueryable();
-			}
-		}
-
-		public async Task<IQueryable<SongEntity>> SongEntitiesAsync(Playlist playlist)
-		{
-			try
-			{
-				var db = await dbFactory.CreateDbContextAsync();
+				using var db = await dbFactory.CreateDbContextAsync();
 				//Load from db
-				return db.SongEntities
-				.Where(x => x.PlaylistId == playlist.Id).AsQueryable();
+				return await db.SongEntities
+				.Where(x => x.PlaylistId == playlist.Id).ToListAsync();
 			}
 			catch (Exception)
 			{
-				return Enumerable.Empty<SongEntity>().AsQueryable();
+				return [];
 			}
 		}
 

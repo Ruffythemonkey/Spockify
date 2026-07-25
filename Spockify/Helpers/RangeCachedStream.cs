@@ -57,7 +57,7 @@ public sealed class RangeCachedStream : Stream
 		using var resp = _client.Send(req);
 		resp.EnsureSuccessStatusCode();
 
-		byte[] data = resp.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult();
+	 	byte[] data = resp.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult();
 
 		if (_length < 0 && resp.Content.Headers.ContentRange?.Length != null)
 			_length = resp.Content.Headers.ContentRange.Length.Value;
@@ -69,17 +69,13 @@ public sealed class RangeCachedStream : Stream
 		//When FileWrite is Ready
 		if (_downloadedBytes >= _length && !string.IsNullOrEmpty(_filepath))
 		{
-			byte[] result = new byte[(int)_length];
-
-			int offset = 0;
+			using var file = File.Create(_filepath);
 
 			foreach (var block in _blocks.OrderBy(x => x.Key))
 			{
-				Buffer.BlockCopy(block.Value, 0, result, offset, block.Value.Length);
-				offset += block.Value.Length;
+				file.Write(block.Value);
 			}
 
-			File.WriteAllBytes(_filepath, result);
 		}
 		return data;
 	}
@@ -160,8 +156,9 @@ public sealed class RangeCachedStream : Stream
 	protected override void Dispose(bool disposing)
 	{
 		if (disposing)
-			_client.Dispose();
-
+		{ 
+			_client?.Dispose();
+		}
 		base.Dispose(disposing);
 	}
 }

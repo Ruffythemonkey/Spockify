@@ -29,7 +29,7 @@ public class PlaylistService
 	{
 		try
 		{
-			var db = await dbFactory.CreateDbContextAsync();
+			using var db = await dbFactory.CreateDbContextAsync();
 
 			Playlist playlist = new Playlist();
 			playlist.Name = Name;
@@ -50,7 +50,7 @@ public class PlaylistService
 
 		try
 		{
-			var db = await dbFactory.CreateDbContextAsync();
+			using var db = await dbFactory.CreateDbContextAsync();
 			var sort = await db.Playlists.AsTracking().ToListAsync();
 
 			var positions = Playlists
@@ -78,8 +78,8 @@ public class PlaylistService
 		{
 
 			var song = entityBase.DeepClone();
-			var db = await dbFactory.CreateDbContextAsync();
-			
+			using var db = await dbFactory.CreateDbContextAsync();
+
 			await db.SongEntities.Where(x => x.PlaylistId == playlist.Id)
 			.ExecuteUpdateAsync(x => x.SetProperty(s => s.SortOrder, s => s.SortOrder + 1));
 
@@ -98,13 +98,13 @@ public class PlaylistService
 
 	public async Task UpdateSortDirection(Playlist playlist)
 	{
-		var db = await dbFactory.CreateDbContextAsync();
+		using var db = await dbFactory.CreateDbContextAsync();
 		await db.Playlists.Where(x => x.Id == playlist.Id).ExecuteUpdateAsync(x => x.SetProperty(s => s.SortDirection, playlist.SortDirection));
 	}
 
 	public async Task UpdateSorting(Playlist playlist)
 	{
-		var db = await dbFactory.CreateDbContextAsync();
+		using var db = await dbFactory.CreateDbContextAsync();
 		await db.Playlists.Where(x => x.Id == playlist.Id).ExecuteUpdateAsync(x => x.SetProperty(s => s.Sorting, playlist.Sorting));
 	}
 
@@ -112,7 +112,7 @@ public class PlaylistService
 	{
 		try
 		{
-			var db = await dbFactory.CreateDbContextAsync();
+			using var db = await dbFactory.CreateDbContextAsync();
 			db.Playlists.Update(playlist);
 
 			await db.SaveChangesAsync();
@@ -123,10 +123,11 @@ public class PlaylistService
 		finally { }
 	}
 
-	public async Task DeleteSongAsync(SongEntity song){
+	public async Task DeleteSongAsync(SongEntity song)
+	{
 		try
 		{
-			var db = await dbFactory.CreateDbContextAsync();
+			using var db = await dbFactory.CreateDbContextAsync();
 			db.SongEntities.Remove(song);
 			await db.SaveChangesAsync();
 		}
@@ -144,7 +145,7 @@ public class PlaylistService
 	{
 		try
 		{
-			var db = await dbFactory.CreateDbContextAsync();
+			using var db = await dbFactory.CreateDbContextAsync();
 
 			db.Playlists.Remove(playlist);
 			await db.SaveChangesAsync();
@@ -167,10 +168,10 @@ public class PlaylistService
 	private async Task FillObservable()
 	{
 		//App.MainWindow.DispatcherQueue.TryEnqueue(() => Playlists.Clear());
-		var db = await dbFactory.CreateDbContextAsync();
+		using var db = await dbFactory.CreateDbContextAsync();
 
 		var p = await db.Playlists.OrderBy(x => x.SortOrder)
-		.Where(x=> x.Id != App._hpId)
+		.Where(x => x.Id != App._hpId)
 		.ToListAsync();
 
 		//missing
