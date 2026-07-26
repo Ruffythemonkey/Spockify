@@ -1,10 +1,8 @@
 using CommunityToolkit.WinUI;
-using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Spockify.Services;
 using Spockify.ViewModels;
-using System;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -16,7 +14,9 @@ namespace Spockify.Views
 	/// </summary>
 	public sealed partial class ShellPage : Page
 	{
+
 		ShellViewModel ViewModel { get; }
+
 		public ShellPage()
 		{
 			ViewModel = App.GetService<ShellViewModel>();

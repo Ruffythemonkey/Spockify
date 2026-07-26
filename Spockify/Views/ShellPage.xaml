@@ -8,6 +8,7 @@
 	xmlns:ctc="using:CommunityToolkit.WinUI.Controls"
 	xmlns:ctrl="using:Spockify.Controls"
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:esc="using:escsoft.Controls.Winui3"
 	xmlns:i="using:Microsoft.Xaml.Interactivity"
 	xmlns:local="using:Spockify.Views"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -78,9 +79,9 @@
 				x:Uid="FindBox"
 				Grid.Column="1"
 				Width="400"
-		Loaded="FindBox_Loaded"
 				HorizontalAlignment="Center"
 				VerticalAlignment="Center"
+				Loaded="FindBox_Loaded"
 				QueryIcon="Find"
 				Text="{x:Bind ViewModel.SearchBox, Mode=TwoWay}">
 				<i:Interaction.Behaviors>
@@ -167,6 +168,14 @@
 
 		</Grid>
 		<!--#endregion-->
+
+		<esc:EmbeddedImage
+			Grid.RowSpan="2"
+			Grid.ColumnSpan="3"
+			HorizontalAlignment="Center"
+			VerticalAlignment="Bottom"
+			IsHitTestVisible="False"
+			SourceName="dance1.gif" Width="256" />
 
 		<InfoBar
 			x:Name="AppInfoBar"

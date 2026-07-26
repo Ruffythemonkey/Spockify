@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using Spockify.ContentDialogs;
 using Spockify.Interfaces;
+using Spockify.Models;
 using Spockify.Services;
 using Spockify.Views;
 using System;
@@ -11,8 +12,6 @@ namespace Spockify.ViewModels
 {
 	public partial class ShellViewModel(NavigationService navi, SearchViewModel search) : BaseViewModel
 	{
-
-		//public event EventHandler<string>? SearchBoxArgs;
 
 		[ObservableProperty]
 		public partial double SideMenuWidth { get; set; } = App.Settings.SideMenuWidth;

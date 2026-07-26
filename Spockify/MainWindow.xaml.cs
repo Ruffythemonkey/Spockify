@@ -1,3 +1,4 @@
+using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -26,8 +27,14 @@ namespace Spockify
 		public MainWindow()
 		{
 			InitializeComponent();
+			OverlappedPresenter presenter = OverlappedPresenter.Create();
+			presenter.PreferredMinimumHeight = 645;
+			presenter.PreferredMinimumWidth = 1264;
+			this.AppWindow.SetPresenter(presenter);
+			
 			this.AppWindow.SetTaskbarIcon("Spockify.ico");
 			this.AppWindow.SetIcon("Spockify.ico");
+			
 		}
 	}
 }

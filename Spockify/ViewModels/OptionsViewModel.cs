@@ -12,7 +12,6 @@ namespace Spockify.ViewModels
 	{
 		public int StyleIndex => (int)App.Settings.ElementTheme;
 
-		public AppSettings Data { get; } = App.Settings;
 
 		public ObservableCollection<Analytics> Analytics { get; set; } = [];
 

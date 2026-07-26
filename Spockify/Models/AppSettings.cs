@@ -4,6 +4,7 @@ using Spockify.Extensions;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using System.Runtime.CompilerServices;
 
 namespace Spockify.Models
@@ -29,7 +30,9 @@ namespace Spockify.Models
 
 		public string AudioOutputDevice { get; set => SetProperty(ref field, value, onChanged: this.Save); } = string.Empty;
 
-		public List<string> Tags { get; set => SetProperty(ref field, value); } = ["#tekk", "#80s"];
+		public List<string> Tags { get => field ??= _tags.Shuffle().Take(2).ToList(); set => SetProperty(ref field, value); } = null!;
+
+		public bool DanceMode { get; set => SetProperty(ref field, value); } = false;
 		#endregion
 
 		#region Const

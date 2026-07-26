@@ -1,10 +1,10 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Dispatching;
 using Spockify.Contracts.ViewModels;
+using Spockify.Models;
 using Spockify.Services;
 using System;
 using System.Collections.Generic;
-using System.Net.Http;
 
 namespace Spockify.ViewModels
 {
@@ -13,6 +13,7 @@ namespace Spockify.ViewModels
 		[ObservableProperty]
 		public partial bool IsBussy { get; set; }
 
+		public AppSettings Data { get; } = App.Settings;
 
 		public bool _IsDispose;
 
@@ -33,7 +34,6 @@ namespace Spockify.ViewModels
 
 		public virtual void OnInitialization() { }
 
-		public HttpClient HttpCli() => App.GetService<IHttpClientFactory>().CreateClient();
 		public void SetProperty<T>(ref T field, T value, Action? action)
 		{
 			if (!EqualityComparer<T>.Default.Equals(field, value))

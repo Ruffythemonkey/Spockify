@@ -9,7 +9,7 @@
 	mc:Ignorable="d">
 
 	<UserControl.Resources>
-		<MenuFlyout x:Key="Devices" Opening="MenuFlyout_Opening"/>
+		<MenuFlyout x:Key="Devices" Opening="MenuFlyout_Opening" />
 	</UserControl.Resources>
 
 	<Grid RowSpacing="0">
@@ -18,7 +18,17 @@
 			<RowDefinition Height="*" />
 		</Grid.RowDefinitions>
 		<CommandBar OverflowButtonVisibility="Collapsed">
-			<AppBarButton Flyout="{StaticResource Devices}">
+			<AppBarToggleButton Width="48" IsChecked="{x:Bind ViewModel.AppSettings.DanceMode, Mode=TwoWay}">
+				<AppBarToggleButton.Icon>
+					<FontIcon Glyph="&#xE776;" />
+				</AppBarToggleButton.Icon>
+			</AppBarToggleButton>
+			<AppBarButton Width="48">
+				<AppBarButton.Icon>
+					<FontIcon Glyph="&#xEB78;" />
+				</AppBarButton.Icon>
+			</AppBarButton>
+			<AppBarButton Width="48" Flyout="{StaticResource Devices}">
 				<AppBarButton.Icon>
 					<FontIcon Glyph="&#xEBDE;" />
 				</AppBarButton.Icon>
