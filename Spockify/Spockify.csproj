@@ -125,12 +125,6 @@
     <Page Update="Controls\ActualSong.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <None Update="downloadscriptv1.js">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="searchscriptv2.js">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
     <Page Update="Templates\SongListTemplates.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
