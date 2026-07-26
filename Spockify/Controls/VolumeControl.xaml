@@ -18,7 +18,7 @@
 			<RowDefinition Height="*" />
 		</Grid.RowDefinitions>
 		<CommandBar OverflowButtonVisibility="Collapsed">
-			<AppBarToggleButton Width="48" IsChecked="{x:Bind ViewModel.AppSettings.DanceMode, Mode=TwoWay}">
+			<AppBarToggleButton Width="48" IsChecked="{x:Bind ViewModel.Data.DanceMode, Mode=TwoWay}">
 				<AppBarToggleButton.Icon>
 					<FontIcon Glyph="&#xE776;" />
 				</AppBarToggleButton.Icon>

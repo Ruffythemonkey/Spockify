@@ -1,10 +1,8 @@
 ﻿using Microsoft.UI.Xaml;
-using Spockify.Helpers;
 using Spockify.Interfaces;
 using Spockify.ViewModels;
 using System;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Runtime.CompilerServices;
 
 namespace Spockify.Services

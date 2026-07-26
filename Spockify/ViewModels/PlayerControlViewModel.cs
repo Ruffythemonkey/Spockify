@@ -7,16 +7,14 @@ using Spockify.Controls.MediaButton;
 using Spockify.Enums;
 using Spockify.Extensions;
 using Spockify.Helpers;
-using Spockify.Interfaces;
 using Spockify.Models;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.IO;
 using System.Linq;
-using System.Linq.Expressions;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -29,9 +27,17 @@ namespace Spockify.ViewModels
 
 		private CancellationTokenSource _cts = new();
 
-		public AppSettings AppSettings = App.Settings;
+		public IQueryable<SongEntity> Entities
+		{
+			get {
+				//TODO: this can produced a stuck in the Ui
+				SetEntitiesQueryable().GetAwaiter().GetResult();
+				return field;
+			}
+			set;
+		} = null!;
 
-		public IQueryable<SongEntity>? Entities;
+		public ObservableCollection<SongEntity> VirtualSequenz = new();
 
 		private void PlayerStatusChanged(object? sender, PropertyChangedEventArgs e)
 		{
@@ -46,6 +52,34 @@ namespace Spockify.ViewModels
 
 		private async Task NextPlay(int next = 1)
 		{
+			//await SetEntitiesQueryable();
+
+			if (SongEntity is not null)
+			{
+				//TODO: Wenn ein Song von der Suche kommt und SongEnitys in der Suche gelöscht werden Dann
+				//Song Entity null	
+				var query = Entities.ToList();
+				var idx = SongEntity.ItemIndex;
+
+				var Item = query.FirstOrDefault(x => x.ItemIndex == idx + next);
+				//<-- when end of Playlist reach
+
+				if (Data.LoopPlay && Item is null)
+				{
+					Item = query.FirstOrDefault();
+				}
+
+				if (Data.RandomPlay)
+				{
+					Item = query.Shuffle().First();
+				}
+
+				if (Item is SongEntity song) await SetSourceHardAsync(song);
+			}
+		}
+
+		private async Task SetEntitiesQueryable()
+		{
 			if (Playlist is not null)
 			{
 				if (ISongViewModelByFrame.Get(Playlist) is ICollection<SongEntity> songs)
@@ -55,37 +89,11 @@ namespace Spockify.ViewModels
 					Entities = await songEntityService.SongEntitiesUiSortetAsync(Playlist);
 				//Is Object not in View
 			}
-
-			if (Entities is not null)
-			{
-
-				//TODO: Wenn ein Song von der Suche kommt und SongEnitys in der Suche gelöscht werden Dann
-				//Song Entity null	
-				var query = Entities.ToList();
-				var idx = SongEntity.ItemIndex;
-
-				var Item = query.FirstOrDefault(x => x.ItemIndex == idx + next);
-				//<-- when end of Playlist reach
-
-				if (AppSettings.LoopPlay && Item is null)
-				{
-					Item = query.FirstOrDefault();
-				}
-
-				if (AppSettings.RandomPlay)
-				{
-					Item = query.RandomItem();
-				}
-
-
-				if (Item is SongEntity song) await SetSourceHardAsync(song);
-			}
 		}
 
 		public override void OnInitialization()
 		{
-			//var x = AppSettings.Volume;
-			_player.Volume = AppSettings.Volume;
+			_player.Volume = Data.Volume;
 			_player._mediaPlayer.SetOutputDevice(App.Settings.AudioOutputDevice);
 
 		}
@@ -122,7 +130,7 @@ namespace Spockify.ViewModels
 		public void SetAudioDevice(AudioOutputDevice device)
 		{
 			_player._mediaPlayer.SetOutputDevice(device.DeviceIdentifier);
-			AppSettings.AudioOutputDevice = device.DeviceIdentifier;
+			Data.AudioOutputDevice = device.DeviceIdentifier;
 		}
 
 		private async Task SetSourceHardAsync(SongEntity songEntity)
@@ -130,6 +138,8 @@ namespace Spockify.ViewModels
 
 		public async Task SetSourceAsync(SongEntity songEntity)
 		{
+			//cache Queryable
+			Entities = ISongViewModelByFrame.Get()!.SongEntities.AsQueryable()!;
 			if (!ItemsValueStateCheck(songEntity))
 				return;
 			await PlayerInitialisation(songEntity);
@@ -142,13 +152,8 @@ namespace Spockify.ViewModels
 
 			try
 			{
-				//cache Queryable
-				Entities = ISongViewModelByFrame.Get()?.SongEntities.AsQueryable();
-
 				_player.PropertyChanged -= PlayerStatusChanged;
 				_player.Stop();
-
-
 
 				await _dispatcher.EnqueueAsync(() =>
 				{
@@ -157,7 +162,6 @@ namespace Spockify.ViewModels
 					SongEntity.MediaButtonState = MediaButtonState.Buffering;
 
 				});
-
 
 				var stream = await songCaching.GetCache(songEntity.VideoId, _cts.Token);
 

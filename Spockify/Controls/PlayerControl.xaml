@@ -36,7 +36,7 @@
 			Grid.ColumnSpan="3"
 			HorizontalAlignment="Center"
 			OverflowButtonVisibility="Collapsed">
-			<AppBarToggleButton IsChecked="{x:Bind ViewModel.AppSettings.RandomPlay, Mode=TwoWay}" Style="{StaticResource DefaultAppBarToggleButtonStyle}">
+			<AppBarToggleButton IsChecked="{x:Bind ViewModel.Data.RandomPlay, Mode=TwoWay}" Style="{StaticResource DefaultAppBarToggleButtonStyle}">
 				<AppBarToggleButton.Icon>
 					<FontIcon Glyph="&#xE8B1;" />
 				</AppBarToggleButton.Icon>
@@ -56,7 +56,7 @@
 					<FontIcon Glyph="&#xE893;" />
 				</AppBarButton.Icon>
 			</AppBarButton>
-			<AppBarToggleButton IsChecked="{x:Bind ViewModel.AppSettings.LoopPlay, Mode=TwoWay}">
+			<AppBarToggleButton IsChecked="{x:Bind ViewModel.Data.LoopPlay, Mode=TwoWay}">
 				<AppBarToggleButton.Icon>
 					<FontIcon Glyph="&#xE8EE;" />
 				</AppBarToggleButton.Icon>
