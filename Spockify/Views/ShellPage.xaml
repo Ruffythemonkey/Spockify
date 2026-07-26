@@ -172,10 +172,12 @@
 		<esc:EmbeddedImage
 			Grid.RowSpan="2"
 			Grid.ColumnSpan="3"
+			Width="256"
 			HorizontalAlignment="Center"
 			VerticalAlignment="Bottom"
 			IsHitTestVisible="False"
-			SourceName="dance1.gif" Width="256" />
+			SourceName="dance1.gif"
+			Visibility="{x:Bind ViewModel.Danceing.Visibility, Mode=OneWay}" />
 
 		<InfoBar
 			x:Name="AppInfoBar"

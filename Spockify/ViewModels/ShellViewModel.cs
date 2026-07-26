@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.UI.Xaml;
 using Spockify.ContentDialogs;
 using Spockify.Interfaces;
 using Spockify.Models;
@@ -19,6 +20,7 @@ namespace Spockify.ViewModels
 		[ObservableProperty]
 		public partial string SearchBox { get; set; }
 
+		public DanceModeService Danceing => App.GetService<DanceModeService>();
 
 		partial void OnSearchBoxChanged(string value)
 			=> GoNavigate();

@@ -9,7 +9,7 @@ using System.Runtime.CompilerServices;
 
 namespace Spockify.Models
 {
-	public class AppSettings : INotifyPropertyChanged
+	public sealed class AppSettings : INotifyPropertyChanged
 	{
 		public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -32,7 +32,7 @@ namespace Spockify.Models
 
 		public List<string> Tags { get => field ??= _tags.Shuffle().Take(2).ToList(); set => SetProperty(ref field, value); } = null!;
 
-		public bool DanceMode { get; set => SetProperty(ref field, value); } = false;
+		public bool DanceMode { get; set => SetProperty(ref field, value,onChanged: this.Save); } = false;
 		#endregion
 
 		#region Const

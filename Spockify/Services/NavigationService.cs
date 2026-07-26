@@ -13,8 +13,6 @@ namespace Spockify.Services
 	{
 		private Frame _frame = null!;
 
-		private NavigationView _view = null!;
-
 		public event EventHandler<NavigationEventArgs>? OnNavigated;
 
 		//Here must all Pages Registerd
@@ -37,7 +35,10 @@ namespace Spockify.Services
 		public bool CanGoBack => _frame?.CanGoBack ?? false;
 
 		public void SetMainFrame(Frame frame)
-			=> _frame = frame;
+		{
+			_frame ??= frame;
+			_frame.Navigated += (s, e) => OnNavigated?.Invoke(s, e);
+		}
 
 		public void GoBack()
 		{
@@ -51,70 +52,6 @@ namespace Spockify.Services
 
 		public object? FrameViewModel() => _frame.GetPageViewModel();
 
-		public NavigationViewItem? GetViewItem(Type type)
-		{
-			return GetSelectedItem(_view.MenuItems, type)
-				?? GetSelectedItem(_view.FooterMenuItems, type);
-		}
-
-		private NavigationViewItem? GetSelectedItem(IEnumerable<object> menuItems, Type pageType)
-		{
-
-			foreach (var item in menuItems.OfType<NavigationViewItem>())
-			{
-				if (IsMenuItemForPageType(item, pageType))
-				{
-					return item;
-				}
-
-				var selectedChild = GetSelectedItem(item.MenuItems, pageType);
-				if (selectedChild != null)
-				{
-					return selectedChild;
-				}
-			}
-
-			return null;
-		}
-
-		private bool IsMenuItemForPageType(NavigationViewItem menuItem, Type sourcePageType)
-		{
-			if (menuItem.Tag is string pageKey)
-			{
-				return _pages.TryGetValue(pageKey, out var type) && type == sourcePageType;
-			}
-
-			return false;
-		}
-
-		public void Init(Frame frame, NavigationView navigationView)
-		{
-			if (_frame is null)
-			{
-				_frame = frame;
-				_view = navigationView;
-				_view.ItemInvoked += _view_ItemInvoked;
-				_frame.Navigated += _frame_Navigated;
-			}
-		}
-
-		private void _frame_Navigated(object sender, NavigationEventArgs e)
-		{
-			OnNavigated?.Invoke(sender, e);
-		}
-
-		private void _view_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
-		{
-			if (args.InvokedItemContainer is NavigationViewItem item
-				&& item.Tag is string str)
-			{
-				if (_frame.GetPageName() == str)
-				{
-					return;
-				}
-				Navigate(str);
-			}
-		}
 
 		private void Navigate(string pageName, object? parameter = null)
 		{
