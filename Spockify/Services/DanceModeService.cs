@@ -15,8 +15,8 @@ namespace Spockify.Services
 		= App.Settings.DanceMode;
 		public bool IsCorrectedPage { get; set => SetProperty(ref field, value, SwitchVisibility); }
 		= App.GetService<NavigationService>().FrameViewModel() is ISongViewModel;
-		public Visibility Visibility { get; set => SetProperty(ref field, value); }
-		= Visibility.Collapsed;
+		public double Visibility { get; set => SetProperty(ref field, value); }
+		= 0;
 
 		public DanceModeService()
 		{
@@ -41,7 +41,7 @@ namespace Spockify.Services
 		private void SwitchVisibility()
 		{
 			App.MainWindow.DispatcherQueue.TryEnqueue(()
-			=> Visibility = IsPlaying && IsDanceModeOn && IsCorrectedPage ? Visibility.Visible : Visibility.Collapsed);
+			=> Visibility = IsPlaying && IsDanceModeOn && IsCorrectedPage ? 1 : 0);
 		}
 
 		private void SetProperty<T>(ref T field, T value, Action? action = null, [CallerMemberName] string propName = "")

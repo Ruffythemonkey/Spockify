@@ -7,13 +7,6 @@ namespace Spockify.Helpers
 {
 	public class ObservableListSongEntity : ObservableCollection<SongEntity>
 	{
-
-		public void BaseAdd(SongEntity entity)
-		=> base.Add(entity);
-
-		public void BaseRemove(SongEntity entity)
-		=> base.Remove(entity);
-
 		public void AddRange(IEnumerable<escsoft.YoutubeMusic.Data.YTEndpointData> datas)
 		{
 			foreach (var item in datas)

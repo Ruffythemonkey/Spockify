@@ -176,8 +176,12 @@
 			HorizontalAlignment="Center"
 			VerticalAlignment="Bottom"
 			IsHitTestVisible="False"
-			SourceName="dance1.gif"
-			Visibility="{x:Bind ViewModel.Danceing.Visibility, Mode=OneWay}" />
+			Opacity="{x:Bind ViewModel.Danceing.Visibility, Mode=OneWay}"
+			SourceName="dance1.gif">
+			<esc:EmbeddedImage.OpacityTransition>
+				<ScalarTransition Duration="0:0:0.5" />
+			</esc:EmbeddedImage.OpacityTransition>
+		</esc:EmbeddedImage>
 
 		<InfoBar
 			x:Name="AppInfoBar"

@@ -26,7 +26,7 @@ namespace Spockify.ViewModels
 		public readonly AppPlayer _player = new();
 
 		private CancellationTokenSource _cts = new();
-
+		
 		public IQueryable<SongEntity> Entities
 		{
 			get {
@@ -38,7 +38,7 @@ namespace Spockify.ViewModels
 		} = null!;
 
 		public ObservableCollection<SongEntity> VirtualSequenz = new();
-
+		
 		private void PlayerStatusChanged(object? sender, PropertyChangedEventArgs e)
 		{
 			if (e.PropertyName == nameof(AppPlayer.State))
