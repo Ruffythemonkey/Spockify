@@ -23,17 +23,31 @@
 					<FontIcon Glyph="&#xE776;" />
 				</AppBarToggleButton.Icon>
 			</AppBarToggleButton>
-			<AppBarButton Width="48">
+
+			<AppBarButton
+				x:Name="PreviewButton"
+				Width="48"
+				Click="AppBarButton_Click">
 				<AppBarButton.Icon>
 					<FontIcon Glyph="&#xEB78;" />
 				</AppBarButton.Icon>
 			</AppBarButton>
+
 			<AppBarButton Width="48" Flyout="{StaticResource Devices}">
 				<AppBarButton.Icon>
 					<FontIcon Glyph="&#xEBDE;" />
 				</AppBarButton.Icon>
 			</AppBarButton>
 		</CommandBar>
+
+		<TeachingTip
+			x:Name="PreviewTechingTip"
+			MaxHeight="500"
+			IsLightDismissEnabled="True"
+			PreferredPlacement="Top"
+			Target="{x:Bind PreviewButton}">
+			<ListView ItemTemplate="{StaticResource SongListTemplateSearch}" ItemsSource="{x:Bind ViewModel.SongListManager.SongEntities}" />
+		</TeachingTip>
 
 		<!--#region VolumeCtrl-->
 		<Grid Grid.Row="1">

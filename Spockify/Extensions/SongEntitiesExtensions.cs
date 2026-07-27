@@ -3,25 +3,15 @@ using System.Collections.Generic;
 using System.Linq;
 using Spockify.Enums;
 using System.Collections.ObjectModel;
-using Spockify.Services;
 using escsoft.YoutubeMusic.Data;
-using Microsoft.UI.System;
+using Spockify.Helpers;
 
 namespace Spockify.Extensions
 {
 	public static class SongEntitiesExtensions
 	{
 
-		public static void TrySortOrder(this ObservableCollection<SongEntity> songs)
-		{
-			var p = App.GetService<PlaylistService>().Playlists.FirstOrDefault(x => x.Id == songs.FirstOrDefault()?.PlaylistId);
-			if (p is Playlist playlist)
-			{
-				songs.SongOrder(p.SortDirection, p.Sorting);
-			}
-
-		}
-		public static void SongOrder(this ObservableCollection<SongEntity> view, SortDirection direction, Sortings sorting)
+		public static void SongOrder(this ObservableListSongEntity view, SortDirection direction, Sortings sorting)
 		{
 			var queryList = (view as IEnumerable<SongEntity>).SongOrder(direction, sorting);
 			view.ClearAndAddRange(queryList);
@@ -57,7 +47,7 @@ namespace Spockify.Extensions
 		/// </summary>
 		/// <param name="view"></param>
 		/// <param name="direction"></param>
-		public static void SetOnReorderItems(this ObservableCollection<SongEntity> view, SortDirection direction)
+		public static void SetOnReorderItems(this ObservableListSongEntity view, SortDirection direction)
 		{
 			if (direction == SortDirection.Descending)
 			{

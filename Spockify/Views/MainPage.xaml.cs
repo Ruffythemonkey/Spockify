@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Spockify.Helpers;
 using Spockify.Models.DBEntity;
+using Spockify.Services;
 using Spockify.ViewModels;
 using System;
 using System.Text.Json;
@@ -37,11 +38,11 @@ namespace Spockify.Views
 			Animations.Animations.OpacityFade(0, x, TimeSpan.FromMilliseconds(200));
 		}
 
-		private async void PlayGrid_Click(object sender, RoutedEventArgs e)
+		private  void PlayGrid_Click(object sender, RoutedEventArgs e)
 		{
 			if (sender is Button button && button.DataContext is SongEntity entity)
 			{
-				await App.GetService<PlayerControlViewModel>().SetSourceAsync(entity);
+				App.GetService<SongListManagerService>().MediaButtonExchange(entity);
 			}
 		}
 

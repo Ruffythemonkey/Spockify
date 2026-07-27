@@ -67,9 +67,6 @@ namespace Spockify.ViewModels
 				{
 					if (_data.YTEndpoints.Count > 0)
 						SongEntities.AddRange(_data.YTEndpoints);
-
-					App.GetService<PlayerControlViewModel>()
-					.SetSongMediaButtonStatus(SongEntities, Enums.StatusFindMode.ById);
 				});
 
 			}

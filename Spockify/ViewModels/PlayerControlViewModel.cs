@@ -20,74 +20,48 @@ using System.Threading.Tasks;
 
 namespace Spockify.ViewModels
 {
-	public partial class PlayerControlViewModel(SongCachingService songCaching, SongEntityService songEntityService) : BaseViewModel
+	public partial class PlayerControlViewModel(SongCachingService songCaching) : BaseViewModel
 	{
 
 		public readonly AppPlayer _player = new();
 
 		private CancellationTokenSource _cts = new();
-		
-		public IQueryable<SongEntity> Entities
-		{
-			get {
-				//TODO: this can produced a stuck in the Ui
-				SetEntitiesQueryable().GetAwaiter().GetResult();
-				return field;
-			}
-			set;
-		} = null!;
+
 
 		public ObservableCollection<SongEntity> VirtualSequenz = new();
-		
+
 		private void PlayerStatusChanged(object? sender, PropertyChangedEventArgs e)
 		{
 			if (e.PropertyName == nameof(AppPlayer.State))
 			{
-				SongEntity?.MediaButtonState = PlayerStatusWrapper(_player.State);
+				SongListManager.SelectedEntity?.MediaButtonState = PlayerStatusWrapper(_player.State);
 
 				//play next when Song Ended
-				if (_player.State == VLCState.Ended) _ = NextPlay();
+				if (_player.State == VLCState.Ended) NextPlay();
 			}
 		}
 
-		private async Task NextPlay(int next = 1)
+		private void NextPlay(int next = 1)
 		{
-			//await SetEntitiesQueryable();
 
-			if (SongEntity is not null)
+			if (SongListManager.SelectedEntity is SongEntity selectedSong)
 			{
-				//TODO: Wenn ein Song von der Suche kommt und SongEnitys in der Suche gelöscht werden Dann
-				//Song Entity null	
-				var query = Entities.ToList();
-				var idx = SongEntity.ItemIndex;
 
-				var Item = query.FirstOrDefault(x => x.ItemIndex == idx + next);
+				var Item = SongListManager.SongEntities
+				.FirstOrDefault(x => x.ItemIndex == selectedSong.ItemIndex + next);
 				//<-- when end of Playlist reach
 
 				if (Data.LoopPlay && Item is null)
 				{
-					Item = query.FirstOrDefault();
+					Item = SongListManager.SongEntities.FirstOrDefault();
 				}
 
 				if (Data.RandomPlay)
 				{
-					Item = query.Shuffle().First();
+					Item = SongListManager.SongEntities.Shuffle().First();
 				}
 
-				if (Item is SongEntity song) await SetSourceHardAsync(song);
-			}
-		}
-
-		private async Task SetEntitiesQueryable()
-		{
-			if (Playlist is not null)
-			{
-				if (ISongViewModelByFrame.Get(Playlist) is ICollection<SongEntity> songs)
-					Entities = songs.AsQueryable();
-				//Is Object in View
-				else
-					Entities = await songEntityService.SongEntitiesUiSortetAsync(Playlist);
-				//Is Object not in View
+				if (Item is SongEntity song) SongListManager.MediaButtonExchange(song);
 			}
 		}
 
@@ -111,20 +85,23 @@ namespace Spockify.ViewModels
 			};
 		}
 
-		[ObservableProperty]
-		public partial Playlist? Playlist { get; set; } = null;
+		partial void OnPreviewOpenChanged(bool value)
+		{
+
+		}
 
 		[ObservableProperty]
-		public partial SongEntity SongEntity { get; set; } = null!;
+		public partial bool PreviewOpen { get; set; } = false;
+
 
 		[RelayCommand]
 		private void PlayPause() => _player.TogglePlay();
 
 		[RelayCommand]
-		private async Task UiNextPlay() => await NextPlay();
+		private void UiNextPlay() => NextPlay();
 
 		[RelayCommand]
-		private async Task UiPreviousPlay() => await NextPlay(-1);
+		private void UiPreviousPlay() => NextPlay(-1);
 
 		[RelayCommand]
 		public void SetAudioDevice(AudioOutputDevice device)
@@ -133,19 +110,12 @@ namespace Spockify.ViewModels
 			Data.AudioOutputDevice = device.DeviceIdentifier;
 		}
 
-		private async Task SetSourceHardAsync(SongEntity songEntity)
-			=> await PlayerInitialisation(songEntity);
-
-		public async Task SetSourceAsync(SongEntity songEntity)
+		public async Task SetSourceAsync()
 		{
-			//cache Queryable
-			Entities = ISongViewModelByFrame.Get()!.SongEntities.AsQueryable()!;
-			if (!ItemsValueStateCheck(songEntity))
-				return;
-			await PlayerInitialisation(songEntity);
+			await PlayerInitialisation();
 		}
 
-		private async Task PlayerInitialisation(SongEntity songEntity)
+		private async Task PlayerInitialisation()
 		{
 			await _cts.CancelAsync();
 			_cts = new();
@@ -155,21 +125,15 @@ namespace Spockify.ViewModels
 				_player.PropertyChanged -= PlayerStatusChanged;
 				_player.Stop();
 
-				await _dispatcher.EnqueueAsync(() =>
-				{
-					SongEntity?.MediaButtonState = MediaButtonState.Idle;
-					SongEntity = songEntity;
-					SongEntity.MediaButtonState = MediaButtonState.Buffering;
 
-				});
-
-				var stream = await songCaching.GetCache(songEntity.VideoId, _cts.Token);
+				var stream = await songCaching.GetCache(SongListManager.SelectedEntity.VideoId, _cts.Token);
 
 				await _player.SetSourceStream(stream);
 				_player.PropertyChanged += PlayerStatusChanged;
 
 				//Analitycs
-				await App.Analytics.AddAnalysticsCountAsync(songEntity.Artist);
+				await App.Analytics.AddAnalysticsCountAsync(SongListManager.SelectedEntity.Artist);
+				
 
 			}
 			catch (OperationCanceledException)
@@ -178,49 +142,10 @@ namespace Spockify.ViewModels
 			catch (Exception ex)
 			{
 				ex.UiErrorMessage();
-				SongEntity.MediaButtonState = MediaButtonState.Idle;
-				SongEntity = null!;
+				_dispatcher.TryEnqueue(()=>
+				SongListManager.SelectedEntity.MediaButtonState = MediaButtonState.Idle);
 			}
 		}
 
-		private bool ItemsValueStateCheck(SongEntity songEntity)
-		{
-
-			//Set Playlist is Song in a Playlist
-			Playlist = App
-			.GetService<PlaylistService>()
-			.Playlists
-			.FirstOrDefault(x => x.Id == songEntity.PlaylistId);
-
-			if (Equals(songEntity, SongEntity))
-			{
-				if (SongEntity.MediaButtonState == MediaButtonState.Buffering)
-					return false;
-
-				_player.TogglePlay();
-				return false;
-			}
-
-			return true;
-		}
-
-		public void SetSongMediaButtonStatus(IList<SongEntity> entities, StatusFindMode mode)
-		{
-			if (SongEntity is null) return;
-
-			var se = mode switch
-			{
-				StatusFindMode.ById => entities.FirstOrDefault(x => x.Equals(SongEntity)),
-				StatusFindMode.ByVideoId => entities.FirstOrDefault(x => x.VideoId == SongEntity.VideoId),
-				_ => throw new("Status not found")
-			};
-
-			if (se is not null)
-			{
-				se.MediaButtonState = SongEntity.MediaButtonState;
-				SongEntity = null!; //for SetProperty Equal Check bypass
-				SongEntity = se;
-			}
-		}
 	}
 }

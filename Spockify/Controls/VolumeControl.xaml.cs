@@ -75,5 +75,10 @@ namespace Spockify.Controls
 
 			}
 		}
-	}
+
+		private void AppBarButton_Click(object sender, RoutedEventArgs e)
+		{
+			PreviewTechingTip.IsOpen = true;
+        }
+    }
 }

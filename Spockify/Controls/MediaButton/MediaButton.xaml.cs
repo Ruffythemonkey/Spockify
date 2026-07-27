@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Media.Imaging;
 using Spockify.Models.DBEntity;
 using Spockify.ViewModels;
 using escsoft.Ressources.Image;
+using Spockify.Services;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -85,7 +86,7 @@ namespace Spockify.Controls.MediaButton
 		private async void Grid_Tapped(object sender, TappedRoutedEventArgs e)
 		{
 			if (TabbingEnable)
-				await App.GetService<PlayerControlViewModel>().SetSourceAsync(this.SongSource);
+				App.GetService<SongListManagerService>().MediaButtonExchange(this.SongSource);
 		}
 
 	}

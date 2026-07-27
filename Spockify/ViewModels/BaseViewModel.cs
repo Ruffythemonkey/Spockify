@@ -23,6 +23,8 @@ namespace Spockify.ViewModels
 
 		public PlaylistService PlaylistService => App.GetService<PlaylistService>();
 
+		public SongListManagerService SongListManager => App.GetService<SongListManagerService>();
+
 		protected BaseViewModel()
 		{
 			OnInitialization();

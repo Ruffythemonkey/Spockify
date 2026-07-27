@@ -1,0 +1,116 @@
+﻿using Microsoft.UI.Dispatching;
+using Spockify.Extensions;
+using Spockify.Helpers;
+using Spockify.Interfaces;
+using Spockify.Models.DBEntity;
+using Spockify.ViewModels;
+using System;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.CompilerServices;
+
+namespace Spockify.Services
+{
+	/// <summary>
+	/// Wraper for PlayerControl and ViewModels SongEnteties
+	/// </summary>
+	public class SongListManagerService : INotifyPropertyChanged
+	{
+
+		#region Fields
+		private DispatcherQueue _dispatcher = DispatcherQueue.GetForCurrentThread();
+
+		private PlayerControlViewModel _playerControl = App.GetService<PlayerControlViewModel>();
+
+		public event PropertyChangedEventHandler? PropertyChanged;
+		#endregion
+
+		#region Propertys
+		public Playlist? Playlist { get; set => SetProperty(ref field, value); }
+
+		public SongEntity? OldSongEntity
+		{
+			get; private set => SetProperty(ref field, value,
+								propChangedAction: OldEntityChanged);
+		}
+
+		public SongEntity SelectedEntity
+		{
+			get; set => SetProperty(ref field, value,
+						beforeAction: SelectedEntityChangeing,
+						propChangedAction: SelectedEntityChanged);
+		} = null!;
+
+		//nur für den Player
+		public ObservableCollection<SongEntity> SongEntities { get; set; } = new();
+
+		#endregion
+
+		#region PropertyMethodes
+		private void SelectedEntityChanged()
+		{
+			_dispatcher
+					.TryEnqueue(() => SelectedEntity?.MediaButtonState = Controls.MediaButton.MediaButtonState.Buffering);
+			_ = _playerControl.SetSourceAsync();
+		}
+
+		private void OldEntityChanged()
+			=> _dispatcher
+			.TryEnqueue(() => OldSongEntity?.MediaButtonState = Controls.MediaButton.MediaButtonState.Idle);
+
+		private void SelectedEntityChangeing()
+			=> OldSongEntity = SelectedEntity;
+		#endregion
+
+		#region Methodes
+		public void MediaButtonExchange(SongEntity entity)
+		{
+
+			if (Equals(SelectedEntity, entity))
+			{
+				_playerControl.PlayPauseCommand.Execute(null);
+			}
+			else if (SongEntities.FirstOrDefault(x => Equals(entity, x)) is SongEntity item)
+			{
+				SelectedEntity = item;
+			}
+			else if (ISongViewModelByFrame.Get() is ISongViewModel model)
+			{
+				Playlist = model._Playlist;
+				SongEntities.ClearAndAddRange(model.SongEntities);
+				SelectedEntity = entity;
+			}
+		}
+
+		public void ExchangeView()
+		{
+			if (ISongViewModelByFrame.Get() is ISongViewModel model
+			&& model.SongEntities.FindWithIndex(x => Equals(x, SelectedEntity)) is (int, SongEntity) song)
+			{
+				SelectedEntity.ItemIndex = song.Item.ItemIndex;
+				model.SongEntities[song.Index] = SelectedEntity;
+				SongEntities.ClearAndAddRange(model.SongEntities);
+			}
+
+		}
+
+		private void SetProperty<T>(ref T field, T value,
+		Action? propChangedAction = null,
+		Action? alwayRun = null,
+		Action? beforeAction = null,
+		[CallerMemberName] string propName = "")
+		{
+
+			if (!Equals(field, value))
+			{
+				beforeAction?.Invoke();
+				field = value;
+				propChangedAction?.Invoke();
+				PropertyChanged?.Invoke(this, new(propName));
+			}
+			alwayRun?.Invoke();
+		}
+		#endregion
+	}
+}

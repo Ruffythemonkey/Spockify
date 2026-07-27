@@ -30,14 +30,17 @@ namespace Spockify.Extensions
 			return values.Select((item, index) => (item, index + 1));
 		}
 
-		public static T? RandomItem<T>(this IEnumerable<T> source)
+
+		public static (int Index, T Item)? FindWithIndex<T>(this IList<T> list, Func<T, bool> predicate)
 		{
-			var list = source as IList<T> ?? source.ToList();
-			if (list.Count == 0)
+			for (int i = 0; i < list.Count; i++)
 			{
-				return default;
+				if (predicate(list[i]))
+				{
+					return (i, list[i]);
+				}
 			}
-			return list[Random.Shared.Next(list.Count)];
+			return null;
 		}
 
 	}

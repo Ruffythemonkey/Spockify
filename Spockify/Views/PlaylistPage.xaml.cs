@@ -41,7 +41,7 @@ namespace Spockify.Views
 
 
 				ViewModel.SongEntities.SongOrder(sd, se);
-				
+
 				//set data for Database
 				pll.SortDirection = sd;
 				pll.Sorting = se;
@@ -55,6 +55,9 @@ namespace Spockify.Views
 			if (args.DropResult == Windows.ApplicationModel.DataTransfer.DataPackageOperation.Move)
 			{
 				ViewModel.SongEntities.SetOnReorderItems(ViewModel.SelectedPlaylist.SortDirection);
+				
+				//Reorder Cannont dected by 
+				ViewModel.SongListManager.ExchangeView();
 				_ = ViewModel.SongEntityService.UpdateSortOrder(ViewModel.SongEntities);
 			}
 		}

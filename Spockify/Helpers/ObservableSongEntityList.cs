@@ -1,26 +1,58 @@
 ﻿using Spockify.Extensions;
 using Spockify.Models.DBEntity;
+using Spockify.Services;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 
 namespace Spockify.Helpers
 {
 	public class ObservableListSongEntity : ObservableCollection<SongEntity>
 	{
+
+		private void Changed()
+		{
+			App.GetService<SongListManagerService>().ExchangeView();
+		}
+		
+		public void AddRange(IEnumerable<SongEntity> datas)
+		{
+			foreach (var item in datas)
+			{
+				AddWithoutChanged(item);
+			}
+			Changed();
+		}
+
 		public void AddRange(IEnumerable<escsoft.YoutubeMusic.Data.YTEndpointData> datas)
 		{
 			foreach (var item in datas)
 			{
-				var a = item.SongEntity(Count + 1);
-				a.SortOrder = Count;
-				Add(a);
+				AddWithoutChanged(new SongEntity(item));
 			}
+			Changed();
+		}
+
+		public void ClearAndAddRange(IEnumerable<SongEntity> entities)
+		{
+			this.Clear();
+			this.AddRange(entities);
+		}
+
+		private void AddWithoutChanged(SongEntity entity)
+		{
+			entity.SortOrder = Count + 1;
+			entity.ItemIndex = Count + 1;
+			base.Add(entity);
 		}
 
 		public new void Add(SongEntity entity)
 		{
 			entity.SortOrder = Count + 1;
+			entity.ItemIndex = Count + 1;
 			base.Add(entity);
+			Changed();
 		}
 
 		public new void Remove(SongEntity entity)
@@ -35,6 +67,9 @@ namespace Spockify.Helpers
 				}
 			}
 			base.Remove(entity);
+			Changed();
 		}
+
+
 	}
 }
