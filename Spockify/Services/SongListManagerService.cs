@@ -5,10 +5,12 @@ using Spockify.Interfaces;
 using Spockify.Models.DBEntity;
 using Spockify.ViewModels;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 
 namespace Spockify.Services
 {
@@ -130,9 +132,8 @@ namespace Spockify.Services
 			{
 				return;
 			}
-
-			var sList = await App.GetService<SongEntityService>().SongEntitiesAsync(e);
-			sList = sList.SongOrder(e.SortDirection, e.Sorting);
+			
+			List<SongEntity> sList = await VirtualSortetSongList(e);
 
 			var idx = sList.FindWithIndex(x => Equals(x, SelectedEntity));
 			if (idx != null)
@@ -142,6 +143,13 @@ namespace Spockify.Services
 			}
 			SongEntities.ClearAndAddRange(sList);
 
+		}
+
+		private static async Task<List<SongEntity>> VirtualSortetSongList(Playlist e)
+		{
+			var sList = await App.GetService<SongEntityService>().SongEntitiesAsync(e);
+			sList = sList.SongOrder(e.SortDirection, e.Sorting);
+			return sList;
 		}
 		#endregion
 	}

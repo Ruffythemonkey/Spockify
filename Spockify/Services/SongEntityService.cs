@@ -29,8 +29,9 @@ namespace Spockify.Services
 				return await db.SongEntities
 				.Where(x => x.PlaylistId == playlist.Id).ToListAsync();
 			}
-			catch (Exception)
+			catch (Exception ex)
 			{
+				ex.UiErrorMessage();
 				return [];
 			}
 		}
