@@ -111,6 +111,38 @@ namespace Spockify.Services
 			}
 			alwayRun?.Invoke();
 		}
+
+		public SongListManagerService()
+		{
+			InfoServiceCopyExtension.CopyToExchahged += InfoServiceCopyExtension_CopyToExchahged;
+		}
+
+		private async void InfoServiceCopyExtension_CopyToExchahged(object? sender, Playlist e)
+		{
+
+			if (!Equals(e, Playlist))
+			{
+				return;
+			}
+
+			//is In View, we have auto change from ObservableSongEntityList
+			if (ISongViewModelByFrame.Get() is ISongViewModel model && Equals(e, model._Playlist))
+			{
+				return;
+			}
+
+			var sList = await App.GetService<SongEntityService>().SongEntitiesAsync(e);
+			sList = sList.SongOrder(e.SortDirection, e.Sorting);
+
+			var idx = sList.FindWithIndex(x => Equals(x, SelectedEntity));
+			if (idx != null)
+			{
+				SelectedEntity.ItemIndex = idx.Value.Item.ItemIndex;
+				sList[idx.Value.Index] = SelectedEntity;
+			}
+			SongEntities.ClearAndAddRange(sList);
+
+		}
 		#endregion
 	}
 }

@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.UI.Dispatching;
+using Spockify.Extensions;
 using Spockify.Models.DBEntity;
 using System;
 using System.Collections.ObjectModel;
@@ -72,16 +73,23 @@ public class PlaylistService
 		}
 	}
 
-	public async Task AddSong(Playlist playlist, SongEntity entityBase)
+	public async Task<bool> AddSong(Playlist playlist, SongEntity entityBase)
 	{
 		try
 		{
-
-			var song = entityBase.DeepClone();
 			using var db = await dbFactory.CreateDbContextAsync();
 
-			await db.SongEntities.Where(x => x.PlaylistId == playlist.Id)
-			.ExecuteUpdateAsync(x => x.SetProperty(s => s.SortOrder, s => s.SortOrder + 1));
+			var query = db.SongEntities.Where(x => x.PlaylistId == playlist.Id);
+
+			//song exist in Playlist
+			if (await query.AnyAsync(x=> x.VideoId == entityBase.VideoId))
+			{
+				return false;
+			}
+
+			await query.ExecuteUpdateAsync(x => x.SetProperty(s => s.SortOrder, s => s.SortOrder + 1));
+
+			var song = entityBase.DeepClone();
 
 			song.Id = new Guid();
 			song.PlaylistId = playlist.Id;
@@ -90,9 +98,12 @@ public class PlaylistService
 
 			await db.SongEntities.AddAsync(song);
 			await db.SaveChangesAsync();
+			return true;
 		}
-		catch (Exception)
+		catch (Exception ex)
 		{
+			ex.UiErrorMessage();
+			return false;
 		}
 	}
 
@@ -194,4 +205,5 @@ public class PlaylistService
 
 		await task;
 	}
+
 }

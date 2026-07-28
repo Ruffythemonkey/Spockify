@@ -20,49 +20,6 @@ namespace Spockify.Services
 			await db.SaveChangesAsync();
 		}
 
-		//public IQueryable<SongEntity> SongEntities(SongEntity entity)
-		//{
-		//	try
-		//	{
-		//		var db = dbFactory.CreateDbContext();
-		//		return db.SongEntities.Where(x => x.PlaylistId == entity.PlaylistId);
-		//	}
-		//	catch (Exception)
-		//	{
-
-		//		return Enumerable.Empty<SongEntity>().AsQueryable();
-		//	}
-		//}
-
-		//public async Task<IQueryable<SongEntity>> SongEntitiesAsync(SongEntity entity)
-		//{
-		//	try
-		//	{
-		//		var db = await dbFactory.CreateDbContextAsync();
-		//		return db.SongEntities.Where(x => x.PlaylistId == entity.PlaylistId);
-		//	}
-		//	catch (Exception)
-		//	{
-
-		//		return Enumerable.Empty<SongEntity>().AsQueryable();
-		//	}
-
-		//}
-
-		//public IQueryable<SongEntity> SongEntities(Playlist playlist)
-		//{
-		//	try
-		//	{
-		//		var db = dbFactory.CreateDbContext();
-		//		return db.SongEntities.Where(x => x.PlaylistId == playlist.Id);
-		//	}
-		//	catch (Exception)
-		//	{
-
-		//		return Enumerable.Empty<SongEntity>().AsQueryable();
-		//	}
-		//}
-
 		public async Task<List<SongEntity>> SongEntitiesAsync(Playlist playlist)
 		{
 			try
@@ -78,10 +35,6 @@ namespace Spockify.Services
 			}
 		}
 
-		public async Task<IQueryable<SongEntity>> SongEntitiesUiSortetAsync(Playlist playlist)
-			=> (await SongEntitiesAsync(playlist))
-			.SongOrder(playlist.SortDirection, playlist.Sorting)
-			.AsQueryable();
 
 	}
 }

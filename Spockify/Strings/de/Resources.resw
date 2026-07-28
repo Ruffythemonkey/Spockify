@@ -132,6 +132,9 @@
   <data name="Cookie.ToolTipService.ToolTip" xml:space="preserve">
     <value>Diese Einstellung ermöglicht es Spockify, das YouTube-Cookie aus Ihrem Browser auszulesen, sodass Sie Titel anhören können, die altersbeschränkt (ab 18 Jahren) oder geografisch gesperrt sind. Wenn Sie unsicher sind, erstellen Sie ein neues YouTube-Konto in einem separaten Profil.</value>
   </data>
+  <data name="CopyTo" xml:space="preserve">
+    <value>Song {0} ist bereits in der Playliste {1}</value>
+  </data>
   <data name="Dark.Content" xml:space="preserve">
     <value>Dunkel</value>
   </data>

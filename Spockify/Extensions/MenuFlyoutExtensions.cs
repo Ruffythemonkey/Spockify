@@ -38,9 +38,9 @@ namespace Spockify.Extensions
 
 		private static async Task AddPlaylist((Playlist playlist, SongEntity song) data)
 		{
-			await App.GetService<PlaylistService>().AddSong(data.playlist, data.song);
-			App.AppInfo.CopyToInfoMessage(data.song.Title, data.playlist.Name);
+			await InfoServiceCopyExtension.CopyTo(data.song, data.playlist);
 
+			//Copy to is In View
 			if (App.GetService<NavigationService>().FrameViewModel() is PlaylistViewModel viewModel
 			&& Equals(data.playlist, viewModel.SelectedPlaylist))
 			{

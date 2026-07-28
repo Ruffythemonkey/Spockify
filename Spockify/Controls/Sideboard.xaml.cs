@@ -109,20 +109,18 @@ public sealed partial class Sideboard : UserControl
 
 	private void ListViewItem_Drop(object sender, DragEventArgs e)
 	{
-		if (sender is FrameworkElement element && element.DataContext is Playlist playlists)
+		if (sender is FrameworkElement element && element.DataContext is Playlist playlist)
 		{
-			_ = AddToDataBaseAsync(e, playlists);
+			_ = AddToDataBaseAsync(e, playlist);
 		}
 	}
 
-	private async Task AddToDataBaseAsync(DragEventArgs e, Playlist playlists)
+	private async Task AddToDataBaseAsync(DragEventArgs e, Playlist playlist)
 	{
 		var str = await e.DataView.GetTextAsync();
 		if (JsonSerializer.Deserialize<SongEntity>(str) is SongEntity request)
 		{
-			//Todo: Wenn Song schon in Playlist ist wie soll damit umgegangen werden
-			await PlaylistService.AddSong(playlists, request);
-			App.AppInfo.CopyToInfoMessage(request.Title, playlists.Name);
+			await InfoServiceCopyExtension.CopyTo(request, playlist);
 		}
 	}
 
