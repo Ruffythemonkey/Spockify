@@ -1,9 +1,13 @@
-﻿using Spockify.Extensions;
+﻿using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media.Imaging;
+using Spockify.Extensions;
 using Spockify.Models;
 using Spockify.Models.DBEntity;
 using System;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
 
 namespace Spockify.ViewModels
@@ -12,6 +16,10 @@ namespace Spockify.ViewModels
 	{
 		public int StyleIndex => (int)App.Settings.ElementTheme;
 
+		public BitmapImage SpockifyIcon = escsoft.Ressources.Image.ImageFromRessource.FromAssets("SpockifyIcon.png");
+
+		public string? Version = FileVersionInfo
+		.GetVersionInfo(Environment.ProcessPath!)?.ProductVersion;
 
 		public ObservableCollection<Analytics> Analytics { get; set; } = [];
 
@@ -42,5 +50,6 @@ namespace Spockify.ViewModels
 
 		public static double AnalyticsPercent(double d)
 		=> d / AnalitycsCount * 100;
+
 	}
 }

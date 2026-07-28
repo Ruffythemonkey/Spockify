@@ -78,5 +78,6 @@ namespace Spockify.Views
 				button.IsChecked = App.Settings.Tags.Contains(str);
 			}
 		}
-	}
+
+    }
 }

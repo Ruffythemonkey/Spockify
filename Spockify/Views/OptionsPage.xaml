@@ -92,6 +92,17 @@
 						</ctc:SettingsCard>
 					</ctc:SettingsExpander.Items>
 				</ctc:SettingsExpander>
+
+				<ctc:SettingsExpander Description="Free Software, coded by Daniel Schimmelpfennig" Header="Spockify">
+					<ctc:SettingsExpander.HeaderIcon>
+						<ImageIcon Source="{x:Bind ViewModel.SpockifyIcon}" />
+					</ctc:SettingsExpander.HeaderIcon>
+					<TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True">
+						<Run Text="Version:" />
+						<Run Text="{x:Bind ViewModel.Version}" />
+					</TextBlock>
+
+				</ctc:SettingsExpander>
 			</StackPanel>
 		</ScrollViewer>
 	</Grid>

@@ -48,6 +48,7 @@
 			<SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="BlueViolet" />
 			<SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="BlueViolet" />
 			<SolidColorBrush x:Key="SliderThumbBackground" Color="BlueViolet" />
+
 		</ResourceDictionary>
 	</Application.Resources>
 </Application>

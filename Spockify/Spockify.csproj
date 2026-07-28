@@ -22,9 +22,11 @@
   <ItemGroup>
     <Content Remove="Assets\dance1.gif" />
     <Content Remove="Assets\equilizer.gif" />
+    <Content Remove="Assets\SpockifyIcon.png" />
   </ItemGroup>
   <ItemGroup>
 	  <None Remove="Assets\equilizer.gif" />
+	  <None Remove="Assets\SpockifyIcon.png" />
     <None Remove="ContentDialogs\CreatePlaylistContentControl.xaml" />
     <None Remove="Controls\ActualSong.xaml" />
     <None Remove="Controls\CoverImage.xaml" />
@@ -43,6 +45,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Assets\dance1.gif" />
     <EmbeddedResource Include="Assets\equilizer.gif">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\SpockifyIcon.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </EmbeddedResource>
   </ItemGroup>
