@@ -3,6 +3,7 @@
 	x:Class="Spockify.Controls.VolumeControl"
 	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:c="using:Spockify.Converters"
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 	xmlns:local="using:Spockify.Controls"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -10,6 +11,7 @@
 
 	<UserControl.Resources>
 		<MenuFlyout x:Key="Devices" Opening="MenuFlyout_Opening" />
+		<c:JumpListConverter x:Key="JumplistConverter" />
 	</UserControl.Resources>
 
 	<Grid RowSpacing="0">
@@ -46,7 +48,11 @@
 			IsLightDismissEnabled="True"
 			PreferredPlacement="Top"
 			Target="{x:Bind PreviewButton}">
-			<ListView ItemTemplate="{StaticResource SongListTemplateSearch}" ItemsSource="{x:Bind ViewModel.SongListManager.SongEntities}" />
+			<ListView
+				Header="{x:Bind ViewModel.SongListManager.SelectedEntity, Mode=OneWay}"
+				HeaderTemplate="{StaticResource JumpListTemplate}"
+				ItemTemplate="{StaticResource JumpListTemplate}"
+				ItemsSource="{x:Bind ViewModel.SongListManager.JumpList, Mode=OneWay}" />
 		</TeachingTip>
 
 		<!--#region VolumeCtrl-->

@@ -47,14 +47,39 @@ namespace Spockify.Services
 		//nur für den Player
 		public ObservableCollection<SongEntity> SongEntities { get; set; } = new();
 
+		public IEnumerable<SongEntity> JumpList
+		{
+			get {
+				List<SongEntity> entities = new();
+
+				for (int i = SongEntities.Count - 1; i >= 0; i--)
+				{
+					if (Equals(SongEntities[i], SelectedEntity))
+					{
+						break;
+					}
+
+					entities.Add(SongEntities[i]);
+				}
+
+				entities.Reverse();
+
+				return entities;
+			}
+		}
 		#endregion
 
 		#region PropertyMethodes
 		private void SelectedEntityChanged()
 		{
 			_dispatcher
-					.TryEnqueue(() => SelectedEntity?.MediaButtonState = Controls.MediaButton.MediaButtonState.Buffering);
-			_ = _playerControl.SetSourceAsync();
+					.TryEnqueue(() =>
+					{
+						SelectedEntity?.MediaButtonState = Controls.MediaButton.MediaButtonState.Buffering;
+						PropertyChanged?.Invoke(this, new(nameof(JumpList)));
+					});
+			
+					_ = _playerControl.SetSourceAsync();
 		}
 
 		private void OldEntityChanged()
@@ -92,6 +117,7 @@ namespace Spockify.Services
 			{
 				SelectedEntity.ItemIndex = song.Item.ItemIndex;
 				model.SongEntities[song.Index] = SelectedEntity;
+				
 				SongEntities.ClearAndAddRange(model.SongEntities);
 			}
 

@@ -173,4 +173,55 @@
 
 	</DataTemplate>
 
+	<DataTemplate x:Key="JumpListTemplate" x:DataType="model:SongEntity">
+		<ListViewItem Padding="6">
+			<a:Interaction.Behaviors>
+				<a:EventTriggerBehavior EventName="PointerEntered">
+					<a:ChangePropertyAction
+						PropertyName="Visibility"
+						TargetObject="{Binding ElementName=ButtonBorder}"
+						Value="Visible" />
+				</a:EventTriggerBehavior>
+				<a:EventTriggerBehavior EventName="PointerExited">
+					<a:ChangePropertyAction
+						PropertyName="Visibility"
+						TargetObject="{Binding ElementName=ButtonBorder}"
+						Value="Collapsed" />
+				</a:EventTriggerBehavior>
+			</a:Interaction.Behaviors>
+			<Grid ColumnSpacing="12">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="auto" />
+					<ColumnDefinition Width="*" />
+				</Grid.ColumnDefinitions>
+
+				<Image
+					Width="{StaticResource CoverSize}"
+					Height="{StaticResource CoverSize}"
+					Source="{x:Bind Thumbnail}" />
+				<Border
+					x:Name="ButtonBorder"
+					Width="48"
+					Height="48"
+					CornerRadius="24"
+					Visibility="Collapsed">
+					<Border.Background>
+						<SolidColorBrush Opacity="0.9" Color="BlueViolet" />
+					</Border.Background>
+					<mbutton:MediaButton
+						ParentFocus="True"
+						SongSource="{x:Bind}"
+						State="{x:Bind MediaButtonState, Mode=OneWay}" />
+				</Border>
+				<TextBlock
+					Grid.Column="1"
+					VerticalAlignment="Center"
+					Style="{StaticResource BodyStrongTextBlockStyle}"
+					Text="{x:Bind Title}"
+					TextTrimming="CharacterEllipsis"
+					TextWrapping="NoWrap" />
+			</Grid>
+		</ListViewItem>
+	</DataTemplate>
+
 </ResourceDictionary>

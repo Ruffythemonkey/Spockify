@@ -47,21 +47,21 @@ namespace Spockify.ViewModels
 			if (SongListManager.SelectedEntity is SongEntity selectedSong)
 			{
 
-				var Item = SongListManager.SongEntities
-				.FirstOrDefault(x => x.ItemIndex == selectedSong.ItemIndex + next);
+				var idx = SongListManager.SongEntities.IndexOf(SongListManager.SelectedEntity);
+				var Item = SongListManager.SongEntities.ElementAtOrDefault( idx + next);
 				//<-- when end of Playlist reach
 
-				if (Data.LoopPlay && Item is null)
+				if (Data.LoopPlay && Item is default(SongEntity))
 				{
 					Item = SongListManager.SongEntities.FirstOrDefault();
 				}
 
-				if (Data.RandomPlay)
-				{
-					Item = SongListManager.SongEntities.Shuffle().First();
-				}
+				//if (Data.RandomPlay)
+				//{
+				//	Item = SongListManager.SongEntities.Shuffle().First();
+				//}
 
-				if (Item is SongEntity song) SongListManager.MediaButtonExchange(song);
+				if (Item is SongEntity song) SongListManager.SelectedEntity = song;
 			}
 		}
 
