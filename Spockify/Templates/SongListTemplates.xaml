@@ -233,10 +233,10 @@
 				<RowDefinition Height="auto" />
 			</Grid.RowDefinitions>
 			<TextBlock
+				x:Uid="CurrentSong"
 				HorizontalAlignment="Center"
 				Foreground="{ThemeResource ContrastText}"
-				Style="{StaticResource BodyStrongTextBlockStyle}"
-				Text="Actual Playing" />
+				Style="{StaticResource BodyStrongTextBlockStyle}" />
 			<ContentControl
 				Grid.Row="1"
 				HorizontalAlignment="Stretch"
@@ -245,11 +245,11 @@
 				ContentTemplate="{StaticResource JumpListTemplate}" />
 			<MenuFlyoutSeparator Grid.Row="2" />
 			<TextBlock
+				x:Uid="NextSong"
 				Grid.Row="3"
 				HorizontalAlignment="Center"
 				Foreground="{ThemeResource ContrastText}"
-				Style="{StaticResource BodyStrongTextBlockStyle}"
-				Text="Als nächstes" />
+				Style="{StaticResource BodyStrongTextBlockStyle}" />
 		</Grid>
 	</DataTemplate>
 

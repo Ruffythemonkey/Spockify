@@ -135,6 +135,9 @@
   <data name="CopyTo" xml:space="preserve">
     <value>Song {0} ist bereits in der Playliste {1}</value>
   </data>
+  <data name="CurrentSong.Text" xml:space="preserve">
+    <value>Aktueller Song</value>
+  </data>
   <data name="Dark.Content" xml:space="preserve">
     <value>Dunkel</value>
   </data>
@@ -164,6 +167,9 @@
   </data>
   <data name="MyPlaylist" xml:space="preserve">
     <value>Meine Playlist</value>
+  </data>
+  <data name="NextSong.Text" xml:space="preserve">
+    <value>Nächster Song</value>
   </data>
   <data name="Ok" xml:space="preserve">
     <value>Ok</value>
