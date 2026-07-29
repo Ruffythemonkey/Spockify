@@ -99,7 +99,8 @@ namespace Spockify.Templates
 				_ = RemoveSong(song);
 			}
 		}
-	}
+
+    }
 
 	public class SongListDataTemplateSelcetor : DataTemplateSelector
 	{

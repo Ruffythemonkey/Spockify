@@ -43,16 +43,24 @@ namespace Spockify.ViewModels
 
 		private void NextPlay(int next = 1)
 		{
-
 			if (SongListManager.SelectedEntity is SongEntity selectedSong)
 			{
+				SongEntity? item;
 
-				var idx = SongListManager.SongEntities.IndexOf(SongListManager.SelectedEntity);
-				var negate = SongListManager.SongEntities.ElementAtOrDefault(idx + next);
+				if (next == 1)
+				{
+					item = SongListManager.JumpList.FirstOrDefault();
+				}
+				else
+				{
+					var idx = SongListManager.SongEntities
+						.IndexOf(selectedSong);
 
-				var Item = next == 1 ? SongListManager.JumpList.FirstOrDefault() : negate;
+					item = SongListManager.SongEntities
+						.ElementAtOrDefault(idx + next);
+				}
 
-				if (Item is SongEntity song) SongListManager.SelectedEntity = song;
+				if (item is SongEntity song) SongListManager.SelectedEntity = song;
 			}
 		}
 
@@ -75,14 +83,6 @@ namespace Spockify.ViewModels
 				_ => MediaButtonState.Idle
 			};
 		}
-
-		partial void OnPreviewOpenChanged(bool value)
-		{
-
-		}
-
-		[ObservableProperty]
-		public partial bool PreviewOpen { get; set; } = false;
 
 
 		[RelayCommand]

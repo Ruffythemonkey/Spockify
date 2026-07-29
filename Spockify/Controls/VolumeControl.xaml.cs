@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
+using Spockify.Models.DBEntity;
 using Spockify.ViewModels;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -56,7 +57,7 @@ namespace Spockify.Controls
 		private void VolumeSlider_ManipulationCompleted(object sender, ManipulationCompletedRoutedEventArgs e)
 		{
 			App.Settings.Volume = (int)VolumeSlider.Value;
-        }
+		}
 
 		private void MenuFlyout_Opening(object sender, object e)
 		{
@@ -67,18 +68,24 @@ namespace Spockify.Controls
 
 				foreach (var item in devices)
 				{
-					flyout.Items.Add(new RadioMenuFlyoutItem() { Text = item.Description, 
-					IsChecked = selectd == null && item.DeviceIdentifier == "" ? true : selectd == item.DeviceIdentifier,
-					Command=ViewModel.SetAudioDeviceCommand,
-					CommandParameter=item});
+					flyout.Items.Add(new RadioMenuFlyoutItem()
+					{
+						Text = item.Description,
+						IsChecked = selectd == null && item.DeviceIdentifier == "" ? true : selectd == item.DeviceIdentifier,
+						Command = ViewModel.SetAudioDeviceCommand,
+						CommandParameter = item
+					});
 				}
 
 			}
 		}
 
-		private void AppBarButton_Click(object sender, RoutedEventArgs e)
+		private void JumplistButton_Click(object sender, RoutedEventArgs e)
 		{
-			PreviewTechingTip.IsOpen = true;
-        }
-    }
+			if (ViewModel.SongListManager.SelectedEntity is SongEntity)
+			{
+				PreviewTechingTip.IsOpen = true; 
+			}
+		}
+	}
 }

@@ -198,14 +198,40 @@
 		</InfoBar>
 
 		<TextBlock
+			x:Name="AnimatedText"
 			Grid.Row="3"
 			Grid.ColumnSpan="3"
-			Margin="0,0,10,0"
-			HorizontalAlignment="Right"
+			Margin="10,0,0,0"
+			HorizontalAlignment="Left"
 			VerticalAlignment="Center"
-			Foreground="{StaticResource BetterBlueViolet}"
+			Loaded="TextBlock_Loaded"
+			Opacity="0.35"
 			Style="{StaticResource BodyStrongTextBlockStyle}"
-			Text="Coded by Ruffyth3monkey with ❤️" />
+			Text="Coded &amp; Designt by Ruffyth3monkey">
+			<TextBlock.Resources>
+				<Storyboard x:Name="PulseAnimation">
+					<DoubleAnimation
+						AutoReverse="True"
+						RepeatBehavior="Forever"
+						Storyboard.TargetName="AnimatedText"
+						Storyboard.TargetProperty="Opacity"
+						From="0.2"
+						To="1"
+						Duration="0:0:2" />
+				</Storyboard>
+			</TextBlock.Resources>
+			<TextBlock.Foreground>
+				<LinearGradientBrush StartPoint="0,43" EndPoint="1,0">
+					<GradientStop Offset="0.0" Color="Red" />
+					<GradientStop Offset="0.16" Color="Orange" />
+					<GradientStop Offset="0.33" Color="Yellow" />
+					<GradientStop Offset="0.5" Color="Lime" />
+					<GradientStop Offset="0.66" Color="Blue" />
+					<GradientStop Offset="0.83" Color="Indigo" />
+					<GradientStop Offset="1.0" Color="Violet" />
+				</LinearGradientBrush>
+			</TextBlock.Foreground>
+		</TextBlock>
 
 	</Grid>
 </Page>

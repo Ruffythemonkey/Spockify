@@ -52,5 +52,10 @@ namespace Spockify.Views
 		{
 			((UIElement)sender).FindDescendant<TextBox>()?.IsSpellCheckEnabled = false;
         }
+
+		private void TextBlock_Loaded(object sender, RoutedEventArgs e)
+		{
+			PulseAnimation.Begin();
+        }
     }
 }

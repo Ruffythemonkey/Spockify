@@ -27,9 +27,9 @@
 			</AppBarToggleButton>
 
 			<AppBarButton
-				x:Name="PreviewButton"
+				x:Name="JumplistButton"
 				Width="48"
-				Click="AppBarButton_Click">
+				Click="JumplistButton_Click">
 				<AppBarButton.Icon>
 					<FontIcon Glyph="&#xEB78;" />
 				</AppBarButton.Icon>
@@ -47,10 +47,10 @@
 			MaxHeight="500"
 			IsLightDismissEnabled="True"
 			PreferredPlacement="Top"
-			Target="{x:Bind PreviewButton}">
+			Target="{Binding ElementName=JumplistButton}">
 			<ListView
 				Header="{x:Bind ViewModel.SongListManager.SelectedEntity, Mode=OneWay}"
-				HeaderTemplate="{StaticResource JumpListTemplate}"
+				HeaderTemplate="{StaticResource JumpListeHeaderTemplate}"
 				ItemTemplate="{StaticResource JumpListTemplate}"
 				ItemsSource="{x:Bind ViewModel.SongListManager.JumpList, Mode=OneWay}" />
 		</TeachingTip>

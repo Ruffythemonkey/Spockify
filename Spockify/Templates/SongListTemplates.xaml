@@ -224,4 +224,33 @@
 		</ListViewItem>
 	</DataTemplate>
 
+	<DataTemplate x:Key="JumpListeHeaderTemplate" x:DataType="model:SongEntity">
+		<Grid>
+			<Grid.RowDefinitions>
+				<RowDefinition Height="auto" />
+				<RowDefinition Height="auto" />
+				<RowDefinition Height="auto" />
+				<RowDefinition Height="auto" />
+			</Grid.RowDefinitions>
+			<TextBlock
+				HorizontalAlignment="Center"
+				Foreground="{ThemeResource ContrastText}"
+				Style="{StaticResource BodyStrongTextBlockStyle}"
+				Text="Actual Playing" />
+			<ContentControl
+				Grid.Row="1"
+				HorizontalAlignment="Stretch"
+				HorizontalContentAlignment="Stretch"
+				Content="{x:Bind}"
+				ContentTemplate="{StaticResource JumpListTemplate}" />
+			<MenuFlyoutSeparator Grid.Row="2" />
+			<TextBlock
+				Grid.Row="3"
+				HorizontalAlignment="Center"
+				Foreground="{ThemeResource ContrastText}"
+				Style="{StaticResource BodyStrongTextBlockStyle}"
+				Text="Als nächstes" />
+		</Grid>
+	</DataTemplate>
+
 </ResourceDictionary>
