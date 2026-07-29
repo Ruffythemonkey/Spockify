@@ -45,26 +45,25 @@ namespace Spockify.Services
 		} = null!;
 
 		//nur für den Player
-		public ObservableCollection<SongEntity> SongEntities { get; set; } = new();
+		public List<SongEntity> SongEntities { get; set; } = new();
 
 		public IEnumerable<SongEntity> JumpList
 		{
 			get {
-				List<SongEntity> entities = new();
 
-				for (int i = SongEntities.Count - 1; i >= 0; i--)
+				var index = SongEntities.IndexOf(SelectedEntity);
+
+				if (App.Settings.RandomPlay)
 				{
-					if (Equals(SongEntities[i], SelectedEntity))
-					{
-						break;
-					}
-
-					entities.Add(SongEntities[i]);
+					return SongEntities.Shuffle();
 				}
-
-				entities.Reverse();
-
-				return entities;
+				if (App.Settings.LoopPlay)
+				{
+					var s = SongEntities.Skip(index + 1);
+					var t = SongEntities.Take(index);
+					return s.Concat(t);
+				}
+				return SongEntities.Skip(index + 1);
 			}
 		}
 		#endregion
@@ -107,6 +106,7 @@ namespace Spockify.Services
 				Playlist = model._Playlist;
 				SongEntities.ClearAndAddRange(model.SongEntities);
 				SelectedEntity = entity;
+				PropertyChanged?.Invoke(this, new(nameof(JumpList)));
 			}
 		}
 
@@ -119,6 +119,7 @@ namespace Spockify.Services
 				model.SongEntities[song.Index] = SelectedEntity;
 				
 				SongEntities.ClearAndAddRange(model.SongEntities);
+				PropertyChanged?.Invoke(this, new(nameof(JumpList)));
 			}
 
 		}
@@ -143,6 +144,18 @@ namespace Spockify.Services
 		public SongListManagerService()
 		{
 			InfoServiceCopyExtension.CopyToExchahged += InfoServiceCopyExtension_CopyToExchahged;
+			App.Settings.PropertyChanged += Settings_PropertyChanged;
+		}
+
+		private void Settings_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+		{
+			if (e.PropertyName == nameof(App.Settings.LoopPlay) || e.PropertyName == nameof(App.Settings.RandomPlay))
+			{
+				if (SelectedEntity is SongEntity)
+				{
+					PropertyChanged?.Invoke(this, new(nameof(JumpList)));
+				}
+			}
 		}
 
 		private async void InfoServiceCopyExtension_CopyToExchahged(object? sender, Playlist e)
@@ -168,6 +181,7 @@ namespace Spockify.Services
 				sList[idx.Value.Index] = SelectedEntity;
 			}
 			SongEntities.ClearAndAddRange(sList);
+			PropertyChanged?.Invoke(this, new(nameof(JumpList)));
 
 		}
 

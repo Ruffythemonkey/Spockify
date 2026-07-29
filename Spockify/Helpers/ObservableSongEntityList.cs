@@ -1,10 +1,7 @@
-﻿using Spockify.Extensions;
-using Spockify.Models.DBEntity;
+﻿using Spockify.Models.DBEntity;
 using Spockify.Services;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Collections.Specialized;
 
 namespace Spockify.Helpers
 {
@@ -42,14 +39,14 @@ namespace Spockify.Helpers
 
 		private void AddWithoutChanged(SongEntity entity)
 		{
-			entity.SortOrder = Count + 1;
+			entity.SortOrder = entity.SortOrder == -1 ? Count + 1 : entity.SortOrder;
 			entity.ItemIndex = Count + 1;
 			base.Add(entity);
 		}
 
 		public new void Add(SongEntity entity)
 		{
-			entity.SortOrder = Count + 1;
+			entity.SortOrder = entity.SortOrder == -1 ? Count + 1 : entity.SortOrder;
 			entity.ItemIndex = Count + 1;
 			base.Add(entity);
 			Changed();

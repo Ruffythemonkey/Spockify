@@ -48,18 +48,9 @@ namespace Spockify.ViewModels
 			{
 
 				var idx = SongListManager.SongEntities.IndexOf(SongListManager.SelectedEntity);
-				var Item = SongListManager.SongEntities.ElementAtOrDefault( idx + next);
-				//<-- when end of Playlist reach
+				var negate = SongListManager.SongEntities.ElementAtOrDefault(idx + next);
 
-				if (Data.LoopPlay && Item is default(SongEntity))
-				{
-					Item = SongListManager.SongEntities.FirstOrDefault();
-				}
-
-				//if (Data.RandomPlay)
-				//{
-				//	Item = SongListManager.SongEntities.Shuffle().First();
-				//}
+				var Item = next == 1 ? SongListManager.JumpList.FirstOrDefault() : negate;
 
 				if (Item is SongEntity song) SongListManager.SelectedEntity = song;
 			}
@@ -133,7 +124,7 @@ namespace Spockify.ViewModels
 
 				//Analitycs
 				await App.Analytics.AddAnalysticsCountAsync(SongListManager.SelectedEntity.Artist);
-				
+
 
 			}
 			catch (OperationCanceledException)
@@ -142,7 +133,7 @@ namespace Spockify.ViewModels
 			catch (Exception ex)
 			{
 				ex.UiErrorMessage();
-				_dispatcher.TryEnqueue(()=>
+				_dispatcher.TryEnqueue(() =>
 				SongListManager.SelectedEntity.MediaButtonState = MediaButtonState.Idle);
 			}
 		}
