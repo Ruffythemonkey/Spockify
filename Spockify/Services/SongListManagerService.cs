@@ -75,7 +75,7 @@ namespace Spockify.Services
 					.TryEnqueue(() =>
 					{
 						SelectedEntity?.MediaButtonState = Controls.MediaButton.MediaButtonState.Buffering;
-						PropertyChanged?.Invoke(this, new(nameof(JumpList)));
+						JumplistChanged();
 					});
 			
 					_ = _playerControl.SetSourceAsync();
@@ -106,7 +106,7 @@ namespace Spockify.Services
 				Playlist = model._Playlist;
 				SongEntities.ClearAndAddRange(model.SongEntities);
 				SelectedEntity = entity;
-				PropertyChanged?.Invoke(this, new(nameof(JumpList)));
+				JumplistChanged();
 			}
 		}
 
@@ -119,7 +119,7 @@ namespace Spockify.Services
 				model.SongEntities[song.Index] = SelectedEntity;
 				
 				SongEntities.ClearAndAddRange(model.SongEntities);
-				PropertyChanged?.Invoke(this, new(nameof(JumpList)));
+				JumplistChanged();
 			}
 
 		}
@@ -153,7 +153,7 @@ namespace Spockify.Services
 			{
 				if (SelectedEntity is SongEntity)
 				{
-					PropertyChanged?.Invoke(this, new(nameof(JumpList)));
+					JumplistChanged();
 				}
 			}
 		}
@@ -181,7 +181,7 @@ namespace Spockify.Services
 				sList[idx.Value.Index] = SelectedEntity;
 			}
 			SongEntities.ClearAndAddRange(sList);
-			PropertyChanged?.Invoke(this, new(nameof(JumpList)));
+			JumplistChanged();
 
 		}
 
@@ -191,6 +191,8 @@ namespace Spockify.Services
 			sList = sList.SongOrder(e.SortDirection, e.Sorting);
 			return sList;
 		}
+
+		private void JumplistChanged() => PropertyChanged?.Invoke(this, new(nameof(JumpList)));
 		#endregion
 	}
 }
