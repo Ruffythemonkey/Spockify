@@ -35,7 +35,7 @@ namespace Spockify.Helpers
 		{
 			_libvlc = new();
 			_libvlc.SetUserAgent("Spockify", "Spockify");
-			_libvlc.Log += (_, e) => Debug.WriteLine(e.FormattedLog);
+			//_libvlc.Log += (_, e) => Debug.WriteLine(e.FormattedLog);
 			_mediaPlayer = new(_libvlc);
 			_mediaPlayer.Playing += _mediaPlayer_Playing;
 			_mediaPlayer.LengthChanged += _mediaPlayer_LengthChanged;

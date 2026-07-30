@@ -49,7 +49,7 @@ namespace Spockify.Services
 				if (resp.IsSuccessStatusCode)
 					return;
 
-				await Task.Delay(250, token);
+				await Task.Delay(1000, token);
 			}
 			throw new HttpRequestException("Server is not releasing the song");
 		}
@@ -70,7 +70,9 @@ namespace Spockify.Services
 				if (ex.Message.Contains("--cookies") && !string.IsNullOrEmpty(App.Settings.CookieBrowserProfile))
 				{
 					args.CookieFromBrowser(App.Settings.CookieBrowserProfile);
-					return await FetchSourceUrlInternal(args, token);
+					var req = await FetchSourceUrlInternal(args, token);
+					await CheckFileAsync(req, token);
+					return req;
 				}
 				else
 				{
