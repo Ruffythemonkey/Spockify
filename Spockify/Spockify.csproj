@@ -40,7 +40,9 @@
     <None Remove="Views\SearchPage.xaml" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Spockify.ico" />
+    <Content Include="Spockify.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Assets\dance1.gif" />

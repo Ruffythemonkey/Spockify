@@ -1,3 +1,4 @@
+using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -32,6 +33,8 @@ namespace Spockify
 			presenter.PreferredMinimumWidth = 1264;
 			this.AppWindow.SetPresenter(presenter);
 			
+			
+
 			this.AppWindow.SetTaskbarIcon("Spockify.ico");
 			this.AppWindow.SetIcon("Spockify.ico");
 			

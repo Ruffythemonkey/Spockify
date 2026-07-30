@@ -93,6 +93,36 @@
 					</ctc:SettingsExpander.Items>
 				</ctc:SettingsExpander>
 
+				<ctc:SettingsExpander Header="Cache" HeaderIcon="{ui:FontIcon Glyph=&#xEDA2;}">
+					<ctc:SettingsExpander.Items>
+						<ctc:SettingsCard ContentAlignment="Left" IsActionIconVisible="False">
+							<Grid xmlns:ex="using:Spockify.Extensions" RowSpacing="8">
+								<Grid.RowDefinitions>
+									<RowDefinition Height="auto" />
+									<RowDefinition Height="auto" />
+									<RowDefinition Height="auto" />
+								</Grid.RowDefinitions>
+								<!--<Grid>
+									<ProgressBar Minimum="0" Background="" Maximum="{x:Bind ex:LongExtensions.ToGigabyte(ViewModel.DataCache.Drive.TotalSize)}"/>
+									<ProgressBar Minimum="0" Maximum="{x:Bind ex:LongExtensions.ToGigabyte(ViewModel.DataCache.Drive.TotalSize)}"/>
+								</Grid>-->
+
+								<TextBlock Grid.Row="1" IsTextSelectionEnabled="True">
+									<Run Text="Spockify TotalCache:" />
+									<Run Text="{x:Bind ViewModel.DataCache.TotalCacheString, Mode=OneWay}" />
+									<Run Text="GB" />
+								</TextBlock>
+								<TextBlock Grid.Row="2" IsTextSelectionEnabled="True">
+									<Run Text="Spockify PCache:" />
+									<Run Text="{x:Bind ViewModel.DataCache.PCacheString, Mode=OneWay}" />
+									<Run Text="GB" />
+								</TextBlock>
+
+							</Grid>
+						</ctc:SettingsCard>
+					</ctc:SettingsExpander.Items>
+				</ctc:SettingsExpander>
+
 				<ctc:SettingsExpander Description="Free Software, coded by Daniel Schimmelpfennig" Header="Spockify">
 					<ctc:SettingsExpander.HeaderIcon>
 						<ImageIcon Source="{x:Bind ViewModel.SpockifyIcon}" />

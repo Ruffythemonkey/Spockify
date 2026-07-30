@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Spockify.Extensions;
+using System;
 using System.ComponentModel;
 using System.IO;
 using System.Linq;
@@ -10,14 +11,32 @@ namespace Spockify.Services
 {
 	public class DataCacheService : INotifyPropertyChanged
 	{
-
 		public event PropertyChangedEventHandler? PropertyChanged;
+
+		#region Propertys
 		public DriveInfo Drive { get => field ??= SpockDrive(); } = null!;
 
-		public long TotalCache { get; set => SetProperty(ref field, value); } = 0;
+		public long TotalCache { get; set => SetProperty(ref field, value, TotalCacheChanged); } = 0;
 
-		public long PCache { get; set => SetProperty(ref field, value); } = 0;
+		public long PCache { get; set => SetProperty(ref field, value, PCacheChanged); } = 0;
 
+		public string TotalCacheString { get => TotalCache.ToGigabyteString(); }
+		public string PCacheString { get => PCache.ToGigabyteString(); }
+		#endregion
+
+		#region Property Methodes
+		private void TotalCacheChanged()
+		{
+			PropertyChanged?.Invoke(this, new(nameof(TotalCacheString)));
+		}
+
+		private void PCacheChanged()
+		{
+			PropertyChanged?.Invoke(this, new(nameof(PCacheString)));
+		}
+		#endregion
+
+		#region Methodes
 		public async Task GetCache()
 		{
 			var cacheHashes =
@@ -55,15 +74,17 @@ namespace Spockify.Services
 			.First(x => x.Name == d);
 		}
 
-		private void SetProperty<T>(ref T field, T value, [CallerMemberName] string propertyName = "")
+		private void SetProperty<T>(ref T field, T value, Action? propChanged = null, [CallerMemberName] string propertyName = "")
 		{
-	
-				if (!Equals(field, value))
-				{
-					field = value;
-					PropertyChanged?.Invoke(this, new(propertyName));
-				}
-			
+
+			if (!Equals(field, value))
+			{
+				field = value;
+				propChanged?.Invoke();
+				PropertyChanged?.Invoke(this, new(propertyName));
+			}
+
 		}
+		#endregion
 	}
 }

@@ -109,6 +109,7 @@ namespace Spockify
 			services.AddSingleton<AnalyticsService>();
 			services.AddSingleton<DanceModeService>();
 			services.AddSingleton<SongListManagerService>();
+			services.AddSingleton<DataCacheService>();
 			services.AddHttpClient();
 			//Helpers
 

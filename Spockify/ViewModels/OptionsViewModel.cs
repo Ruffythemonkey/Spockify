@@ -3,11 +3,13 @@ using Microsoft.UI.Xaml.Media.Imaging;
 using Spockify.Extensions;
 using Spockify.Models;
 using Spockify.Models.DBEntity;
+using Spockify.Services;
 using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Spockify.ViewModels
@@ -16,10 +18,14 @@ namespace Spockify.ViewModels
 	{
 		public int StyleIndex => (int)App.Settings.ElementTheme;
 
-		public BitmapImage SpockifyIcon = escsoft.Ressources.Image.ImageFromRessource.FromAssets("SpockifyIcon.png");
+		private SemaphoreSlim _diskSlim = new(1, 1);
+
+		public readonly BitmapImage SpockifyIcon = escsoft.Ressources.Image.ImageFromRessource.FromAssets("SpockifyIcon.png");
 
 		public string? Version = FileVersionInfo
 		.GetVersionInfo(Environment.ProcessPath!)?.ProductVersion;
+
+		public DataCacheService DataCache = App.GetService<DataCacheService>();
 
 		public ObservableCollection<Analytics> Analytics { get; set; } = [];
 
@@ -28,6 +34,20 @@ namespace Spockify.ViewModels
 		public override void OnNavigatedTo(object? parameter)
 		{
 			_ = GetAnalyticsAsync();
+			_ = GetDiskInfosAsync();
+		}
+
+		private async Task GetDiskInfosAsync()
+		{
+			try
+			{
+				await _diskSlim.WaitAsync();
+				await DataCache.GetCache();
+			}
+			catch (Exception ex)
+			{
+				ex.UiErrorMessage();
+			}finally{ _diskSlim.Release(); }
 		}
 
 		private async Task GetAnalyticsAsync()
