@@ -67,17 +67,22 @@ public sealed class RangeCachedStream : Stream
 		_downloadedBytes += data.Length;
 
 		//When FileWrite is Ready
-		if (_downloadedBytes >= _length && !string.IsNullOrEmpty(_filepath))
+		if (_downloadedBytes >= _length)
 		{
-			using var file = File.Create(_filepath);
-
-			foreach (var block in _blocks.OrderBy(x => x.Key))
-			{
-				file.Write(block.Value);
-			}
-
+			 WriteCacheFile();
 		}
 		return data;
+	}
+
+	private void WriteCacheFile()
+	{
+		using var file = File.Create(_filepath);
+
+		foreach (var block in _blocks.OrderBy(x => x.Key))
+		{
+			file.Write(block.Value);
+		}
+		_blocks.Clear();
 	}
 
 	public override int Read(byte[] buffer, int offset, int count)

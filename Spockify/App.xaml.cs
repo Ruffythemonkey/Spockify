@@ -130,10 +130,8 @@ namespace Spockify
 			//DatabaseContext Entity
 			services.AddDbContextFactory<SpockifyDbContext>(options =>
 			{
-				var path = LocalDataAppPath.LocalDataFile("Data/spocky.db");
-				options.UseSqlite($"Data source={path}")
+				options.UseSqlite($"Data source={AppPaths.FileDatabase}")
 				.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
-
 			});
 
 

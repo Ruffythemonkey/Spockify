@@ -15,7 +15,7 @@ namespace Spockify.Services
 
 		public async Task UpdateSortOrder(IList<SongEntity> entities)
 		{
-			var db = await dbFactory.CreateDbContextAsync();
+			using var db = await dbFactory.CreateDbContextAsync();
 			db.SongEntities.UpdateRange(entities);
 			await db.SaveChangesAsync();
 		}
@@ -36,6 +36,11 @@ namespace Spockify.Services
 			}
 		}
 
+		public async Task<HashSet<string>> AllSongEntitiesVIdAsync()
+		{
+			using var db = await dbFactory.CreateDbContextAsync();
+			return await db.SongEntities.Select(x=> x.VideoId).ToHashSetAsync();
+		}
 
 	}
 }

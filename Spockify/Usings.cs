@@ -1,0 +1,11 @@
+﻿using System.IO;
+
+namespace Spockify
+{
+	public static class AppPaths
+	{
+		public static string FileDatabase { get => field ??= LocalDataAppPath.LocalDataFile("Data/spocky.db"); } = null!;
+
+		public static string FolderSongCaching { get => field ??= LocalDataAppPath.LocalDataFile($"data/cache/"); } = null!;
+	}
+}

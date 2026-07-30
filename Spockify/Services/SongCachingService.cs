@@ -21,7 +21,7 @@ namespace Spockify.Services
 
 		public async Task<Stream> GetCache(string vID, CancellationToken token)
 		{
-			string file = LocalDataAppPath.LocalDataFile($"data/cache/{vID}.cache");
+			string file = Path.Combine(AppPaths.FolderSongCaching, $"{vID}.cache");
 			if (File.Exists(file))
 			{
 				return File.OpenRead(file);
@@ -29,7 +29,8 @@ namespace Spockify.Services
 
 			string req = await FetchSourceUrl(vID, token);
 
-			await CheckFileAsync(req, token);
+			//TODO: Mal Abwarten  
+			//await CheckFileAsync(req, token);
 
 			return new RangeCachedStream(req, file, App.Http());
 		}
@@ -48,7 +49,7 @@ namespace Spockify.Services
 				if (resp.IsSuccessStatusCode)
 					return;
 
-				await Task.Delay(100, token);
+				await Task.Delay(250, token);
 			}
 			throw new HttpRequestException("Server is not releasing the song");
 		}
