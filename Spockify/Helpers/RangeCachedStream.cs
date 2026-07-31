@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Threading;
 
 /// <summary>
 /// Block based cached stream using HTTP Range requests.
@@ -14,6 +15,7 @@ using System.Net.Http.Headers;
 public sealed class RangeCachedStream : Stream
 {
 	private readonly HttpClient _client;
+	private readonly CancellationToken cancellationToken;
 	private readonly string _url;
 	private readonly int _blockSize;
 	private readonly Dictionary<long, byte[]> _blocks = new();
@@ -21,19 +23,24 @@ public sealed class RangeCachedStream : Stream
 	private long _position;
 	private long _length = -1;
 	private long _downloadedBytes;
+	private bool _IsCached;
 
 	private string _filepath;
-	public RangeCachedStream(string url,string filepath, HttpClient? client = null, int blockSize = 1024 * 1024)
+	public RangeCachedStream(string url, string filepath,
+	HttpClient? client = null,
+	CancellationToken cancellationToken = default,
+	int blockSize = 1024 * 1024)
 	{
 		_url = url;
 		_client = client ?? new HttpClient();
+		this.cancellationToken = cancellationToken;
 		_blockSize = blockSize;
 		_filepath = filepath;
 		//// Try to determine content length.
 		try
 		{
 			using var req = new HttpRequestMessage(HttpMethod.Head, _url);
-			using var resp = _client.Send(req);
+			using var resp = _client.Send(req, cancellationToken);
 			if (resp.Content.Headers.ContentLength is long len)
 				_length = len;
 		}
@@ -54,10 +61,10 @@ public sealed class RangeCachedStream : Stream
 		using var req = new HttpRequestMessage(HttpMethod.Get, _url);
 		req.Headers.Range = new RangeHeaderValue(start, end);
 
-		using var resp = _client.Send(req);
+		using var resp = _client.Send(req, cancellationToken);
 		resp.EnsureSuccessStatusCode();
 
-	 	byte[] data = resp.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult();
+		byte[] data = resp.Content.ReadAsByteArrayAsync(cancellationToken).GetAwaiter().GetResult();
 
 		if (_length < 0 && resp.Content.Headers.ContentRange?.Length != null)
 			_length = resp.Content.Headers.ContentRange.Length.Value;
@@ -67,9 +74,9 @@ public sealed class RangeCachedStream : Stream
 		_downloadedBytes += data.Length;
 
 		//When FileWrite is Ready
-		if (_downloadedBytes >= _length)
+		if (_downloadedBytes >= _length && !_IsCached)
 		{
-			 WriteCacheFile();
+			WriteCacheFile();
 		}
 		return data;
 	}
@@ -82,7 +89,7 @@ public sealed class RangeCachedStream : Stream
 		{
 			file.Write(block.Value);
 		}
-		_blocks.Clear();
+		_IsCached = true;
 	}
 
 	public override int Read(byte[] buffer, int offset, int count)
@@ -161,8 +168,9 @@ public sealed class RangeCachedStream : Stream
 	protected override void Dispose(bool disposing)
 	{
 		if (disposing)
-		{ 
+		{
 			_client?.Dispose();
+			_blocks.Clear();
 		}
 		base.Dispose(disposing);
 	}

@@ -200,8 +200,8 @@
 		<TextBlock
 			x:Name="AnimatedText"
 			Grid.Row="3"
-			Grid.ColumnSpan="3"
-			Margin="10,0,0,0"
+			Grid.ColumnSpan="2"
+			Margin="12,0,0,0"
 			HorizontalAlignment="Left"
 			VerticalAlignment="Center"
 			Loaded="TextBlock_Loaded"

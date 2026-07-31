@@ -1,9 +1,6 @@
 ﻿using dlpprovider.Args;
 using dlpprovider.Exceptions;
 using dlpprovider.Extensions;
-using LibVLCSharp.Shared;
-using Spockify.Extensions;
-using Spockify.Models.DBEntity;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -32,7 +29,7 @@ namespace Spockify.Services
 			//TODO: Mal Abwarten  
 			//await CheckFileAsync(req, token);
 
-			return new RangeCachedStream(req, file, App.Http());
+			return new RangeCachedStream(req, file, App.Http(), token);
 		}
 
 		private static async Task CheckFileAsync(string req, CancellationToken token)
@@ -63,7 +60,9 @@ namespace Spockify.Services
 
 			try
 			{
-				return await FetchSourceUrlInternal(args, token);
+				var ret = await FetchSourceUrlInternal(args, token);
+				await CheckFileAsync(ret, token);
+				return ret;
 			}
 			catch (DlpException ex)
 			{
