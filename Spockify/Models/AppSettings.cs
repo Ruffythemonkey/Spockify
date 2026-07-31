@@ -1,5 +1,6 @@
 ﻿using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.Windows.Globalization;
 using Spockify.Extensions;
 using System;
 using System.Collections.Generic;
@@ -33,9 +34,26 @@ namespace Spockify.Models
 		public List<string> Tags { get => field ??= _tags.Shuffle().Take(2).ToList(); set => SetProperty(ref field, value); } = null!;
 
 		public bool DanceMode { get; set => SetProperty(ref field, value,onChanged: this.Save); } = false;
+
+		public string SelectedLanguage { get; set => SetProperty(ref field, value, onChanged: SwitchLanguage); } = null!;
+
+		private void SwitchLanguage()
+		{
+			if (SelectedLanguage is null || !_languages.Contains(SelectedLanguage))
+			{
+				SelectedLanguage = ApplicationLanguages.Languages.FirstOrDefault() switch
+				{
+					var s when s?.StartsWith("de",StringComparison.OrdinalIgnoreCase) == true => "de",
+					_ => "en"
+				};
+			}
+			this.Save();
+		}
 		#endregion
 
 		#region Const
+
+		public readonly string[] _languages = ["en", "de"];
 
 		public readonly double SideMenuMaxWidth = 600;
 		public readonly double SideMenuMinWidth = 120;

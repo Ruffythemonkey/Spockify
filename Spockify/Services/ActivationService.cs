@@ -1,4 +1,7 @@
-﻿using Spockify.Views;
+﻿using Microsoft.UI.Xaml;
+using Microsoft.Windows.Globalization;
+using Spockify.Views;
+using System;
 using System.Threading.Tasks;
 
 namespace Spockify.Services
@@ -12,6 +15,8 @@ namespace Spockify.Services
 		{
 			if (_shellPage == null)
 			{
+				LanguageSwitch();
+
 				//ShellPage
 				_shellPage = App.GetService<ShellPage>();
 				
@@ -28,5 +33,12 @@ namespace Spockify.Services
 			}
 		}
 
+		private void LanguageSwitch()
+		{
+			if (App.Settings.SelectedLanguage is string lng)
+			{
+				ApplicationLanguages.PrimaryLanguageOverride = lng;
+			}
+		}
 	}
 }

@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
+using Microsoft.Windows.Globalization;
 using Spockify.Extensions;
 using Spockify.Helpers;
 using Spockify.Interfaces;
@@ -87,14 +88,13 @@ namespace Spockify
 		/// </summary>
 		public App()
 		{
-
-
 			InitializeComponent();
 			Host = Microsoft.Extensions.Hosting.Host
 			.CreateDefaultBuilder()
 			.ConfigureLogging(loggin =>
 			{
 				loggin.AddFilter("Microsoft.EntityFrameworkCore", LogLevel.Warning);
+				loggin.AddFilter("System.Net.Http.HttpClient.Default", LogLevel.Warning);
 			})
 		.ConfigureServices((context, services) =>
 		{
