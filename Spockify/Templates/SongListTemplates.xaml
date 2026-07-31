@@ -178,15 +178,15 @@
 			<a:Interaction.Behaviors>
 				<a:EventTriggerBehavior EventName="PointerEntered">
 					<a:ChangePropertyAction
-						PropertyName="Visibility"
-						TargetObject="{Binding ElementName=ButtonBorder}"
-						Value="Visible" />
+						PropertyName="Opacity"
+						TargetObject="{Binding ElementName=PlayerButton}"
+						Value="1" />
 				</a:EventTriggerBehavior>
 				<a:EventTriggerBehavior EventName="PointerExited">
 					<a:ChangePropertyAction
-						PropertyName="Visibility"
-						TargetObject="{Binding ElementName=ButtonBorder}"
-						Value="Collapsed" />
+						PropertyName="Opacity"
+						TargetObject="{Binding ElementName=PlayerButton}"
+						Value="0" />
 				</a:EventTriggerBehavior>
 			</a:Interaction.Behaviors>
 			<Grid ColumnSpacing="12">
@@ -199,7 +199,40 @@
 					Width="{StaticResource CoverSize}"
 					Height="{StaticResource CoverSize}"
 					Source="{x:Bind Thumbnail}" />
-				<Border
+				<Button
+					xmlns:con="using:Spockify.Controls.MediaButton"
+					x:Name="PlayerButton"
+					Width="48"
+					Height="48"
+					HorizontalAlignment="Center"
+					VerticalAlignment="Center"
+					BorderBrush="{StaticResource CardStrokeColorDefaultBrush}"
+					BorderThickness="1"
+					Click="PlayerButton_Click"
+					CornerRadius="24"
+					Opacity="0"
+					Style="{StaticResource ButtonRevealStyle}">
+					<Button.OpacityTransition>
+						<ScalarTransition Duration="00:00:0.15" />
+					</Button.OpacityTransition>
+					<con:MediaButton
+						Foreground="White"
+						ParentFocus="True"
+						SongSource="{x:Bind}"
+						State="{x:Bind MediaButtonState, Mode=OneWay}"
+						TabbingEnable="False" />
+					<Button.Resources>
+						<SolidColorBrush
+							x:Key="ButtonRevealBackground"
+							Opacity="0.5"
+							Color="BlueViolet" />
+						<SolidColorBrush
+							x:Key="ButtonRevealBackgroundPointerOver"
+							Opacity="0.9"
+							Color="BlueViolet" />
+					</Button.Resources>
+				</Button>
+				<!--<Border
 					x:Name="ButtonBorder"
 					Width="48"
 					Height="48"
@@ -212,7 +245,7 @@
 						ParentFocus="True"
 						SongSource="{x:Bind}"
 						State="{x:Bind MediaButtonState, Mode=OneWay}" />
-				</Border>
+				</Border>-->
 				<TextBlock
 					Grid.Column="1"
 					VerticalAlignment="Center"

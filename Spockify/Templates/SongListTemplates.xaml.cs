@@ -100,6 +100,13 @@ namespace Spockify.Templates
 			}
 		}
 
+		private void PlayerButton_Click(object sender, RoutedEventArgs e)
+		{
+			if (sender is Button button && button.DataContext is SongEntity entity)
+			{
+				App.GetService<SongListManagerService>().MediaButtonExchange(entity);
+			}
+		}
     }
 
 	public class SongListDataTemplateSelcetor : DataTemplateSelector
