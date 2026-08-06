@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Spockify.Enums;
+using Spockify.Models.DBEntityViewModels;
 using Spockify.Services;
 using System;
 using System.Collections.Generic;
@@ -8,7 +9,7 @@ using System.ComponentModel.DataAnnotations;
 namespace Spockify.Models.DBEntity
 {
 	[Index(nameof(Name), IsUnique = true)]
-	public class Playlist : SortBase<Playlist>
+	public class Playlist : ViewPlaylist<Playlist>
 	{
 
 		[Required, MaxLength(30)]

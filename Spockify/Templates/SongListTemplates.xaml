@@ -232,20 +232,6 @@
 							Color="BlueViolet" />
 					</Button.Resources>
 				</Button>
-				<!--<Border
-					x:Name="ButtonBorder"
-					Width="48"
-					Height="48"
-					CornerRadius="24"
-					Visibility="Collapsed">
-					<Border.Background>
-						<SolidColorBrush Opacity="0.9" Color="BlueViolet" />
-					</Border.Background>
-					<mbutton:MediaButton
-						ParentFocus="True"
-						SongSource="{x:Bind}"
-						State="{x:Bind MediaButtonState, Mode=OneWay}" />
-				</Border>-->
 				<TextBlock
 					Grid.Column="1"
 					VerticalAlignment="Center"

@@ -17,6 +17,7 @@
 		<StandardUICommand x:Key="RemoveCommand" Command="{x:Bind RemoveCommand}" />
 		<StandardUICommand x:Key="EditCommand" Command="{x:Bind EditCommand}" />
 		<StandardUICommand x:Key="PlaylistNavigate" Command="{x:Bind NavigateCommand}" />
+		<converter:BoolVisibiltyConverter x:Key="boolVisibleConverter" />
 		<DataTemplate x:Name="ListViewFull" x:DataType="model:Playlist">
 			<ListViewItem
 				DragEnter="ListViewItem_DragEnter"
@@ -26,6 +27,7 @@
 					<Grid.ColumnDefinitions>
 						<ColumnDefinition Width="Auto" />
 						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="auto" />
 					</Grid.ColumnDefinitions>
 					<Border
 						HorizontalAlignment="Left"
@@ -40,8 +42,17 @@
 					<TextBlock
 						x:Name="Title"
 						Grid.Column="1"
+						VerticalAlignment="Center"
+						Style="{StaticResource BodyStrongTextBlockStyle}"
 						Text="{x:Bind Name, Mode=OneWay}"
-						TextTrimming="CharacterEllipsis" />
+						TextTrimming="CharacterEllipsis"
+						TextWrapping="NoWrap" />
+					<FontIcon
+						Grid.Column="2"
+						Margin="0,0,12,0"
+						Foreground="Green"
+						Glyph="&#xF0EE;"
+						Visibility="{x:Bind IsPlaying, Mode=OneWay, Converter={StaticResource boolVisibleConverter}}" />
 
 				</Grid>
 				<ListViewItem.ContextFlyout>

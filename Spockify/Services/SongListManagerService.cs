@@ -29,7 +29,9 @@ namespace Spockify.Services
 		#endregion
 
 		#region Propertys
-		public Playlist? Playlist { get; set => SetProperty(ref field, value); }
+		public Playlist? OldPlaylist { get; set => SetProperty(ref field, value, propChangedAction: OldPlaylistChanged); }
+
+		public Playlist? Playlist { get; set => SetProperty(ref field, value, propChangedAction: OnPlaylistChanged, beforeAction: OnPlaylistChanging); }
 
 		public SongEntity? OldSongEntity
 		{
@@ -77,8 +79,8 @@ namespace Spockify.Services
 						SelectedEntity?.MediaButtonState = Controls.MediaButton.MediaButtonState.Buffering;
 						JumplistChanged();
 					});
-			
-					_ = _playerControl.SetSourceAsync();
+
+			_ = _playerControl.SetSourceAsync();
 		}
 
 		private void OldEntityChanged()
@@ -87,6 +89,16 @@ namespace Spockify.Services
 
 		private void SelectedEntityChangeing()
 			=> OldSongEntity = SelectedEntity;
+
+		private void OldPlaylistChanged()
+		=> OldPlaylist?.IsPlaying = false;
+
+		private void OnPlaylistChanging()
+		=> OldPlaylist = Playlist;
+
+		private void OnPlaylistChanged()
+		=> Playlist?.IsPlaying = true;
+
 		#endregion
 
 		#region Methodes
@@ -117,7 +129,7 @@ namespace Spockify.Services
 			{
 				SelectedEntity.ItemIndex = song.Item.ItemIndex;
 				model.SongEntities[song.Index] = SelectedEntity;
-				
+
 				SongEntities.ClearAndAddRange(model.SongEntities);
 				JumplistChanged();
 			}
@@ -171,7 +183,7 @@ namespace Spockify.Services
 			{
 				return;
 			}
-			
+
 			List<SongEntity> sList = await VirtualSortetSongList(e);
 
 			var idx = sList.FindWithIndex(x => Equals(x, SelectedEntity));
