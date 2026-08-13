@@ -3,13 +3,13 @@
 	x:Class="Spockify.Views.ShellPage"
 	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-	xmlns:b="using:Spockify.Behavior"
 	xmlns:c="using:Spockify.Controls"
 	xmlns:con="using:Spockify.Converters"
 	xmlns:ctc="using:CommunityToolkit.WinUI.Controls"
 	xmlns:ctrl="using:Spockify.Controls"
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 	xmlns:esc="using:escsoft.Controls.Winui3"
+	xmlns:escb="using:escsoft.Behaviors"
 	xmlns:i="using:Microsoft.Xaml.Interactivity"
 	xmlns:local="using:Spockify.Views"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -67,7 +67,8 @@
 				Click="Button_Click"
 				Style="{StaticResource TitleBarButton}">
 				<i:Interaction.Behaviors>
-					<b:NonClientPassthroughBehavior />
+					<escb:NonClientPassthroughBehavior />
+					<escb:CursorBehavior CursorShape="Hand"/>
 				</i:Interaction.Behaviors>
 				<FontIcon
 					HorizontalAlignment="Center"
@@ -88,7 +89,7 @@
 				QueryIcon="Find"
 				Text="{x:Bind ViewModel.SearchBox, Mode=TwoWay}">
 				<i:Interaction.Behaviors>
-					<b:NonClientPassthroughBehavior />
+					<escb:NonClientPassthroughBehavior />
 					<i:EventTriggerBehavior EventName="QuerySubmitted">
 						<i:InvokeCommandAction Command="{x:Bind ViewModel.QuerySubmittedCommand}" />
 					</i:EventTriggerBehavior>
@@ -105,7 +106,8 @@
 				Style="{StaticResource CommandBarFlyoutEllipsisButtonStyle}">
 				<FontIcon FontSize="22" Glyph="&#xE713;" />
 				<i:Interaction.Behaviors>
-					<b:NonClientPassthroughBehavior />
+					<escb:NonClientPassthroughBehavior />
+					<escb:CursorBehavior CursorShape="Hand"/>
 				</i:Interaction.Behaviors>
 			</Button>
 

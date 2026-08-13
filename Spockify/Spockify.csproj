@@ -77,8 +77,10 @@
 	  <PackageReference Include="CommunityToolkit.WinUI.Converters" Version="8.2.251219" />
 	  <PackageReference Include="CommunityToolkit.WinUI.Extensions" Version="8.2.251219" />
 	  <PackageReference Include="dlpprovider" Version="1.1.0.1" />
+	  <PackageReference Include="escsoft.CursorBehavior" Version="1.0.0" />
 	  <PackageReference Include="escsoft.localdata" Version="1.0.0" />
 	  <PackageReference Include="escsoft.MarqueeTextBlock" Version="1.0.1" />
+	  <PackageReference Include="escsoft.NonClientPassthroughBehavior" Version="1.0.0" />
 	  <PackageReference Include="escsoft.ressource.image" Version="1.0.0.2" />
 	  <PackageReference Include="escsoft.ytmusic" Version="1.0.0" />
 	  <PackageReference Include="LibVLCSharp" Version="3.10.0" />
@@ -170,6 +172,12 @@
     <Page Update="Views\OptionsPage.xaml">
       <SubType>Designer</SubType>
     </Page>
+  </ItemGroup>
+
+
+
+  <ItemGroup>
+    <Folder Include="Behavior\" />
   </ItemGroup>
 
   <!--

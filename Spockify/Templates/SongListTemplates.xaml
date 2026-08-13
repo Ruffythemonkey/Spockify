@@ -4,7 +4,9 @@
 	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 	xmlns:a="using:Microsoft.Xaml.Interactivity"
+	xmlns:escb="using:escsoft.Behaviors"
 	xmlns:helper="using:Spockify.Helpers"
+	xmlns:i="using:Microsoft.Xaml.Interactivity"
 	xmlns:local="using:Spockify.Templates"
 	xmlns:mbutton="using:Spockify.Controls.MediaButton"
 	xmlns:model="using:Spockify.Models.DBEntity">
@@ -213,6 +215,9 @@
 					CornerRadius="24"
 					Opacity="0"
 					Style="{StaticResource ButtonRevealStyle}">
+					<i:Interaction.Behaviors>
+						<escb:CursorBehavior CursorShape="Hand" />
+					</i:Interaction.Behaviors>
 					<Button.OpacityTransition>
 						<ScalarTransition Duration="00:00:0.15" />
 					</Button.OpacityTransition>

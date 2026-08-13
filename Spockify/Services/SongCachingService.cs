@@ -13,8 +13,9 @@ namespace Spockify.Services
 {
 	public class SongCachingService
 	{
-
 		const int maxRetries = 50;
+
+		private string SourceString(string vID) => $"https://music.youtube.com/watch?v={vID}";
 
 		public async Task<Stream> GetCache(string vID, CancellationToken token)
 		{
@@ -25,10 +26,6 @@ namespace Spockify.Services
 			}
 
 			string req = await FetchSourceUrl(vID, token);
-
-			//TODO: Mal Abwarten  
-			//await CheckFileAsync(req, token);
-
 			return new RangeCachedStream(req, file, App.Http(), token);
 		}
 
@@ -36,16 +33,12 @@ namespace Spockify.Services
 		{
 			using HttpClient httpClient = App.Http();
 
-
-
 			for (int i = 0; i < maxRetries; i++)
 			{
 				if (i > 0 && i % 2 == 0)
 				{
 					req = await FetchSourceUrlInternal(args, token);
 				}
-
-
 				using var resp = await httpClient.GetAsync(
 					req,
 					HttpCompletionOption.ResponseHeadersRead,
@@ -58,8 +51,6 @@ namespace Spockify.Services
 			}
 			throw new HttpRequestException("Server is not releasing the song");
 		}
-
-		private string SourceString(string vID) => $"https://music.youtube.com/watch?v={vID}";
 
 		private async Task<string> FetchSourceUrl(string vID, CancellationToken token)
 		{
@@ -94,7 +85,6 @@ namespace Spockify.Services
 
 		private async Task<string> FetchSourceUrlInternal(DlpArgs args, CancellationToken token)
 		{
-
 			var d = DateTime.Now;
 			var str = await dlpprovider.DlpProvider.Console(args, token);
 			str = str.Split(Environment.NewLine)[0];

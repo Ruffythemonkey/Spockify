@@ -6,6 +6,8 @@
 	xmlns:c="using:Spockify.Converters"
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 	xmlns:esc="using:escsoft.Controls.Winui3"
+	xmlns:escb="using:escsoft.Behaviors"
+	xmlns:i="using:Microsoft.Xaml.Interactivity"
 	xmlns:local="using:Spockify.Controls.MediaButton"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	xmlns:uicon="using:CommunityToolkit.WinUI.Converters"
@@ -48,6 +50,9 @@
 		Click="Button_Click"
 		Foreground="{Binding ElementName=Root, Path=Foreground}"
 		Style="{StaticResource TransparentButtonStyle}">
+		<i:Interaction.Behaviors>
+			<escb:CursorBehavior CursorShape="Hand" />
+		</i:Interaction.Behaviors>
 		<Grid>
 			<FontIcon
 				x:Name="GlyphMediaStatus"
