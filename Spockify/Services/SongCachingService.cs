@@ -32,19 +32,27 @@ namespace Spockify.Services
 			return new RangeCachedStream(req, file, App.Http(), token);
 		}
 
-		private static async Task CheckFileAsync(string req, CancellationToken token)
+		private async Task<string> CheckFileAsync(string req, DlpArgs args, CancellationToken token)
 		{
 			using HttpClient httpClient = App.Http();
 
+
+
 			for (int i = 0; i < maxRetries; i++)
 			{
+				if (i > 0 && i % 2 == 0)
+				{
+					req = await FetchSourceUrlInternal(args, token);
+				}
+
+
 				using var resp = await httpClient.GetAsync(
 					req,
 					HttpCompletionOption.ResponseHeadersRead,
 					token);
 
 				if (resp.IsSuccessStatusCode)
-					return;
+					return req;
 
 				await Task.Delay(1000, token);
 			}
@@ -61,7 +69,7 @@ namespace Spockify.Services
 			try
 			{
 				var ret = await FetchSourceUrlInternal(args, token);
-				await CheckFileAsync(ret, token);
+				ret = await CheckFileAsync(ret, args, token);
 				return ret;
 			}
 			catch (DlpException ex)
@@ -70,7 +78,7 @@ namespace Spockify.Services
 				{
 					args.CookieFromBrowser(App.Settings.CookieBrowserProfile);
 					var req = await FetchSourceUrlInternal(args, token);
-					await CheckFileAsync(req, token);
+					req = await CheckFileAsync(req, args, token);
 					return req;
 				}
 				else
