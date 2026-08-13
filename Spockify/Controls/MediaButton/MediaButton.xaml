@@ -14,80 +14,61 @@
 
 	<UserControl.Resources>
 		<c:GlyphCalculatorPlayPause x:Key="GlyphCalc" />
+		<c:StateToVisibilityConverter x:Key="StateConverter" />
+		<Style x:Key="TransparentButtonStyle" TargetType="Button">
+			<Setter Property="Background" Value="Transparent" />
+			<Setter Property="BorderBrush" Value="Transparent" />
+			<Setter Property="BorderThickness" Value="0" />
+			<Setter Property="Padding" Value="0" />
+			<Setter Property="HorizontalAlignment" Value="Stretch" />
+			<Setter Property="VerticalAlignment" Value="Center" />
+			<Setter Property="HorizontalContentAlignment" Value="Center" />
+			<Setter Property="VerticalContentAlignment" Value="Center" />
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="Button">
+						<ContentPresenter
+							HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+							VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+							Background="Transparent"
+							BorderBrush="Transparent"
+							BorderThickness="0"
+							Content="{TemplateBinding Content}"
+							ContentTemplate="{TemplateBinding ContentTemplate}" />
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+		</Style>
 	</UserControl.Resources>
 
-	<Grid
-		Width="24"
-		Background="Transparent"
-		Tapped="Grid_Tapped">
-		<FontIcon
-			x:Name="GlyphMediaStatus"
-			Glyph="{x:Bind SongSource.MediaButtonState, Converter={StaticResource GlyphCalc}, Mode=OneWay}"
-			Visibility="Collapsed" />
-		<Canvas VerticalAlignment="Center">
+	<Button
+		Width="32"
+		Height="24"
+		Padding="0"
+		Click="Button_Click"
+		Foreground="{Binding ElementName=Root, Path=Foreground}"
+		Style="{StaticResource TransparentButtonStyle}">
+		<Grid>
+			<FontIcon
+				x:Name="GlyphMediaStatus"
+				Glyph="{x:Bind SongSource.MediaButtonState, Converter={StaticResource GlyphCalc}, Mode=OneWay}"
+				Visibility="{x:Bind State, Mode=OneWay, Converter={StaticResource StateConverter}, ConverterParameter=Focused}" />
 			<TextBlock
 				x:Name="TextIndex"
 				Style="{StaticResource BodyLargeStrongTextBlockStyle}"
 				Text="{x:Bind SongSource.ItemIndex.ToString(), Mode=OneWay}"
-				Visibility="Collapsed" />
-		</Canvas>
-		<esc:EmbeddedImage
-			x:Name="ImageEquilizer"
-			SourceName="equilizer.gif"
-			Visibility="Collapsed" Stretch="None" />
-		<ProgressRing
-			x:Name="ProgressBuffering"
-			Width="16"
-			Height="16"
-			Visibility="Collapsed" />
-
-		<VisualStateManager.VisualStateGroups>
-
-			<VisualStateGroup>
-
-				<VisualState x:Name="Idle">
-					<VisualState.StateTriggers>
-						<local:MediaButtonStateTrigger CurrentState="{Binding ElementName=Root, Path=State, Mode=OneWay}" State="Idle" />
-					</VisualState.StateTriggers>
-
-					<VisualState.Setters>
-						<Setter Target="TextIndex.Visibility" Value="Visible" />
-					</VisualState.Setters>
-				</VisualState>
-
-				<VisualState x:Name="Playing">
-					<VisualState.StateTriggers>
-						<local:MediaButtonStateTrigger CurrentState="{Binding State, ElementName=Root, Mode=OneWay}" State="Playing" />
-					</VisualState.StateTriggers>
-
-					<VisualState.Setters>
-						<Setter Target="ImageEquilizer.Visibility" Value="Visible" />
-					</VisualState.Setters>
-
-				</VisualState>
-
-				<VisualState x:Name="Focused">
-					<VisualState.StateTriggers>
-						<local:MediaButtonStateTrigger CurrentState="{Binding State, ElementName=Root, Mode=OneWay}" State="Focused" />
-					</VisualState.StateTriggers>
-
-					<VisualState.Setters>
-						<Setter Target="GlyphMediaStatus.Visibility" Value="Visible" />
-					</VisualState.Setters>
-
-				</VisualState>
-
-				<VisualState x:Name="Buffering">
-					<VisualState.StateTriggers>
-						<local:MediaButtonStateTrigger CurrentState="{Binding State, ElementName=Root, Mode=OneWay}" State="Buffering" />
-					</VisualState.StateTriggers>
-
-					<VisualState.Setters>
-						<Setter Target="ProgressBuffering.Visibility" Value="Visible" />
-					</VisualState.Setters>
-
-				</VisualState>
-			</VisualStateGroup>
-		</VisualStateManager.VisualStateGroups>
-	</Grid>
+				TextWrapping="NoWrap"
+				Visibility="{x:Bind State, Mode=OneWay, Converter={StaticResource StateConverter}, ConverterParameter=Idle}" />
+			<esc:EmbeddedImage
+				x:Name="ImageEquilizer"
+				SourceName="equilizer.gif"
+				Stretch="None"
+				Visibility="{x:Bind State, Mode=OneWay, Converter={StaticResource StateConverter}, ConverterParameter=Playing}" />
+			<ProgressRing
+				x:Name="ProgressBuffering"
+				Width="16"
+				Height="16"
+				Visibility="{x:Bind State, Mode=OneWay, Converter={StaticResource StateConverter}, ConverterParameter=Buffering}" />
+		</Grid>
+	</Button>
 </UserControl>

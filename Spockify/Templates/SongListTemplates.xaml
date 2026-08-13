@@ -204,6 +204,7 @@
 					x:Name="PlayerButton"
 					Width="48"
 					Height="48"
+					Padding="0"
 					HorizontalAlignment="Center"
 					VerticalAlignment="Center"
 					BorderBrush="{StaticResource CardStrokeColorDefaultBrush}"
@@ -217,10 +218,10 @@
 					</Button.OpacityTransition>
 					<con:MediaButton
 						Foreground="White"
+						IsHitTestVisible="False"
 						ParentFocus="True"
 						SongSource="{x:Bind}"
-						State="{x:Bind MediaButtonState, Mode=OneWay}"
-						TabbingEnable="False" />
+						State="{x:Bind MediaButtonState, Mode=OneWay}" />
 					<Button.Resources>
 						<SolidColorBrush
 							x:Key="ButtonRevealBackground"

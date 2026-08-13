@@ -1,10 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media.Imaging;
 using Spockify.Models.DBEntity;
-using Spockify.ViewModels;
-using escsoft.Ressources.Image;
 using Spockify.Services;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -47,16 +43,6 @@ namespace Spockify.Controls.MediaButton
 		public static readonly DependencyProperty SongSourceProperty =
 			DependencyProperty.Register(nameof(SongSource), typeof(SongEntity), typeof(MediaButton), new PropertyMetadata(null));
 
-		public bool TabbingEnable
-		{
-			get { return (bool)GetValue(TabbingEnableProperty); }
-			set { SetValue(TabbingEnableProperty, value); }
-		}
-
-		// Using a DependencyProperty as the backing store for TabbingEnable.  This enables animation, styling, binding, etc...
-		public static readonly DependencyProperty TabbingEnableProperty =
-			DependencyProperty.Register(nameof(TabbingEnable), typeof(bool), typeof(MediaButton), new PropertyMetadata(true));
-
 		public MediaButtonState State
 		{
 			get => (MediaButtonState)GetValue(StateProperty);
@@ -83,11 +69,10 @@ namespace Spockify.Controls.MediaButton
 				typeof(MediaButton),
 				new PropertyMetadata(MediaButtonState.Idle));
 
-		private async void Grid_Tapped(object sender, TappedRoutedEventArgs e)
-		{
-			if (TabbingEnable)
-				App.GetService<SongListManagerService>().MediaButtonExchange(this.SongSource);
-		}
 
+		private void Button_Click(object sender, RoutedEventArgs e)
+		{
+			App.GetService<SongListManagerService>().MediaButtonExchange(this.SongSource);
+		}
 	}
 }
