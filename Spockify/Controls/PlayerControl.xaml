@@ -86,9 +86,6 @@
 			Background="Transparent"
 			Foreground="Transparent"
 			Loaded="TrackSlider_Loaded"
-			ManipulationCompleted="TrackSlider_ManipulationCompleted"
-			ManipulationMode="TranslateX"
-			ManipulationStarted="TrackSlider_ManipulationStarted"
 			Maximum="{x:Bind ViewModel._player.Duration.TotalSeconds, Mode=OneWay}"
 			Minimum="0"
 			ThumbToolTipValueConverter="{StaticResource DoubleSecondToString}">

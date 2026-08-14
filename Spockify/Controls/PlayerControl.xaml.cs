@@ -15,7 +15,7 @@ namespace Spockify.Controls
 	{
 
 		public PlayerControlViewModel ViewModel { get; }
-		
+
 		private Thumb? TrackThumb { get; set; }
 
 		private DispatcherTimer UpdateTimer;
@@ -30,9 +30,34 @@ namespace Spockify.Controls
 			TrackSlider.PointerEntered += TrackSlider_PointerEntered;
 			TrackSlider.PointerExited += TrackSlider_PointerExited;
 
-			UpdateTimer = new(){ Interval=TimeSpan.FromMilliseconds(250)};
+			TrackSlider
+			.AddHandler(UIElement.PointerPressedEvent, new PointerEventHandler(Slider_PointerPressed), true);
+			TrackSlider
+			.AddHandler(UIElement.PointerReleasedEvent, new PointerEventHandler(Slider_PointerReleased), true);
+
+			UpdateTimer = new() { Interval = TimeSpan.FromMilliseconds(250) };
 			UpdateTimer.Tick += UpdateTimer_Tick;
 			UpdateTimer.Start();
+
+
+		}
+
+		private void Slider_PointerPressed(object sender, PointerRoutedEventArgs e)
+		{
+			var point = e.GetCurrentPoint(sender as UIElement);
+			if (point.Properties.PointerUpdateKind == Microsoft.UI.Input.PointerUpdateKind.LeftButtonPressed)
+			{
+				_isSeeking = true;
+			}
+		}
+
+		private void Slider_PointerReleased(object sender, PointerRoutedEventArgs e)
+		{
+			if (_isSeeking)
+			{
+				ViewModel._player.SetMediaPostion(TimeSpan.FromSeconds(TrackSlider.Value));
+				_isSeeking = false;
+			}
 		}
 
 		private void UpdateTimer_Tick(object? sender, object e)
@@ -61,19 +86,5 @@ namespace Spockify.Controls
 		{
 			Animations.Animations.OpacityFade(0, TrackThumb);
 		}
-
-
-
-		private void TrackSlider_ManipulationStarted(object sender, ManipulationStartedRoutedEventArgs e)
-		{			
-			_isSeeking = true;
-		}
-
-		private void TrackSlider_ManipulationCompleted(object sender, ManipulationCompletedRoutedEventArgs e)
-		{
-			ViewModel._player.SetMediaPostion(TimeSpan.FromSeconds(TrackSlider.Value));
-			_isSeeking = false;
-		}
-
 	}
 }
