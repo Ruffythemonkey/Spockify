@@ -119,7 +119,7 @@ namespace Spockify.Helpers
 			{
 				field = value;
 				action?.Invoke();
-				App.MainWindow.DispatcherQueue.TryEnqueue(() =>
+				App.MainWindow?.DispatcherQueue.TryEnqueue(() =>
 				PropertyChanged?.Invoke(this, new(propName)));
 			}
 		}

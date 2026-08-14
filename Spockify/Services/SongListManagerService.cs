@@ -23,6 +23,8 @@ namespace Spockify.Services
 		#region Fields
 		private DispatcherQueue _dispatcher = DispatcherQueue.GetForCurrentThread();
 
+		private int Jumplistlength = 30;
+
 		private PlayerControlViewModel _playerControl = App.GetService<PlayerControlViewModel>();
 
 		public event PropertyChangedEventHandler? PropertyChanged;
@@ -57,15 +59,15 @@ namespace Spockify.Services
 
 				if (App.Settings.RandomPlay)
 				{
-					return SongEntities.Shuffle();
+					return SongEntities.Shuffle().Take(Jumplistlength);
 				}
 				if (App.Settings.LoopPlay)
 				{
 					var s = SongEntities.Skip(index + 1);
-					var t = SongEntities.Take(index);
+					var t = SongEntities.Take(index).Take(Jumplistlength);
 					return s.Concat(t);
 				}
-				return SongEntities.Skip(index + 1);
+				return SongEntities.Skip(index + 1).Take(Jumplistlength);
 			}
 		}
 		#endregion
