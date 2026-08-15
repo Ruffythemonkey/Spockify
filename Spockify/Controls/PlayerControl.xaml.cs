@@ -55,6 +55,11 @@ namespace Spockify.Controls
 		{
 			if (_isSeeking)
 			{
+				if (e.OriginalSource is FrameworkElement element && element.FindAscendantOrSelf<Slider>() == null)
+				{
+					Animations.Animations.OpacityFade(0, TrackThumb);
+				}
+
 				ViewModel._player.SetMediaPostion(TimeSpan.FromSeconds(TrackSlider.Value));
 				_isSeeking = false;
 			}
@@ -84,6 +89,7 @@ namespace Spockify.Controls
 
 		private void TrackSlider_PointerExited(object sender, PointerRoutedEventArgs e)
 		{
+			if(!_isSeeking)
 			Animations.Animations.OpacityFade(0, TrackThumb);
 		}
 	}
