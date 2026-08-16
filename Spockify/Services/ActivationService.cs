@@ -29,6 +29,9 @@ namespace Spockify.Services
 				
 				//MainWindow has Content
 				_shellPage.Loaded += (_, _) => isReady.SetResult(true);
+
+				//Init TaskbarService Buttons
+				App.GetService<TaskbarManagerService>();
 				
 			}
 		}

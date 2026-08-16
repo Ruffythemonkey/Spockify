@@ -20,8 +20,15 @@
 	  <PublishTrimmed>true</PublishTrimmed>
   </PropertyGroup>
   <ItemGroup>
+    <Content Remove="Assets\back.ico" />
+    <Content Remove="Assets\back.png" />
     <Content Remove="Assets\dance1.gif" />
     <Content Remove="Assets\equilizer.gif" />
+    <Content Remove="Assets\forward.ico" />
+    <Content Remove="Assets\forward.png" />
+    <Content Remove="Assets\pause.png" />
+    <Content Remove="Assets\play.ico" />
+    <Content Remove="Assets\play.png" />
     <Content Remove="Assets\SpockifyIcon.png" />
   </ItemGroup>
   <ItemGroup>
@@ -45,10 +52,14 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Assets\back.png" />
     <EmbeddedResource Include="Assets\dance1.gif" />
     <EmbeddedResource Include="Assets\equilizer.gif">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </EmbeddedResource>
+    <EmbeddedResource Include="Assets\forward.png" />
+    <EmbeddedResource Include="Assets\pause.png" />
+    <EmbeddedResource Include="Assets\play.png" />
     <EmbeddedResource Include="Assets\SpockifyIcon.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </EmbeddedResource>
@@ -81,7 +92,8 @@
 	  <PackageReference Include="escsoft.localdata" Version="1.0.0" />
 	  <PackageReference Include="escsoft.MarqueeTextBlock" Version="1.0.1" />
 	  <PackageReference Include="escsoft.NonClientPassthroughBehavior" Version="1.0.0" />
-	  <PackageReference Include="escsoft.ressource.image" Version="1.0.0.2" />
+	  <PackageReference Include="escsoft.ressource.image" Version="1.0.0.3" />
+	  <PackageReference Include="escsoft.taskbar" Version="1.0.0" />
 	  <PackageReference Include="escsoft.ytmusic" Version="1.0.0" />
 	  <PackageReference Include="LibVLCSharp" Version="3.10.0" />
 	  <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.9" />
