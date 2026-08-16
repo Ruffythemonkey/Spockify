@@ -16,16 +16,19 @@ namespace Spockify.Services
 		private readonly PlayerControlViewModel player;
 		private TaskbarManager _taskbarManager = null!;
 
+	
+
 		public TaskbarManagerService(PlayerControlViewModel player)
 		{
-			_ = CreateIconDict();
+			
 			this.player = player;
 			player._player.PropertyChanged += _player_PropertyChanged;
+			CreateIconDict();
 		}
 
 		private void _player_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
 		{
-			if (e.PropertyName == nameof(AppPlayer.State))
+			if (e.PropertyName == nameof(AppPlayer.State) && !_icons.IsEmpty)
 			{
 
 				var state = player._player.State == LibVLCSharp.Shared.VLCState.Playing ? "pause" : "play";
@@ -39,9 +42,9 @@ namespace Spockify.Services
 			}
 		}
 
-		private async Task CreateIconDict()
+		private void CreateIconDict()
 		{
-			await ActivationService.isReady.Task;
+			//await ActivationService.isReady.Task;
 
 			_icons.TryAdd("play",
 			Image.SkiaIconConverter

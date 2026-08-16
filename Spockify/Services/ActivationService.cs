@@ -1,4 +1,5 @@
 ﻿using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.Globalization;
 using Spockify.Views;
 using System;
@@ -28,12 +29,18 @@ namespace Spockify.Services
 				App.MainWindow.Activate();
 				
 				//MainWindow has Content
-				_shellPage.Loaded += (_, _) => isReady.SetResult(true);
+				_shellPage.Loaded += WinIsReady;
 
-				//Init TaskbarService Buttons
-				App.GetService<TaskbarManagerService>();
+		
 				
 			}
+		}
+
+		private void WinIsReady(object sender, RoutedEventArgs e)
+		{
+			((Page)sender).Loaded -= WinIsReady;
+			isReady.SetResult(true);
+			App.GetService<TaskbarManagerService>();
 		}
 
 		private void LanguageSwitch()
