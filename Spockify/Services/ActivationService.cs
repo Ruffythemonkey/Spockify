@@ -30,9 +30,6 @@ namespace Spockify.Services
 				
 				//MainWindow has Content
 				_shellPage.Loaded += WinIsReady;
-
-		
-				
 			}
 		}
 
