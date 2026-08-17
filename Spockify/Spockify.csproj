@@ -47,9 +47,9 @@
     <None Remove="Views\SearchPage.xaml" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Spockify.ico">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
+    <EmbeddedResource Include="Spockify.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Assets\back.png" />
@@ -92,7 +92,7 @@
 	  <PackageReference Include="escsoft.localdata" Version="1.0.0" />
 	  <PackageReference Include="escsoft.MarqueeTextBlock" Version="1.0.1" />
 	  <PackageReference Include="escsoft.NonClientPassthroughBehavior" Version="1.0.0" />
-	  <PackageReference Include="escsoft.ressource.image" Version="1.0.0.3" />
+	  <PackageReference Include="escsoft.ressource.image" Version="1.0.0.4" />
 	  <PackageReference Include="escsoft.taskbar" Version="1.0.0" />
 	  <PackageReference Include="escsoft.ytmusic" Version="1.0.0" />
 	  <PackageReference Include="LibVLCSharp" Version="3.10.0" />

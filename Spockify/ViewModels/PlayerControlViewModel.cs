@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.WinUI;
 using LibVLCSharp.Shared;
 using LibVLCSharp.Shared.Structures;
+using SkiaSharp;
 using Spockify.Controls.MediaButton;
 using Spockify.Enums;
 using Spockify.Extensions;
@@ -137,6 +138,8 @@ namespace Spockify.ViewModels
 				SongListManager.SelectedEntity.MediaButtonState = MediaButtonState.Idle);
 			}
 		}
+
+
 
 	}
 }

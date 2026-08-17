@@ -44,7 +44,6 @@ namespace Spockify.Services
 
 		private void CreateIconDict()
 		{
-			//await ActivationService.isReady.Task;
 
 			_icons.TryAdd("play",
 			Image.SkiaIconConverter
