@@ -40,7 +40,15 @@ namespace Spockify.Helpers
 			_mediaPlayer.Playing += _mediaPlayer_Playing;
 			_mediaPlayer.LengthChanged += _mediaPlayer_LengthChanged;
 			_mediaPlayer.PositionChanged += _mediaPlayer_PositionChanged;
+			_mediaPlayer.VolumeChanged += _mediaPlayer_VolumeChanged;
 		}
+
+		private void _mediaPlayer_VolumeChanged(object? sender, MediaPlayerVolumeChangedEventArgs e)
+		{
+			if (e.Volume == -1) return;
+			Volume = Convert.ToInt32(e.Volume * 100);
+		}
+
 		private void _mediaPlayer_PositionChanged(object? sender, MediaPlayerPositionChangedEventArgs e)
 			=> App.MainWindow?.DispatcherQueue?.TryEnqueue(() => PropertyChanged?.Invoke(this, new(nameof(Postion))));
 
