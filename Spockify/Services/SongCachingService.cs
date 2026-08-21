@@ -27,6 +27,8 @@ namespace Spockify.Services
 
 			string req = await FetchSourceUrl(vID, token);
 			return new RangeCachedStream(req, file, App.Http(), token);
+
+
 		}
 
 		private async Task<string> CheckFileAsync(string req, DlpArgs args, CancellationToken token)
