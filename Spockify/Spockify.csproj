@@ -87,7 +87,7 @@
 	  <PackageReference Include="CommunityToolkit.WinUI.Controls.Sizers" Version="8.2.251219" />
 	  <PackageReference Include="CommunityToolkit.WinUI.Converters" Version="8.2.251219" />
 	  <PackageReference Include="CommunityToolkit.WinUI.Extensions" Version="8.2.251219" />
-	  <PackageReference Include="dlpprovider" Version="1.1.0.4" />
+	  <PackageReference Include="dlpprovider" Version="1.1.0.5" />
 	  <PackageReference Include="escsoft.CursorBehavior" Version="1.0.0" />
 	  <PackageReference Include="escsoft.localdata" Version="1.0.0" />
 	  <PackageReference Include="escsoft.MarqueeTextBlock" Version="1.0.1" />

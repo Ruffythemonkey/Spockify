@@ -87,7 +87,7 @@ namespace Spockify.Helpers
 			_streamMedia?.Dispose();
 			_streamMedia = new StreamMediaInput(_streamCache);
 
-			Media media = new(_libvlc, _streamMedia);
+			Media media = new(_libvlc, _streamMedia, ":no-video");
 			media.StateChanged += Media_StateChanged;
 
 			//await media.Parse(MediaParseOptions.ParseNetwork);
