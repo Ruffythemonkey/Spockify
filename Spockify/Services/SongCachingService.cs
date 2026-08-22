@@ -31,13 +31,15 @@ namespace Spockify.Services
 
 		}
 
+
 		private async Task<string> CheckFileAsync(string req, DlpArgs args, CancellationToken token)
 		{
 			using HttpClient httpClient = App.Http();
+			int Waiting = 4000;
 
 			for (int i = 0; i < maxRetries; i++)
 			{
-				if (i > 0 && i % 2 == 0)
+				if (i > 0 && i % 3 == 0)
 				{
 					req = await FetchSourceUrlInternal(args, token);
 				}
@@ -49,7 +51,8 @@ namespace Spockify.Services
 				if (resp.IsSuccessStatusCode)
 					return req;
 
-				await Task.Delay(1000, token);
+				await Task.Delay(Waiting, token);
+				Waiting += 4000;
 			}
 			throw new HttpRequestException("Server is not releasing the song");
 		}
@@ -57,6 +60,7 @@ namespace Spockify.Services
 		private async Task<string> FetchSourceUrl(string vID, CancellationToken token)
 		{
 			DlpArgs args = new DlpArgs().BestAudio().GetUrl().NoWarnings().UseNodeJs().QuiteMode()
+			.UserArgs($"--user-agent \"{AppPaths.UserAgent}\"")
 			.DownloadUrl(SourceString(vID));
 
 			try

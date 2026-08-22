@@ -59,7 +59,7 @@ namespace Spockify
 		/// Created HttpClient from Factory
 		/// </summary>
 		/// <returns></returns>
-		public static HttpClient Http() => App.GetService<IHttpClientFactory>().CreateClient();
+		public static HttpClient Http() => App.GetService<IHttpClientFactory>().CreateClient("default");
 
 		/// <summary>
 		/// Ui Message-System
@@ -111,7 +111,10 @@ namespace Spockify
 			services.AddSingleton<SongListManagerService>();
 			services.AddSingleton<DataCacheService>();
 			services.AddSingleton<TaskbarManagerService>();
-			services.AddHttpClient();
+			services.AddHttpClient("default", e =>
+			{
+				e.DefaultRequestHeaders.Add("user-agent", AppPaths.UserAgent);
+			});
 			//Helpers
 
 
@@ -144,9 +147,9 @@ namespace Spockify
 
 			//create database when not exist
 			using var db = Host.Services.GetService<IDbContextFactory<SpockifyDbContext>>()!.CreateDbContext();
-			if(db.Database.EnsureCreated())
+			if (db.Database.EnsureCreated())
 			{
-				db.Playlists.Add(new(){ Id = _hpId});
+				db.Playlists.Add(new() { Id = _hpId });
 				db.SaveChanges();
 			}
 
