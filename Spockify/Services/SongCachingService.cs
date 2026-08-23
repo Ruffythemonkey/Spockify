@@ -35,7 +35,7 @@ namespace Spockify.Services
 		private async Task<string> CheckFileAsync(string req, DlpArgs args, CancellationToken token)
 		{
 			using HttpClient httpClient = App.Http();
-			int Waiting = 4000;
+			int waitingTime = 4000;
 
 			for (int i = 0; i < maxRetries; i++)
 			{
@@ -51,8 +51,8 @@ namespace Spockify.Services
 				if (resp.IsSuccessStatusCode)
 					return req;
 
-				await Task.Delay(Waiting, token);
-				Waiting += 4000;
+				await Task.Delay(waitingTime, token);
+				waitingTime += 4000;
 			}
 			throw new HttpRequestException("Server is not releasing the song");
 		}
