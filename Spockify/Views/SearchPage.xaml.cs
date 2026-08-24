@@ -41,7 +41,7 @@ namespace Spockify.Views
 		private bool _isLazyLoading;
 		private async void SearchPage_ViewChanged(object? sender, ScrollViewerViewChangedEventArgs e)
 		{
-			if (_isLazyLoading) return;
+			if (_isLazyLoading || ViewModel.SongEntities.Count == 0) return;
 
 			if (sender is ScrollViewer sv && sv.VerticalOffset >= sv.ScrollableHeight - 300)
 			{
