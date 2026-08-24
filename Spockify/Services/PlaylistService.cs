@@ -118,6 +118,7 @@ public class PlaylistService
 		await db.Playlists
 					.Where(x => x.Id == playlist.Id)
 					.ExecuteUpdateAsync(s => s.SetProperty(p => p.HasItems, p => value));
+		playlist.HasItems = value;
 	}
 
 	public async Task UpdateSortDirection(Playlist playlist)

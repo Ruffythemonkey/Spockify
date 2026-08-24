@@ -26,7 +26,7 @@ namespace Spockify.Models.DBEntity
 		/// <summary>
 		/// Playlist has Songs
 		/// </summary>
-		public bool HasItems { get; set; } = false;
+		public bool HasItems { get; set => SetProperty(ref field, value); } = false;
 
 		/// <summary>
 		/// This is for sorting

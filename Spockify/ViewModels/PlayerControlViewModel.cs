@@ -36,7 +36,7 @@ namespace Spockify.ViewModels
 			if (e.PropertyName == nameof(AppPlayer.State))
 			{
 				SongListManager.SelectedEntity?.MediaButtonState = PlayerStatusWrapper(_player.State);
-
+				SongListManager.Playlist?.IsPlaying = _player.State == VLCState.Playing ? true : false;
 				//play next when Song Ended
 				if (_player.State == VLCState.Ended) NextPlay();
 			}
@@ -115,7 +115,7 @@ namespace Spockify.ViewModels
 			try
 			{
 				_player.PropertyChanged -= PlayerStatusChanged;
-				_player.Stop();
+				_player._mediaPlayer.Stop();
 
 
 				var stream = await songCaching.GetCache(SongListManager.SelectedEntity.VideoId, _cts.Token);

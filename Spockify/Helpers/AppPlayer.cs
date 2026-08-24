@@ -114,9 +114,6 @@ namespace Spockify.Helpers
 
 		public void TogglePlay() => _mediaPlayer.Pause();
 
-		public void Play() => _mediaPlayer.Play();
-
-		public void Stop() => _mediaPlayer.Stop();
 
 		private void _mediaPlayer_Playing(object? sender, EventArgs e)
 			=> IsPlaying = _mediaPlayer.IsPlaying;

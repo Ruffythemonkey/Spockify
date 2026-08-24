@@ -41,7 +41,7 @@ namespace Spockify.Models.DBEntity
 			if (!EqualityComparer<F>.Default.Equals(field, value))
 			{
 				field = value;
-				PropertyChanged?.Invoke(this, new(propertyName));
+				App.MainWindow.DispatcherQueue.TryEnqueue(() => PropertyChanged?.Invoke(this, new(propertyName)));
 				action?.Invoke();
 			}
 		}

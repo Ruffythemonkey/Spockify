@@ -15,16 +15,22 @@
 
 
 	<UserControl.Resources>
+		<converter:BoolToGlyphPlayPauseConverter x:Key="BoolPlayPauseConverter" />
 		<converter:ImageBytesToImageSourceConverter x:Key="ByteImageConverter" />
+		<converter:PlaylistHasItemsToOpacityConverter x:Key="OpacityHasItemsConverter" />
 		<StandardUICommand x:Key="RemoveCommand" Command="{x:Bind RemoveCommand}" />
 		<StandardUICommand x:Key="EditCommand" Command="{x:Bind EditCommand}" />
 		<StandardUICommand x:Key="PlaylistNavigate" Command="{x:Bind NavigateCommand}" />
 		<converter:BoolVisibiltyConverter x:Key="boolVisibleConverter" />
 		<DataTemplate x:Name="ListViewFull" x:DataType="model:Playlist">
 			<ListViewItem
+				x:Name="FullListViewItem"
 				DragEnter="ListViewItem_DragEnter"
 				DragOver="ListViewItem_DragEnter"
-				Drop="ListViewItem_Drop">
+				Drop="ListViewItem_Drop"
+				PointerEntered="FullListViewItem_PointerEntered"
+				PointerExited="FullListViewItem_PointerExited"
+				>
 				<Grid ColumnSpacing="8">
 					<Grid.ColumnDefinitions>
 						<ColumnDefinition Width="Auto" />
@@ -41,6 +47,37 @@
 							ByteSource="{x:Bind Cover, Mode=OneWay}"
 							Icon="&#xE8D6;" />
 					</Border>
+					<Button
+						xmlns:con="using:Spockify.Controls.MediaButton"
+						x:Name="PlayButton"
+						Width="48"
+						Height="48"
+						Padding="0"
+						HorizontalAlignment="Center"
+						VerticalAlignment="Center"
+						BorderBrush="{StaticResource CardStrokeColorDefaultBrush}"
+						BorderThickness="1"
+						Click="PlayButton_Click"
+						CornerRadius="24"
+						Opacity="0"
+						Style="{StaticResource ButtonRevealStyle}">
+						<Grid Width="32" Height="24">
+							<FontIcon x:Name="FntIconPlay" Glyph="{x:Bind IsPlaying, Converter={StaticResource BoolPlayPauseConverter}, Mode=OneWay}" />
+						</Grid>
+						<i:Interaction.Behaviors>
+							<esc:CursorBehavior CursorShape="Hand" />
+						</i:Interaction.Behaviors>
+						<Button.Resources>
+							<SolidColorBrush
+								x:Key="ButtonRevealBackground"
+								Opacity="0.5"
+								Color="BlueViolet" />
+							<SolidColorBrush
+								x:Key="ButtonRevealBackgroundPointerOver"
+								Opacity="0.9"
+								Color="BlueViolet" />
+						</Button.Resources>
+					</Button>
 					<TextBlock
 						x:Name="Title"
 						Grid.Column="1"
@@ -55,7 +92,6 @@
 						Foreground="Green"
 						Glyph="&#xF0EE;"
 						Visibility="{x:Bind IsPlaying, Mode=OneWay, Converter={StaticResource boolVisibleConverter}}" />
-
 				</Grid>
 				<ListViewItem.ContextFlyout>
 					<MenuFlyout>

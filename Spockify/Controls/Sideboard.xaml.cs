@@ -17,6 +17,8 @@ using System.Threading.Tasks;
 using Windows.ApplicationModel.DataTransfer;
 using Spockify.Extensions;
 using Windows.Graphics.Printing.PrintSupport;
+using CommunityToolkit.WinUI;
+using Spockify.ViewModels;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -29,6 +31,8 @@ public sealed partial class Sideboard : UserControl
 {
 	public ObservableCollection<Playlist> Playlists { get => PlaylistService.Playlists; }
 	private PlaylistService PlaylistService { get => App.GetService<PlaylistService>(); }
+
+	private SongListManagerService SongListManager { get => App.GetService<SongListManagerService>(); }
 
 	private readonly NavigationService _navi = App.GetService<NavigationService>();
 	private DragAndDropInstanceHelper DragAndDropHelper { get => App.GetService<DragAndDropInstanceHelper>(); }
@@ -44,6 +48,9 @@ public sealed partial class Sideboard : UserControl
 		await dialog.ContentDialog.ShowAsync();
 	}
 
+
+	#region RelayCommands
+
 	[RelayCommand]
 	private async Task Remove(Playlist e)
 	{
@@ -53,7 +60,6 @@ public sealed partial class Sideboard : UserControl
 		}
 		await PlaylistService.DeleteAsync(e);
 	}
-
 
 	[RelayCommand]
 	private async Task Edit(Playlist e)
@@ -72,6 +78,7 @@ public sealed partial class Sideboard : UserControl
 	[RelayCommand]
 	private void Navigate(Playlist e)
 		=> _navi.Navigate<PlaylistPage>(e);
+	#endregion
 
 	private void ListView_DragItemsCompleted(ListViewBase sender, DragItemsCompletedEventArgs args)
 	{
@@ -105,7 +112,6 @@ public sealed partial class Sideboard : UserControl
 	{
 		_navi.Navigate<PlaylistPage>(e.ClickedItem);
 	}
-
 
 	private void ListViewItem_Drop(object sender, DragEventArgs e)
 	{
@@ -147,5 +153,31 @@ public sealed partial class Sideboard : UserControl
 				lvi.AllowDrop = v;
 			}
 		}
+	}
+
+
+	private void PlayButton_Click(object sender, RoutedEventArgs e)
+	{
+		SongListManager.PlaylistButtonExchange((((FrameworkElement)sender).DataContext as Playlist));
+	}
+
+	private void FullListViewItem_PointerEntered(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
+	{
+		var element = ((FrameworkElement)sender);
+		var playlist = element.DataContext as Playlist;
+		var btn = element.FindDescendant("PlayButton");
+
+		if (playlist.HasItems)
+		{
+			btn.Opacity = 1;
+		}
+
+	}
+
+	private void FullListViewItem_PointerExited(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
+	{
+		var element = ((FrameworkElement)sender);
+		var btn = element.FindDescendant("PlayButton");
+		btn.Opacity = 0;
 	}
 }

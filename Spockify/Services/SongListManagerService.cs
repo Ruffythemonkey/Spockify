@@ -135,10 +135,16 @@ namespace Spockify.Services
 			else
 			{
 				Playlist = playlist;
-				var songs = await VirtualSortetSongList(playlist);
-
-				SongEntities.ClearAndAddRange(songs);
-				SelectedEntity = SongEntities.First();
+				if (ISongViewModelByFrame.Get() is ISongViewModel model && Equals(playlist, model._Playlist))
+				{
+					SelectedEntity = model.SongEntities.First();
+				}
+				else
+				{
+					var songs = await VirtualSortetSongList(playlist);
+					SongEntities.ClearAndAddRange(songs);
+					SelectedEntity = SongEntities.First();
+				}
 			}
 		}
 

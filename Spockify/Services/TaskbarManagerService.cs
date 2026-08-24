@@ -34,9 +34,14 @@ namespace Spockify.Services
 					Id = 2,
 					Tooltip = state,
 					IconHandle = _icons[state],
-					OnClick = player._player.TogglePlay
+					OnClick = TogglePlayPause
 				});
 			}
+		}
+
+		private void TogglePlayPause()
+		{
+			player.PlayPauseCommand.Execute(null!);
 		}
 
 		private void CreateIconDict()
@@ -82,7 +87,7 @@ namespace Spockify.Services
 				Id = 2,
 				Tooltip = "paly",
 				IconHandle = _icons["play"],
-				OnClick = player._player.TogglePlay
+				OnClick = TogglePlayPause
 			};
 
 			var forward = new ThumbnailToolbarButtonInfo()
