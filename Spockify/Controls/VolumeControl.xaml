@@ -22,10 +22,14 @@
 			<RowDefinition Height="*" />
 		</Grid.RowDefinitions>
 		<CommandBar OverflowButtonVisibility="Collapsed">
+
 			<AppBarToggleButton Width="48" IsChecked="{x:Bind ViewModel.Data.DanceMode, Mode=TwoWay}">
 				<AppBarToggleButton.Icon>
 					<FontIcon Glyph="&#xE776;" />
 				</AppBarToggleButton.Icon>
+				<i:Interaction.Behaviors>
+					<esc:CursorBehavior CursorShape="Hand" />
+				</i:Interaction.Behaviors>
 			</AppBarToggleButton>
 
 			<AppBarButton
@@ -35,12 +39,18 @@
 				<AppBarButton.Icon>
 					<FontIcon Glyph="&#xEB78;" />
 				</AppBarButton.Icon>
+				<i:Interaction.Behaviors>
+					<esc:CursorBehavior CursorShape="Hand" />
+				</i:Interaction.Behaviors>
 			</AppBarButton>
 
 			<AppBarButton Width="48" Flyout="{StaticResource Devices}">
 				<AppBarButton.Icon>
 					<FontIcon Glyph="&#xEBDE;" />
 				</AppBarButton.Icon>
+				<i:Interaction.Behaviors>
+					<esc:CursorBehavior CursorShape="Hand" />
+				</i:Interaction.Behaviors>
 			</AppBarButton>
 		</CommandBar>
 

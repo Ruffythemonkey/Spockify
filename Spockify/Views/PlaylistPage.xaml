@@ -6,6 +6,7 @@
 	xmlns:c="using:Spockify.Controls"
 	xmlns:converters="using:Spockify.Converters"
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:esc="using:escsoft.Behaviors"
 	xmlns:h="using:Spockify.Helpers"
 	xmlns:i="using:Microsoft.Xaml.Interactivity"
 	xmlns:local="using:Spockify.Views"
@@ -73,6 +74,9 @@
 								Text="Sorting" />
 							<FontIcon Foreground="{ThemeResource ContrastText}" Glyph="&#xE71D;" />
 						</StackPanel>
+						<i:Interaction.Behaviors>
+							<esc:CursorBehavior CursorShape="Hand" />
+						</i:Interaction.Behaviors>
 						<Button.Flyout>
 							<Flyout Placement="Bottom">
 								<ListView
@@ -95,6 +99,9 @@
 														Visibility="{Binding ElementName=lvi, Path=IsSelected, Mode=OneWay, Converter={StaticResource BoolVisbilityConverter}}" />
 													<TextBlock Grid.Column="1" Text="{x:Bind}" />
 												</Grid>
+												<i:Interaction.Behaviors>
+													<esc:CursorBehavior CursorShape="Hand" />
+												</i:Interaction.Behaviors>
 											</ListViewItem>
 										</DataTemplate>
 									</ListView.ItemTemplate>

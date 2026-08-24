@@ -6,6 +6,8 @@
 	xmlns:a="using:Microsoft.Xaml.Interactivity"
 	xmlns:converter="using:Spockify.Converters"
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:esc="using:escsoft.Behaviors"
+	xmlns:i="using:Microsoft.Xaml.Interactivity"
 	xmlns:local="using:Spockify.Controls"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	xmlns:model="using:Spockify.Models.DBEntity"
@@ -75,6 +77,9 @@
 						</MenuFlyoutItem>
 					</MenuFlyout>
 				</ListViewItem.ContextFlyout>
+				<i:Interaction.Behaviors>
+					<esc:CursorBehavior CursorShape="Hand" />
+				</i:Interaction.Behaviors>
 			</ListViewItem>
 		</DataTemplate>
 		<DataTemplate x:Name="ListViewCompact" x:DataType="model:Playlist">
@@ -114,6 +119,9 @@
 						</MenuFlyoutItem>
 					</MenuFlyout>
 				</ListViewItem.ContextFlyout>
+				<i:Interaction.Behaviors>
+					<esc:CursorBehavior CursorShape="Hand" />
+				</i:Interaction.Behaviors>
 			</ListViewItem>
 		</DataTemplate>
 	</UserControl.Resources>
@@ -144,6 +152,9 @@
 				Click="btn_createPlaylist_Click"
 				CornerRadius="50">
 				<FontIcon Glyph="&#xE710;" />
+				<i:Interaction.Behaviors>
+					<esc:CursorBehavior CursorShape="Hand" />
+				</i:Interaction.Behaviors>
 			</Button>
 		</StackPanel>
 
