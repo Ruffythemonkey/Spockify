@@ -48,7 +48,6 @@
 							Icon="&#xE8D6;" />
 					</Border>
 					<Button
-						xmlns:con="using:Spockify.Controls.MediaButton"
 						x:Name="PlayButton"
 						Width="48"
 						Height="48"
@@ -180,12 +179,12 @@
 				VerticalAlignment="Center"
 				Style="{StaticResource BodyLargeTextBlockStyle}" />
 			<Button
-				x:Name="btn_createPlaylist"
+				x:Name="CreatePlaylistButton"
 				Grid.Column="1"
 				Width="42"
 				Height="42"
 				VerticalAlignment="Center"
-				Click="btn_createPlaylist_Click"
+				Click="CreatePlaylistButton_Click"
 				CornerRadius="50">
 				<FontIcon Glyph="&#xE710;" />
 				<i:Interaction.Behaviors>

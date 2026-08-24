@@ -4,28 +4,21 @@ using Microsoft.UI.Xaml.Controls;
 using Spockify.ContentDialogs;
 using Spockify.Helpers;
 using Spockify.Interfaces;
-using Spockify.Models;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
 using Spockify.Views;
 using System;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
-using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.DataTransfer;
 using Spockify.Extensions;
-using Windows.Graphics.Printing.PrintSupport;
 using CommunityToolkit.WinUI;
-using Spockify.ViewModels;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
 
 namespace Spockify.Controls;
-
-
 
 public sealed partial class Sideboard : UserControl
 {
@@ -40,12 +33,6 @@ public sealed partial class Sideboard : UserControl
 	public Sideboard()
 	{
 		InitializeComponent();
-	}
-
-	private async void btn_createPlaylist_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
-	{
-		CreatePlaylistContentControl dialog = new();
-		await dialog.ContentDialog.ShowAsync();
 	}
 
 
@@ -156,28 +143,30 @@ public sealed partial class Sideboard : UserControl
 	}
 
 
-	private void PlayButton_Click(object sender, RoutedEventArgs e)
+	private async void PlayButton_Click(object sender, RoutedEventArgs e)
 	{
-		SongListManager.PlaylistButtonExchange((((FrameworkElement)sender).DataContext as Playlist));
+		if (sender is FrameworkElement element && element.DataContext is Playlist playlist)
+			await SongListManager.PlaylistButtonExchange(playlist);
 	}
 
 	private void FullListViewItem_PointerEntered(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
 	{
-		var element = ((FrameworkElement)sender);
-		var playlist = element.DataContext as Playlist;
-		var btn = element.FindDescendant("PlayButton");
-
-		if (playlist.HasItems)
-		{
+		if (sender is FrameworkElement element
+		&& element.DataContext is Playlist playlist
+		&& element.FindDescendant("PlayButton") is FrameworkElement btn)
 			btn.Opacity = 1;
-		}
-
 	}
 
 	private void FullListViewItem_PointerExited(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
 	{
-		var element = ((FrameworkElement)sender);
-		var btn = element.FindDescendant("PlayButton");
-		btn.Opacity = 0;
+		if (sender is FrameworkElement element
+		&& element.FindDescendant("PlayButton") is FrameworkElement btn)
+			btn.Opacity = 0;
+	}
+
+	private async void CreatePlaylistButton_Click(object sender, RoutedEventArgs e)
+	{
+		CreatePlaylistContentControl dialog = new();
+		await dialog.ContentDialog.ShowAsync();
 	}
 }
