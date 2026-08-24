@@ -32,8 +32,7 @@ namespace Spockify.ViewModels
 				SelectedPlaylist = value;
 			});
 
-			var list = (await SongEntityService.SongEntitiesAsync(value))
-							.SongOrder(value.SortDirection, value.Sorting);
+			var list = await SongEntityService.SortedSongEntitiesAsync(value);
 
 			_dispatcher.TryEnqueue(() =>
 			{

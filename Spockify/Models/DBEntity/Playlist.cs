@@ -24,6 +24,11 @@ namespace Spockify.Models.DBEntity
 		public List<SongEntity> SongEntities { get; set; } = new();
 
 		/// <summary>
+		/// Playlist has Songs
+		/// </summary>
+		public bool HasItems { get; set; } = false;
+
+		/// <summary>
 		/// This is for sorting
 		/// </summary>
 		public Sortings Sorting

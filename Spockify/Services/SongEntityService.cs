@@ -20,7 +20,7 @@ namespace Spockify.Services
 			await db.SaveChangesAsync();
 		}
 
-		public async Task<List<SongEntity>> SongEntitiesAsync(Playlist playlist)
+		private async Task<List<SongEntity>> SongEntitiesAsync(Playlist playlist)
 		{
 			try
 			{
@@ -35,6 +35,9 @@ namespace Spockify.Services
 				return [];
 			}
 		}
+
+		public async Task<List<SongEntity>> SortedSongEntitiesAsync(Playlist playlist)
+		=> (await SongEntitiesAsync(playlist)).SongOrder(playlist.SortDirection, playlist.Sorting);
 
 		public async Task<HashSet<string>> AllSongEntitiesVIdAsync()
 		{

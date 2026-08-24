@@ -120,7 +120,25 @@ namespace Spockify.Services
 				Playlist = model._Playlist;
 				SongEntities.ClearAndAddRange(model.SongEntities);
 				SelectedEntity = entity;
-				JumplistChanged();
+			}
+		}
+
+		public async Task PlaylistButtonExchange(Playlist playlist)
+		{
+
+			if (!playlist.HasItems) return;
+
+			if (Equals(playlist, Playlist))
+			{
+				_playerControl.PlayPauseCommand.Execute(null);
+			}
+			else
+			{
+				Playlist = playlist;
+				var songs = await VirtualSortetSongList(playlist);
+
+				SongEntities.ClearAndAddRange(songs);
+				SelectedEntity = SongEntities.First();
 			}
 		}
 
@@ -200,11 +218,7 @@ namespace Spockify.Services
 		}
 
 		private static async Task<List<SongEntity>> VirtualSortetSongList(Playlist e)
-		{
-			var sList = await App.GetService<SongEntityService>().SongEntitiesAsync(e);
-			sList = sList.SongOrder(e.SortDirection, e.Sorting);
-			return sList;
-		}
+			=> await App.GetService<SongEntityService>().SortedSongEntitiesAsync(e);
 
 		private void JumplistChanged() => PropertyChanged?.Invoke(this, new(nameof(JumpList)));
 		#endregion

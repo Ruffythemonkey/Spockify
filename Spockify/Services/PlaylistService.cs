@@ -82,12 +82,15 @@ public class PlaylistService
 			var query = db.SongEntities.Where(x => x.PlaylistId == playlist.Id);
 
 			//song exist in Playlist
-			if (await query.AnyAsync(x=> x.VideoId == entityBase.VideoId))
+			if (await query.AnyAsync(x => x.VideoId == entityBase.VideoId))
 			{
 				return false;
 			}
 
 			await query.ExecuteUpdateAsync(x => x.SetProperty(s => s.SortOrder, s => s.SortOrder + 1));
+
+			//wenn ein Song hinzugefügt wird hat playlist HasItems immer true;
+			await SetPlaylistHasItems(playlist, db, true);
 
 			var song = entityBase.DeepClone();
 
@@ -97,6 +100,9 @@ public class PlaylistService
 			song.TimeStamp = DateTime.Now;
 
 			await db.SongEntities.AddAsync(song);
+
+
+
 			await db.SaveChangesAsync();
 			return true;
 		}
@@ -105,6 +111,13 @@ public class PlaylistService
 			ex.UiErrorMessage();
 			return false;
 		}
+	}
+
+	private static async Task SetPlaylistHasItems(Playlist playlist, SpockifyDbContext db, bool value)
+	{
+		await db.Playlists
+					.Where(x => x.Id == playlist.Id)
+					.ExecuteUpdateAsync(s => s.SetProperty(p => p.HasItems, p => value));
 	}
 
 	public async Task UpdateSortDirection(Playlist playlist)
@@ -140,7 +153,16 @@ public class PlaylistService
 		{
 			using var db = await dbFactory.CreateDbContextAsync();
 			db.SongEntities.Remove(song);
+
 			await db.SaveChangesAsync();
+
+			//check Playlist hasitems
+			if (Playlists.FirstOrDefault(x => x.Id == song.PlaylistId) is Playlist playlist
+			&& !(await db.SongEntities.AnyAsync(x => x.PlaylistId == playlist.Id)))
+			{
+				await SetPlaylistHasItems(playlist, db, false);
+			}
+
 		}
 		catch (Exception)
 		{
