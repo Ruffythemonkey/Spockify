@@ -5,6 +5,8 @@
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 	xmlns:converter="using:Spockify.Converters"
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:esc="using:escsoft.Behaviors"
+	xmlns:i="using:Microsoft.Xaml.Interactivity"
 	xmlns:local="using:Spockify.Controls"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	xmlns:vms="using:Spockify.ViewModels"
@@ -40,26 +42,41 @@
 				<AppBarToggleButton.Icon>
 					<FontIcon Glyph="&#xE8B1;" />
 				</AppBarToggleButton.Icon>
+				<i:Interaction.Behaviors>
+					<esc:CursorBehavior CursorShape="Hand" />
+				</i:Interaction.Behaviors>
 			</AppBarToggleButton>
 			<AppBarButton Command="{x:Bind ViewModel.UiPreviousPlayCommand}">
 				<AppBarButton.Icon>
 					<FontIcon Glyph="&#xE892;" />
 				</AppBarButton.Icon>
+				<i:Interaction.Behaviors>
+					<esc:CursorBehavior CursorShape="Hand" />
+				</i:Interaction.Behaviors>
 			</AppBarButton>
 			<AppBarButton Command="{x:Bind ViewModel.PlayPauseCommand}">
 				<AppBarButton.Icon>
 					<FontIcon Glyph="{x:Bind ViewModel.SongListManager.SelectedEntity.MediaButtonState, Converter={StaticResource GlyphCalc}, Mode=OneWay, FallbackValue=&#xE768;}" />
 				</AppBarButton.Icon>
+				<i:Interaction.Behaviors>
+					<esc:CursorBehavior CursorShape="Hand" />
+				</i:Interaction.Behaviors>
 			</AppBarButton>
 			<AppBarButton Command="{x:Bind ViewModel.UiNextPlayCommand}">
 				<AppBarButton.Icon>
 					<FontIcon Glyph="&#xE893;" />
 				</AppBarButton.Icon>
+				<i:Interaction.Behaviors>
+					<esc:CursorBehavior CursorShape="Hand" />
+				</i:Interaction.Behaviors>
 			</AppBarButton>
 			<AppBarToggleButton IsChecked="{x:Bind ViewModel.Data.LoopPlay, Mode=TwoWay}">
 				<AppBarToggleButton.Icon>
 					<FontIcon Glyph="&#xE8EE;" />
 				</AppBarToggleButton.Icon>
+				<i:Interaction.Behaviors>
+					<esc:CursorBehavior CursorShape="Hand" />
+				</i:Interaction.Behaviors>
 			</AppBarToggleButton>
 		</CommandBar>
 
@@ -70,31 +87,25 @@
 			VerticalAlignment="Center"
 			Text="{x:Bind ViewModel._player.Postion, Mode=OneWay, Converter={StaticResource TimeSpanToSting}}" />
 
-		<ProgressBar
-			Grid.Row="1"
-			Grid.Column="1"
-			Width="200"
-			Foreground="{StaticResource BetterBlueViolet}"
-			Maximum="{x:Bind ViewModel._player.Duration.TotalSeconds, Mode=OneWay}"
-			Value="{Binding ElementName=TrackSlider, Path=Value, Mode=OneWay}" />
 
-		<Slider
-			x:Name="TrackSlider"
-			Grid.Row="1"
-			Grid.Column="1"
-			Width="200"
-			Background="Transparent"
-			Foreground="Transparent"
-			Loaded="TrackSlider_Loaded"
-			Maximum="{x:Bind ViewModel._player.Duration.TotalSeconds, Mode=OneWay}"
-			Minimum="0"
-			ThumbToolTipValueConverter="{StaticResource DoubleSecondToString}">
+		<Grid Grid.Row="1" Grid.Column="1">
+			<ProgressBar
+				Width="200"
+				Foreground="{StaticResource BetterBlueViolet}"
+				IsHitTestVisible="False"
+				Maximum="{x:Bind ViewModel._player.Duration.TotalSeconds, Mode=OneWay}"
+				Value="{Binding ElementName=TrackSlider, Path=Value, Mode=OneWay}" />
 
-			<!--<Slider.Resources>
-				<SolidColorBrush x:Key="SliderTrackFillPointerOver" Color="Yellow" />
-				<SolidColorBrush x:Key="SliderTrackFillPressed" Color="Transparent" />
-			</Slider.Resources>-->
-		</Slider>
+			<Slider
+				x:Name="TrackSlider"
+				Width="200"
+				Background="Transparent"
+				Foreground="Transparent"
+				Loaded="TrackSlider_Loaded"
+				Maximum="{x:Bind ViewModel._player.Duration.TotalSeconds, Mode=OneWay}"
+				Minimum="0"
+				ThumbToolTipValueConverter="{StaticResource DoubleSecondToString}" />
+		</Grid>
 
 		<TextBlock
 			Grid.Row="1"

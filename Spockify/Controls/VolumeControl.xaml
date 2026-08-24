@@ -5,6 +5,8 @@
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 	xmlns:c="using:Spockify.Converters"
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:esc="using:escsoft.Behaviors"
+	xmlns:i="using:Microsoft.Xaml.Interactivity"
 	xmlns:local="using:Spockify.Controls"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	mc:Ignorable="d">
@@ -63,26 +65,27 @@
 			</Grid.ColumnDefinitions>
 
 			<FontIcon Glyph="{x:Bind local:VolumeControl.VolumeIconByDouble(VolumeSlider.Value), Mode=OneWay}" />
-			<ProgressBar
-				Grid.Column="1"
-				Width="{Binding ElementName=VolumeSlider, Path=Width}"
-				Foreground="{StaticResource BetterBlueViolet}"
-				Value="{x:Bind ViewModel._player.Volume, Mode=OneWay}" />
-			<Slider
-				x:Name="VolumeSlider"
-				Grid.Column="1"
-				Width="200"
-				VerticalAlignment="Center"
-				Background="Transparent"
-				Foreground="Transparent"
-				Loaded="VolumeSlider_Loaded"
-				ManipulationCompleted="VolumeSlider_ManipulationCompleted"
-				ManipulationMode="TranslateX"
-				Maximum="100"
-				Minimum="0"
-				PointerEntered="VolumeSlider_PointerEntered"
-				PointerExited="VolumeSlider_PointerExited"
-				Value="{x:Bind ViewModel._player.Volume, Mode=TwoWay}" />
+
+			<Grid Grid.Column="1">
+				<ProgressBar
+					Width="{Binding ElementName=VolumeSlider, Path=Width}"
+					Foreground="{StaticResource BetterBlueViolet}"
+					Value="{x:Bind ViewModel._player.Volume, Mode=OneWay}" />
+				<Slider
+					x:Name="VolumeSlider"
+					Width="200"
+					VerticalAlignment="Center"
+					Background="Transparent"
+					Foreground="Transparent"
+					Loaded="VolumeSlider_Loaded"
+					ManipulationCompleted="VolumeSlider_ManipulationCompleted"
+					ManipulationMode="TranslateX"
+					Maximum="100"
+					Minimum="0"
+					PointerEntered="VolumeSlider_PointerEntered"
+					PointerExited="VolumeSlider_PointerExited"
+					Value="{x:Bind ViewModel._player.Volume, Mode=TwoWay}" />
+			</Grid>
 		</Grid>
 		<!--#endregion-->
 	</Grid>
