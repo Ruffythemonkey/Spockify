@@ -25,7 +25,16 @@ namespace Spockify.Helpers
 
 		public TimeSpan Duration { get; set => SetProperty(ref field, value); }
 
-		public TimeSpan Postion { get => TimeSpan.FromTicks((long)(Duration.Ticks * _mediaPlayer.Position)); }
+		public TimeSpan Postion
+		{
+			get {
+				if (Duration == TimeSpan.Zero)
+				{
+					return Duration;
+				}
+				return TimeSpan.FromTicks((long)(Duration.Ticks * _mediaPlayer.Position));
+			}
+		}
 
 		public VLCState State { get; set => SetProperty(ref field, value); }
 
@@ -81,7 +90,7 @@ namespace Spockify.Helpers
 		{
 			var oldmedia = _mediaPlayer.Media;
 			oldmedia?.StateChanged -= Media_StateChanged;
-			
+
 			_streamCache?.Dispose();
 			_streamCache = stream;
 			_streamMedia?.Dispose();
@@ -105,7 +114,18 @@ namespace Spockify.Helpers
 		}
 
 		private void Media_StateChanged(object? sender, MediaStateChangedEventArgs e)
-			=> State = e.State;
+		{
+			if (e.State == VLCState.Stopped)
+			{
+				App.MainWindow?.DispatcherQueue?.TryEnqueue(() =>
+				{
+					Duration = TimeSpan.Zero;
+					PropertyChanged?.Invoke(this, new(nameof(Postion)));
+				});
+			}
+
+			State = e.State;
+		}
 
 		public void SetMediaPostion(TimeSpan time)
 		{

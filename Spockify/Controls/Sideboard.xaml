@@ -29,8 +29,7 @@
 				DragOver="ListViewItem_DragEnter"
 				Drop="ListViewItem_Drop"
 				PointerEntered="FullListViewItem_PointerEntered"
-				PointerExited="FullListViewItem_PointerExited"
-				>
+				PointerExited="FullListViewItem_PointerExited">
 				<Grid ColumnSpacing="8">
 					<Grid.ColumnDefinitions>
 						<ColumnDefinition Width="Auto" />
@@ -61,7 +60,10 @@
 						Opacity="0"
 						Style="{StaticResource ButtonRevealStyle}">
 						<Grid Width="32" Height="24">
-							<FontIcon x:Name="FntIconPlay" Glyph="{x:Bind IsPlaying, Converter={StaticResource BoolPlayPauseConverter}, Mode=OneWay}" />
+							<FontIcon
+								x:Name="FntIconPlay"
+								Foreground="White"
+								Glyph="{x:Bind IsPlaying, Converter={StaticResource BoolPlayPauseConverter}, Mode=OneWay}" />
 						</Grid>
 						<i:Interaction.Behaviors>
 							<esc:CursorBehavior CursorShape="Hand" />
