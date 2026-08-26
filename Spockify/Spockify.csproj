@@ -1,213 +1,214 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
-    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
-    <RootNamespace>Spockify</RootNamespace>
-    <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Platforms>x64</Platforms>
-    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
-    <PublishProfile>win-$(Platform).pubxml</PublishProfile>
-    <UseWinUI>true</UseWinUI>
-    <WinUISDKReferences>false</WinUISDKReferences>
-    <EnableMsixTooling>true</EnableMsixTooling>
-    <Nullable>enable</Nullable>
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+		<TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+		<RootNamespace>Spockify</RootNamespace>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+		<Platforms>x64</Platforms>
+		<RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+		<PublishProfile>win-$(Platform).pubxml</PublishProfile>
+		
+		<UseWinUI>true</UseWinUI>
+		<WinUISDKReferences>false</WinUISDKReferences>
+		<EnableMsixTooling>true</EnableMsixTooling>
+		<Nullable>enable</Nullable>
+		<SelfContained>false</SelfContained>
+		<DefineConstants>DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+		<WindowsPackageType>None</WindowsPackageType>
+		<JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+		<LangVersion>preview</LangVersion>
+		<PublishTrimmed>true</PublishTrimmed>
+	</PropertyGroup>
+	<ItemGroup>
+		<Content Remove="Assets\back.ico" />
+		<Content Remove="Assets\back.png" />
+		<Content Remove="Assets\dance1.gif" />
+		<Content Remove="Assets\equilizer.gif" />
+		<Content Remove="Assets\forward.ico" />
+		<Content Remove="Assets\forward.png" />
+		<Content Remove="Assets\pause.png" />
+		<Content Remove="Assets\play.ico" />
+		<Content Remove="Assets\play.png" />
+		<Content Remove="Assets\SpockifyIcon.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Remove="Assets\equilizer.gif" />
+		<None Remove="Assets\SpockifyIcon.png" />
+		<None Remove="ContentDialogs\CreatePlaylistContentControl.xaml" />
+		<None Remove="Controls\ActualSong.xaml" />
+		<None Remove="Controls\CoverImage.xaml" />
+		<None Remove="Controls\MediaButton.xaml" />
+		<None Remove="Controls\PlayerControl.xaml" />
+		<None Remove="Controls\Sideboard.xaml" />
+		<None Remove="Controls\VolumeControl.xaml" />
+		<None Remove="Templates\SongListTemplates.xaml" />
+		<None Remove="Views\MainPage.xaml" />
+		<None Remove="Views\PlaylistPage.xaml" />
+		<None Remove="Views\SearchPage.xaml" />
+	</ItemGroup>
+	<ItemGroup>
+		<EmbeddedResource Include="Spockify.ico">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</EmbeddedResource>
+	</ItemGroup>
+	<ItemGroup>
+		<EmbeddedResource Include="Assets\back.png" />
+		<EmbeddedResource Include="Assets\dance1.gif" />
+		<EmbeddedResource Include="Assets\equilizer.gif">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Assets\forward.png" />
+		<EmbeddedResource Include="Assets\pause.png" />
+		<EmbeddedResource Include="Assets\play.png" />
+		<EmbeddedResource Include="Assets\SpockifyIcon.png">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</EmbeddedResource>
+	</ItemGroup>
 
-	  <DefineConstants>DISABLE_XAML_GENERATED_MAIN</DefineConstants>
-	  <WindowsPackageType>None</WindowsPackageType>
-	  <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
-	  <LangVersion>preview</LangVersion>
-	  <PublishTrimmed>true</PublishTrimmed>
-  </PropertyGroup>
-  <ItemGroup>
-    <Content Remove="Assets\back.ico" />
-    <Content Remove="Assets\back.png" />
-    <Content Remove="Assets\dance1.gif" />
-    <Content Remove="Assets\equilizer.gif" />
-    <Content Remove="Assets\forward.ico" />
-    <Content Remove="Assets\forward.png" />
-    <Content Remove="Assets\pause.png" />
-    <Content Remove="Assets\play.ico" />
-    <Content Remove="Assets\play.png" />
-    <Content Remove="Assets\SpockifyIcon.png" />
-  </ItemGroup>
-  <ItemGroup>
-	  <None Remove="Assets\equilizer.gif" />
-	  <None Remove="Assets\SpockifyIcon.png" />
-    <None Remove="ContentDialogs\CreatePlaylistContentControl.xaml" />
-    <None Remove="Controls\ActualSong.xaml" />
-    <None Remove="Controls\CoverImage.xaml" />
-    <None Remove="Controls\MediaButton.xaml" />
-    <None Remove="Controls\PlayerControl.xaml" />
-    <None Remove="Controls\Sideboard.xaml" />
-    <None Remove="Controls\VolumeControl.xaml" />
-    <None Remove="Templates\SongListTemplates.xaml" />
-    <None Remove="Views\MainPage.xaml" />
-    <None Remove="Views\PlaylistPage.xaml" />
-    <None Remove="Views\SearchPage.xaml" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Spockify.ico">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </EmbeddedResource>
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Assets\back.png" />
-    <EmbeddedResource Include="Assets\dance1.gif" />
-    <EmbeddedResource Include="Assets\equilizer.gif">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Assets\forward.png" />
-    <EmbeddedResource Include="Assets\pause.png" />
-    <EmbeddedResource Include="Assets\play.png" />
-    <EmbeddedResource Include="Assets\SpockifyIcon.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </EmbeddedResource>
-  </ItemGroup>
+	<ItemGroup>
+		<Manifest Include="$(ApplicationManifest)" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <Manifest Include="$(ApplicationManifest)" />
-  </ItemGroup>
-
-  <!--
+	<!--
     Defining the "Msix" ProjectCapability here allows the Single-project MSIX Packaging
     Tools extension to be activated for this project even if the Windows App SDK Nuget
     package has not yet been restored.
   -->
-  <ItemGroup Condition="'$(DisableMsixProjectCapabilityAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
-    <ProjectCapability Include="Msix" />
-  </ItemGroup>
+	<ItemGroup Condition="'$(DisableMsixProjectCapabilityAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+		<ProjectCapability Include="Msix" />
+	</ItemGroup>
 
 
 
-  <ItemGroup>
-	  <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-	  <PackageReference Include="CommunityToolkit.WinUI.Controls.Primitives" Version="8.2.251219" />
-	  <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.2.251219" />
-	  <PackageReference Include="CommunityToolkit.WinUI.Controls.Sizers" Version="8.2.251219" />
-	  <PackageReference Include="CommunityToolkit.WinUI.Converters" Version="8.2.251219" />
-	  <PackageReference Include="CommunityToolkit.WinUI.Extensions" Version="8.2.251219" />
-	  <PackageReference Include="dlpprovider" Version="1.1.0.5" />
-	  <PackageReference Include="escsoft.CursorBehavior" Version="1.0.0" />
-	  <PackageReference Include="escsoft.localdata" Version="1.0.0" />
-	  <PackageReference Include="escsoft.MarqueeTextBlock" Version="1.0.1" />
-	  <PackageReference Include="escsoft.NonClientPassthroughBehavior" Version="1.0.0" />
-	  <PackageReference Include="escsoft.ressource.image" Version="1.0.0.4" />
-	  <PackageReference Include="escsoft.taskbar" Version="1.0.0" />
-	  <PackageReference Include="escsoft.ytmusic" Version="1.0.0" />
-	  <PackageReference Include="LibVLCSharp" Version="3.10.0" />
-	  <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.9" />
-	  <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.9" />
-	  <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.9">
-	    <PrivateAssets>all</PrivateAssets>
-	    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-	  </PackageReference>
-	  <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.9" />
-	  <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.10" />
-	  <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.2.0" />
-	  <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.2.1" />
-	  <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.2.0" />
-	  <PackageReference Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="3.0.1" />
-	  <PackageReference Include="nodeprovider" Version="0.0.0.1" />
-	  <PackageReference Include="sqlitepclraw.bundle_e_sqlite3" Version="3.0.3" />
-	  <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.23.1" />
-  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+		<PackageReference Include="CommunityToolkit.WinUI.Controls.Primitives" Version="8.2.251219" />
+		<PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.2.251219" />
+		<PackageReference Include="CommunityToolkit.WinUI.Controls.Sizers" Version="8.2.251219" />
+		<PackageReference Include="CommunityToolkit.WinUI.Converters" Version="8.2.251219" />
+		<PackageReference Include="CommunityToolkit.WinUI.Extensions" Version="8.2.251219" />
+		<PackageReference Include="dlpprovider" Version="1.1.0.5" />
+		<PackageReference Include="escsoft.CursorBehavior" Version="1.0.0" />
+		<PackageReference Include="escsoft.localdata" Version="1.0.0" />
+		<PackageReference Include="escsoft.MarqueeTextBlock" Version="1.0.1" />
+		<PackageReference Include="escsoft.NonClientPassthroughBehavior" Version="1.0.0" />
+		<PackageReference Include="escsoft.ressource.image" Version="1.0.0.4" />
+		<PackageReference Include="escsoft.taskbar" Version="1.0.0.1" />
+		<PackageReference Include="escsoft.ytmusic" Version="1.0.0" />
+		<PackageReference Include="LibVLCSharp" Version="3.10.1" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.11" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.11" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.11">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.11" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.11" />
+		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.4.0" />
+		<PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.3.6" />
+		<PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.4.0" />
+		<PackageReference Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="3.0.1" />
+		<PackageReference Include="nodeprovider" Version="0.0.0.1" />
+		<PackageReference Include="sqlitepclraw.bundle_e_sqlite3" Version="3.0.5" />
+		<PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.23.1" />
+	</ItemGroup>
 
 
 
-  <ItemGroup>
-    <ProjectReference Include="..\Spockify.Image\Spockify.Image.csproj" />
-  </ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Spockify.Image\Spockify.Image.csproj" />
+	</ItemGroup>
 
 
 
-  <ItemGroup>
-    <Page Update="ContentDialogs\EditPlaylistContentControl.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Control\Sideboard.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="ContentDialogs\CreatePlaylistContentControl.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Controls\PlayerControl.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Controls\CoverImage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Controls\MediaButton.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Controls\VolumeControl.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Controls\ActualSong.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Templates\SongListTemplates.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Views\MainPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
+	<ItemGroup>
+		<Page Update="ContentDialogs\EditPlaylistContentControl.xaml">
+			<SubType>Designer</SubType>
+		</Page>
+		<Page Update="Control\Sideboard.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+		<Page Update="ContentDialogs\CreatePlaylistContentControl.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+		<Page Update="Controls\PlayerControl.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+		<Page Update="Controls\CoverImage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+		<Page Update="Controls\MediaButton.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+		<Page Update="Controls\VolumeControl.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+		<Page Update="Controls\ActualSong.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+		<Page Update="Templates\SongListTemplates.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+		<Page Update="Views\MainPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+	</ItemGroup>
 
 
 
-  <ItemGroup>
-    <Page Update="Controls\EnviromentLoadingControl.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
+	<ItemGroup>
+		<Page Update="Controls\EnviromentLoadingControl.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+	</ItemGroup>
 
 
 
-  <ItemGroup>
-    <Page Update="Views\PlaylistPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
+	<ItemGroup>
+		<Page Update="Views\PlaylistPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+	</ItemGroup>
 
 
 
-  <ItemGroup>
-    <Page Update="Views\SearchPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
+	<ItemGroup>
+		<Page Update="Views\SearchPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+	</ItemGroup>
 
 
 
-  <ItemGroup>
-    <Page Update="Views\OptionsPage.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-  </ItemGroup>
+	<ItemGroup>
+		<Page Update="Views\OptionsPage.xaml">
+			<SubType>Designer</SubType>
+		</Page>
+	</ItemGroup>
 
 
 
-  <ItemGroup>
-    <Folder Include="Behavior\" />
-  </ItemGroup>
+	<ItemGroup>
+		<Folder Include="Behavior\" />
+	</ItemGroup>
 
-  <!--
+	<!--
     Defining the "HasPackageAndPublishMenuAddedByProject" property here allows the Solution
     Explorer "Package and Publish" context menu entry to be enabled for this project even if
     the Windows App SDK Nuget package has not yet been restored.
   -->
-  <PropertyGroup Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
-    <HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
-  </PropertyGroup>
+	<PropertyGroup Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+		<HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
+	</PropertyGroup>
 
-  <!-- Publish Properties -->
-  <PropertyGroup>
-    <PublishReadyToRun Condition="'$(Configuration)' == 'Debug'">False</PublishReadyToRun>
-    <PublishReadyToRun Condition="'$(Configuration)' != 'Debug'">True</PublishReadyToRun>
-    <PublishTrimmed Condition="'$(Configuration)' == 'Debug'">False</PublishTrimmed>
-    <PublishTrimmed Condition="'$(Configuration)' != 'Debug'">True</PublishTrimmed>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <ApplicationIcon>Spockify.ico</ApplicationIcon>
-  </PropertyGroup>
-</Project> 
+	<!-- Publish Properties -->
+	<PropertyGroup>
+		<PublishReadyToRun Condition="'$(Configuration)' == 'Debug'">False</PublishReadyToRun>
+		<PublishReadyToRun Condition="'$(Configuration)' != 'Debug'">True</PublishReadyToRun>
+		<PublishTrimmed Condition="'$(Configuration)' == 'Debug'">False</PublishTrimmed>
+		<PublishTrimmed Condition="'$(Configuration)' != 'Debug'">True</PublishTrimmed>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<ApplicationIcon>Spockify.ico</ApplicationIcon>
+	</PropertyGroup>
+</Project>
