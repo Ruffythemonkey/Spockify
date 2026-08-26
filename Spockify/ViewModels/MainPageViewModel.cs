@@ -27,9 +27,7 @@ namespace Spockify.ViewModels
 			await ActivationService.isReady.Task;
 			try
 			{
-				await ContentDialogs.EnviromentLoadingContentDialog
-					.EnviromentLoadingDialog
-					.ShowAsync();
+				await Data.UpdateCheck();
 
 				var req = await App.Analytics.AnalyticsGeneratedSongsAsync();
 
@@ -45,5 +43,8 @@ namespace Spockify.ViewModels
 			}
 
 		}
+
+		
+
 	}
 }

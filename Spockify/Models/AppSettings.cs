@@ -33,22 +33,13 @@ namespace Spockify.Models
 
 		public List<string> Tags { get => field ??= _tags.Shuffle().Take(2).ToList(); set => SetProperty(ref field, value); } = null!;
 
-		public bool DanceMode { get; set => SetProperty(ref field, value,onChanged: this.Save); } = false;
+		public bool DanceMode { get; set => SetProperty(ref field, value, onChanged: this.Save); } = false;
 
 		public string SelectedLanguage { get; set => SetProperty(ref field, value, onChanged: SwitchLanguage); } = null!;
 
-		private void SwitchLanguage()
-		{
-			if (SelectedLanguage is null || !_languages.Contains(SelectedLanguage))
-			{
-				SelectedLanguage = ApplicationLanguages.Languages.FirstOrDefault() switch
-				{
-					var s when s?.StartsWith("de",StringComparison.OrdinalIgnoreCase) == true => "de",
-					_ => "en"
-				};
-			}
-			this.Save();
-		}
+		public TimeSpan CheckforUpdate { get; set => SetProperty(ref field, value,onChanged: this.Save); } = TimeSpan.FromDays(1);
+
+		public DateTime LastUpdate { get; set => SetProperty(ref field, value, onChanged: this.Save); } = DateTime.MinValue;
 		#endregion
 
 		#region Const
@@ -65,6 +56,18 @@ namespace Spockify.Models
 		#endregion
 
 		#region Methodes
+		private void SwitchLanguage()
+		{
+			if (SelectedLanguage is null || !_languages.Contains(SelectedLanguage))
+			{
+				SelectedLanguage = ApplicationLanguages.Languages.FirstOrDefault() switch
+				{
+					var s when s?.StartsWith("de", StringComparison.OrdinalIgnoreCase) == true => "de",
+					_ => "en"
+				};
+			}
+			this.Save();
+		}
 		public void ChangeTheme()
 		{
 			if (App.MainWindow?.Content is FrameworkElement element)
