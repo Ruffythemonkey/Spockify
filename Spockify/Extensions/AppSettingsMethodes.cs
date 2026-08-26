@@ -9,17 +9,24 @@ namespace Spockify.Extensions
 	{
 		extension(AppSettings _settings)
 		{
-			public async Task UpdateCheck()
+
+			/// <summary>
+			/// timed base update check for enviroment
+			/// </summary>
+			/// <param name="forceCheck">force starting check</param>
+			/// <returns></returns>
+			public async Task UpdateCheck(bool forceCheck = false)
 			{
 				await ActivationService.isReady.Task;
 				if (_settings.LastUpdate == DateTime.MinValue
-					|| DateTime.Now >= _settings.LastUpdate.Add(_settings.CheckforUpdate))
+					|| DateTime.Now >= _settings.LastUpdate.Add(_settings.CheckforUpdate)
+					|| forceCheck)
 				{
 					await ContentDialogs.EnviromentLoadingContentDialog
 						.EnviromentLoadingDialog
 						.ShowAsync();
+					_settings.LastUpdate = DateTime.Now;
 				}
-				_settings.LastUpdate = DateTime.Now;
 			}
 
 		}

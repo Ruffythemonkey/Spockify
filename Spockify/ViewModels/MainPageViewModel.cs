@@ -43,8 +43,5 @@ namespace Spockify.ViewModels
 			}
 
 		}
-
-		
-
 	}
 }
