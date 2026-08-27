@@ -28,7 +28,6 @@ namespace Spockify.ViewModels
 			try
 			{
 				await Data.UpdateCheck();
-
 				var req = await App.Analytics.AnalyticsGeneratedSongsAsync();
 
 				_dispatcher.TryEnqueue(() =>

@@ -2,6 +2,8 @@
 using Spockify.Services;
 using System;
 using System.Threading.Tasks;
+using Spockify.Enums;
+using System.IO;
 
 namespace Spockify.Extensions
 {
@@ -18,14 +20,17 @@ namespace Spockify.Extensions
 			public async Task UpdateCheck(bool forceCheck = false)
 			{
 				await ActivationService.isReady.Task;
+				
 				if (_settings.LastUpdate == DateTime.MinValue
-					|| DateTime.Now >= _settings.LastUpdate.Add(_settings.CheckforUpdate)
+					|| DateTime.Now >= _settings.LastUpdate.Add(_settings.CheckforUpdate.GetTimeSpan())
+					|| !File.Exists(LocalDataAppPath.LocalDataFile("yt-dlp.exe"))
 					|| forceCheck)
 				{
-					await ContentDialogs.EnviromentLoadingContentDialog
-						.EnviromentLoadingDialog
-						.ShowAsync();
-					_settings.LastUpdate = DateTime.Now;
+					var envDialog = new ContentDialogs.EnviromentLoadingContentDialog();
+					var result = await envDialog.UpgradeEnviroment();
+
+					if (result)
+						_settings.LastUpdate = DateTime.Now;
 				}
 			}
 

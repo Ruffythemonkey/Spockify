@@ -1,4 +1,6 @@
+using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.WinUI;
+using CommunityToolkit.WinUI.Controls;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -6,6 +8,7 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using Spockify.Enums;
 using Spockify.Extensions;
 using Spockify.ViewModels;
 using System;
@@ -13,6 +16,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
+using System.Threading.Tasks;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
 
@@ -79,5 +83,30 @@ namespace Spockify.Views
 			}
 		}
 
-    }
+		private void UpdateComboBox_Loaded(object sender, RoutedEventArgs e)
+		{
+			UpdateComboBox.ItemsSource = App.Settings.CheckforUpdate.GetLocalizationStrings();
+			UpdateComboBox.SelectedIndex = ((int)App.Settings.CheckforUpdate);
+		}
+
+		private async void UpdateComboBox_DropDownClosed(object sender, object e)
+		{
+			App.Settings.CheckforUpdate = ((UpdateTime)UpdateComboBox.SelectedIndex);
+			await App.Settings.UpdateCheck();
+		}
+
+		[RelayCommand]
+		private async Task UpdateCheck()
+		{
+			try
+			{
+				await App.Settings.UpdateCheck(true);
+			}
+			catch (Exception ex)
+			{
+				ex.UiErrorMessage();
+			}
+		}
+
+	}
 }

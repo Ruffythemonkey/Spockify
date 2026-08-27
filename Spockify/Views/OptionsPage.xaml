@@ -60,6 +60,30 @@
 						Text="{x:Bind ViewModel.Data.CookieBrowserProfile, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
 				</ctc:SettingsCard>
 
+				<ctc:SettingsExpander
+					x:Name="UpdateCard"
+					x:Uid="EnvUpdate"
+					Description="{x:Bind ViewModel.Data.UpdateString, Mode=OneWay}"
+					HeaderIcon="{ui:FontIcon Glyph=&#xE895;}">
+					<ctc:SettingsExpander.Items>
+						<ctc:SettingsCard x:Uid="UpdateAuto" HeaderIcon="{ui:FontIcon Glyph=&#xECC5;}">
+							<ComboBox
+								x:Name="UpdateComboBox"
+								DropDownClosed="UpdateComboBox_DropDownClosed"
+								Loaded="UpdateComboBox_Loaded" />
+						</ctc:SettingsCard>
+						<ctc:SettingsCard x:Uid="UpdateManual" HeaderIcon="{ui:FontIcon Glyph=&#xE72C;}">
+							<Button
+								x:Uid="Update"
+								Command="{x:Bind UpdateCheckCommand}"
+								Style="{StaticResource AccentButtonStyle}" />
+						</ctc:SettingsCard>
+					</ctc:SettingsExpander.Items>
+
+				</ctc:SettingsExpander>
+
+
+
 				<ctc:SettingsExpander x:Uid="Tags" HeaderIcon="{ui:FontIcon Glyph=&#xE8EC;}">
 					<ctc:SettingsExpander.Items>
 						<ctc:SettingsCard>

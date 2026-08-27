@@ -21,22 +21,18 @@ namespace Spockify.Helpers
 
 		public event PropertyChangedEventHandler? PropertyChanged;
 
-		public bool IsPlaying { get; set => SetProperty(ref field, value); }
+		public bool IsPlaying { get => _mediaPlayer.IsPlaying; }
 
 		public TimeSpan Duration { get; set => SetProperty(ref field, value); }
 
 		public TimeSpan Postion
 		{
-			get {
-				if (Duration == TimeSpan.Zero)
-				{
-					return Duration;
-				}
-				return TimeSpan.FromTicks((long)(Duration.Ticks * _mediaPlayer.Position));
-			}
+			get => Duration == TimeSpan.Zero
+				 ? Duration
+				 : TimeSpan.FromTicks((long)(Duration.Ticks * _mediaPlayer.Position));
 		}
 
-		public VLCState State { get; set => SetProperty(ref field, value); }
+		public VLCState State { get => _mediaPlayer.Media?.State ?? VLCState.NothingSpecial; }
 
 		public int Volume { get; set => SetProperty(ref field, value, () => _mediaPlayer?.Volume = value); }
 
@@ -46,7 +42,6 @@ namespace Spockify.Helpers
 			_libvlc.SetUserAgent("Spockify", "Spockify");
 			//_libvlc.Log += (_, e) => Debug.WriteLine(e.FormattedLog);
 			_mediaPlayer = new(_libvlc);
-			_mediaPlayer.Playing += _mediaPlayer_Playing;
 			_mediaPlayer.LengthChanged += _mediaPlayer_LengthChanged;
 			_mediaPlayer.PositionChanged += _mediaPlayer_PositionChanged;
 			_mediaPlayer.VolumeChanged += _mediaPlayer_VolumeChanged;
@@ -59,7 +54,7 @@ namespace Spockify.Helpers
 		}
 
 		private void _mediaPlayer_PositionChanged(object? sender, MediaPlayerPositionChangedEventArgs e)
-			=> App.MainWindow?.DispatcherQueue?.TryEnqueue(() => PropertyChanged?.Invoke(this, new(nameof(Postion))));
+			=> EnqueuePropChanged(nameof(Postion));
 
 		private void _mediaPlayer_LengthChanged(object? sender, MediaPlayerLengthChangedEventArgs e)
 		 => Duration = TimeSpan.FromMilliseconds(e.Length);
@@ -99,9 +94,6 @@ namespace Spockify.Helpers
 			Media media = new(_libvlc, _streamMedia, ":no-video");
 			media.StateChanged += Media_StateChanged;
 
-			//await media.Parse(MediaParseOptions.ParseNetwork);
-
-			_mediaPlayer.Stop();
 			_mediaPlayer.Media = null;
 			Duration = TimeSpan.Zero;
 
@@ -113,18 +105,20 @@ namespace Spockify.Helpers
 				_mediaPlayer.Play();
 		}
 
+		private VLCState currentState = VLCState.NothingSpecial;
 		private void Media_StateChanged(object? sender, MediaStateChangedEventArgs e)
 		{
+			if (e.State == VLCState.NothingSpecial || e.State == currentState) return;
+
+			currentState = e.State;
+
 			if (e.State == VLCState.Stopped)
 			{
-				App.MainWindow?.DispatcherQueue?.TryEnqueue(() =>
-				{
-					Duration = TimeSpan.Zero;
-					PropertyChanged?.Invoke(this, new(nameof(Postion)));
-				});
+				Duration = TimeSpan.Zero;
+				EnqueuePropChanged(nameof(Postion));
 			}
-
-			State = e.State;
+			EnqueuePropChanged(nameof(State));
+			EnqueuePropChanged(nameof(IsPlaying));
 		}
 
 		public void SetMediaPostion(TimeSpan time)
@@ -134,9 +128,11 @@ namespace Spockify.Helpers
 
 		public void TogglePlay() => _mediaPlayer.Pause();
 
-
-		private void _mediaPlayer_Playing(object? sender, EventArgs e)
-			=> IsPlaying = _mediaPlayer.IsPlaying;
+		private void EnqueuePropChanged(string name)
+		{
+			App.MainWindow.DispatcherQueue.TryEnqueue(()
+					=> PropertyChanged?.Invoke(this, new(name)));
+		}
 
 		private void SetProperty<T>(ref T field, T value, Action? action = null, [CallerMemberName] string propName = "")
 		{
@@ -144,8 +140,7 @@ namespace Spockify.Helpers
 			{
 				field = value;
 				action?.Invoke();
-				App.MainWindow?.DispatcherQueue.TryEnqueue(() =>
-				PropertyChanged?.Invoke(this, new(propName)));
+				EnqueuePropChanged(propName);
 			}
 		}
 

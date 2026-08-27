@@ -204,4 +204,37 @@
   <data name="TagsTooFew" xml:space="preserve">
     <value>You must have selected at least {0} tags.</value>
   </data>
+  <data name="EnvUpdate.Header" xml:space="preserve">
+    <value>Enviroment Update</value>
+  </data>
+  <data name="EnvUpdateLast" xml:space="preserve">
+    <value>Last Update: {0}</value>
+  </data>
+  <data name="EnvUpdateNext" xml:space="preserve">
+    <value>Next Update: {0}</value>
+  </data>
+  <data name="Daily" xml:space="preserve">
+    <value>Daily (default)</value>
+  </data>
+  <data name="Weekly" xml:space="preserve">
+    <value>Weekly</value>
+  </data>
+  <data name="Monthly" xml:space="preserve">
+    <value>Monthly</value>
+  </data>
+  <data name="Update.Content" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="UpdateManual.Header" xml:space="preserve">
+    <value>Manual updating</value>
+  </data>
+  <data name="UpdateManual.Description" xml:space="preserve">
+    <value>Performs an immediate environment update.</value>
+  </data>
+  <data name="UpdateAuto.Header" xml:space="preserve">
+    <value>Auto Update Environment</value>
+  </data>
+  <data name="UpdateAuto.Description" xml:space="preserve">
+    <value>Time interval between updates</value>
+  </data>
 </root>

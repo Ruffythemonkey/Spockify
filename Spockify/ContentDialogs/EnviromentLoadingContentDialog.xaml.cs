@@ -1,6 +1,7 @@
 using CommunityToolkit.WinUI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Spockify.Extensions;
 using Spockify.Services;
 using System;
 using System.Threading.Tasks;
@@ -17,67 +18,53 @@ namespace Spockify.ContentDialogs;
 public sealed partial class EnviromentLoadingContentDialog : Page, IDisposable
 {
 
-	public static ContentDialog EnviromentLoadingDialog = new EnviromentLoadingContentDialog().ContentDialog; 
 	public EnviromentLoadingContentDialog()
 	{
 		InitializeComponent();
 	}
 
-	public ContentDialog ContentDialog
+	private ContentDialog? _contentDialog = new()
 	{
-		get {
-			if (field == null)
-			{
-				field = new ContentDialog()
-				{
+		XamlRoot = App.MainWindow.Content.XamlRoot,
+		RequestedTheme = App.Settings.ElementTheme,
+		IsPrimaryButtonEnabled = false
+	};
 
-					XamlRoot = App.MainWindow.Content.XamlRoot,
-					RequestedTheme = App.Settings.ElementTheme,
-					Content = this,
-					IsPrimaryButtonEnabled = false,
-				};
-			}
-			field.Loaded += EnviromentLoadingContentDialog_Loaded;
-			return field;
-		}
-	}
+	private bool dispoable = true;
 
 	public void Dispose()
-	{	
-	}
-
-	~EnviromentLoadingContentDialog(){ }
-
-	private void EnviromentLoadingContentDialog_Loaded(object sender, RoutedEventArgs e)
 	{
-		ContentDialog.Loaded -= EnviromentLoadingContentDialog_Loaded;
-		_ = UpgradeEnviroment();
+		if (dispoable)
+		{
+			_contentDialog = null;
+		}
+
+		dispoable = false;
 	}
 
-	private async Task UpgradeEnviroment()
+	~EnviromentLoadingContentDialog() { }
+
+	public async Task<bool> UpgradeEnviroment()
 	{
 		try
 		{
+			_contentDialog!.Content = this;
+			_ = _contentDialog!.ShowAsync();
 			EnviromentsService service = App.GetService<EnviromentsService>();
-			await service.YtDlp();
+			await service.YtDlpForceUpdateAsync();
 			await service.UpgradeNodeJs();
-
-			ContentDialog.Hide();
-			
+			return true;
 		}
 		catch (Exception ex)
 		{
-			this.DispatcherQueue.TryEnqueue(() =>
-			{
-				UserMessage.Severity = InfoBarSeverity.Warning;
-				UserMessage.Message = ex.Message;
-			});
+			ex.UiErrorMessage();
+			return false;
 		}
 		finally
 		{
-			ContentDialog.PrimaryButtonText = "OK".GetLocalized();
-			ContentDialog.IsPrimaryButtonEnabled = true;
+			_contentDialog!.Hide();
 			ProgressRing.IsActive = false;
+			this.Dispose();
 		}
 	}
 }

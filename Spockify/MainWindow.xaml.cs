@@ -1,6 +1,7 @@
 using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Spockify.ViewModels;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -26,8 +27,12 @@ namespace Spockify
 
 			this.AppWindow.SetTaskbarIcon(hIcon);
 			this.AppWindow.SetIcon(hIcon);
-			
+			this.AppWindow.Closing += AppWindow_Closing;
 		}
 
+		private void AppWindow_Closing(AppWindow sender, AppWindowClosingEventArgs args)
+		{
+			App.GetService<PlayerControlViewModel>()._player._mediaPlayer.Stop();
+		}
 	}
 }

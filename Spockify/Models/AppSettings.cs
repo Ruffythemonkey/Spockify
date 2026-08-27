@@ -1,12 +1,15 @@
-﻿using Microsoft.UI.Windowing;
+﻿using CommunityToolkit.WinUI;
+using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.Globalization;
+using Spockify.Enums;
 using Spockify.Extensions;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Text.Json.Serialization;
 
 namespace Spockify.Models
 {
@@ -37,9 +40,24 @@ namespace Spockify.Models
 
 		public string SelectedLanguage { get; set => SetProperty(ref field, value, onChanged: SwitchLanguage); } = null!;
 
-		public TimeSpan CheckforUpdate { get; set => SetProperty(ref field, value,onChanged: this.Save); } = TimeSpan.FromDays(1);
+		public UpdateTime CheckforUpdate { get; set => SetProperty(ref field, value, onChanged: UpdateChanged); } 
+		= UpdateTime.Daily;
 
-		public DateTime LastUpdate { get; set => SetProperty(ref field, value, onChanged: this.Save); } = DateTime.MinValue;
+		public DateTime LastUpdate { get; set => SetProperty(ref field, value, onChanged: UpdateChanged); } 
+		= DateTime.MinValue;
+
+		[JsonIgnore]
+		public string UpdateString
+		{
+			get =>
+				  string
+				.Format("EnvUpdateLast"
+				.GetLocalized()!, LastUpdate.ToString("f"))
+				+ "\n"
+				+ string
+				.Format("EnvUpdateNext"
+				.GetLocalized()!, LastUpdate.Add(CheckforUpdate.GetTimeSpan()).ToString("f"));
+		}
 		#endregion
 
 		#region Const
@@ -56,6 +74,11 @@ namespace Spockify.Models
 		#endregion
 
 		#region Methodes
+		private void UpdateChanged()
+		{
+			PropertyChanged?.Invoke(this, new(nameof(UpdateString)));
+			this.Save();
+		}
 		private void SwitchLanguage()
 		{
 			if (SelectedLanguage is null || !_languages.Contains(SelectedLanguage))
