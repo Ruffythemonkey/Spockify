@@ -68,7 +68,7 @@
 				Style="{StaticResource TitleBarButton}">
 				<i:Interaction.Behaviors>
 					<escb:NonClientPassthroughBehavior />
-					<escb:CursorBehavior CursorShape="Hand"/>
+					<escb:CursorBehavior CursorShape="Hand" />
 				</i:Interaction.Behaviors>
 				<FontIcon
 					HorizontalAlignment="Center"
@@ -107,7 +107,7 @@
 				<FontIcon FontSize="22" Glyph="&#xE713;" />
 				<i:Interaction.Behaviors>
 					<escb:NonClientPassthroughBehavior />
-					<escb:CursorBehavior CursorShape="Hand"/>
+					<escb:CursorBehavior CursorShape="Hand" />
 				</i:Interaction.Behaviors>
 			</Button>
 

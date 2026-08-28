@@ -62,7 +62,6 @@ namespace Spockify.Services
 
 		public void SetInfoBar(InfoBar infoBar)
 		{
-			if (_infoB is null)
 				_infoB = infoBar;
 		}
 

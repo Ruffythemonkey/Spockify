@@ -45,6 +45,7 @@ namespace Spockify.Services
 			if (App.Settings.SelectedLanguage is string lng)
 			{
 				ApplicationLanguages.PrimaryLanguageOverride = lng;
+				App.ReloadResources();
 			}
 		}
 	}

@@ -57,5 +57,15 @@ namespace Spockify.Views
 		{
 			PulseAnimation.Begin();
         }
-    }
+
+		//private void Page_Unloaded(object sender, RoutedEventArgs e)
+		//{
+		//	if (App.MainWindow.Content != this)
+		//	{
+		//		navFrame = null;
+			
+			
+		//	}
+		//}
+	}
 }

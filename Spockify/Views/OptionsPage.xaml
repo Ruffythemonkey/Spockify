@@ -60,6 +60,10 @@
 						Text="{x:Bind ViewModel.Data.CookieBrowserProfile, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
 				</ctc:SettingsCard>
 
+				<ctc:SettingsCard x:Uid="Language" HeaderIcon="{ui:FontIcon Glyph=&#xF2B7;}">
+					<ComboBox ItemsSource="{x:Bind ViewModel.Data._languages}" SelectedItem="{x:Bind ViewModel.Data.SelectedLanguage, Mode=TwoWay}" />
+				</ctc:SettingsCard>
+
 				<ctc:SettingsExpander
 					x:Name="UpdateCard"
 					x:Uid="EnvUpdate"
@@ -81,8 +85,6 @@
 					</ctc:SettingsExpander.Items>
 
 				</ctc:SettingsExpander>
-
-
 
 				<ctc:SettingsExpander x:Uid="Tags" HeaderIcon="{ui:FontIcon Glyph=&#xE8EC;}">
 					<ctc:SettingsExpander.Items>

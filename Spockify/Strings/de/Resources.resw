@@ -237,4 +237,7 @@
   <data name="UpdateAuto.Description" xml:space="preserve">
     <value>Zeitspanne zwischen den Updates</value>
   </data>
+  <data name="Language.Header" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
 </root>

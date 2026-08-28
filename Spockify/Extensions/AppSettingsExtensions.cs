@@ -7,6 +7,8 @@ namespace Spockify.Extensions
 	{
 		private static AppSettings? _instance = null!;
 
+		public static bool IsAppSettingsLoaded => _instance != null;
+
 		public static AppSettings GetSettings { get => Load(); }
 
 		/// <summary>

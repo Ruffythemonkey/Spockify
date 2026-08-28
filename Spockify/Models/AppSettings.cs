@@ -1,9 +1,11 @@
 ﻿using CommunityToolkit.WinUI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.Globalization;
 using Spockify.Enums;
 using Spockify.Extensions;
+using Spockify.Views;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -38,7 +40,7 @@ namespace Spockify.Models
 
 		public bool DanceMode { get; set => SetProperty(ref field, value, onChanged: this.Save); } = false;
 
-		public string SelectedLanguage { get; set => SetProperty(ref field, value, onChanged: SwitchLanguage); } = null!;
+		public string SelectedLanguage { get; set => SetProperty(ref field, value, onChanged: SwitchLanguage); } = ApplicationLanguages.Languages.FirstOrDefault()!;
 
 		public UpdateTime CheckforUpdate { get; set => SetProperty(ref field, value, onChanged: UpdateChanged); } 
 		= UpdateTime.Daily;
@@ -90,7 +92,24 @@ namespace Spockify.Models
 				};
 			}
 			this.Save();
+			if (AppSettingsExtensions.IsAppSettingsLoaded)
+			{
+				SwitchLanguageInternal();
+			}
 		}
+
+		public void SwitchLanguageInternal()
+		{
+			ApplicationLanguages.PrimaryLanguageOverride = SelectedLanguage;
+			App.ReloadResources();
+			ShellPage page = new();
+			
+			App.MainWindow.Content = null;
+			App.MainWindow.Content = page;
+			ChangeTheme();
+			App.NavigationService.Navigate<OptionsPage>();
+		}
+
 		public void ChangeTheme()
 		{
 			if (App.MainWindow?.Content is FrameworkElement element)

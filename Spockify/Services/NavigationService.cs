@@ -36,8 +36,13 @@ namespace Spockify.Services
 
 		public void SetMainFrame(Frame frame)
 		{
-			_frame ??= frame;
-			_frame.Navigated += (s, e) => OnNavigated?.Invoke(s, e);
+			if (_frame != null)
+			{
+				_frame.Navigated -= (s, e) => OnNavigated?.Invoke(s, e);
+				_frame.Content = null;
+			}
+			_frame = frame;
+			_frame?.Navigated += (s, e) => OnNavigated?.Invoke(s, e);
 		}
 
 		public void GoBack()

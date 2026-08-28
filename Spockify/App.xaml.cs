@@ -10,11 +10,13 @@ using Spockify.Interfaces;
 using Spockify.Models;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
+using Spockify.Templates;
 using Spockify.ViewModels;
 using Spockify.Views;
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Net.Http;
 using System.Reflection;
 
@@ -28,6 +30,22 @@ namespace Spockify
 	/// </summary>
 	public partial class App : Application
 	{
+
+		public static void ReloadResources()
+		{
+			var mergedDictionaries = Application.Current.Resources.MergedDictionaries;
+
+			var toRemove = mergedDictionaries
+				.OfType<SongListTemplates>()
+				.ToList();
+
+			foreach (var dict in toRemove)
+			{
+				mergedDictionaries.Remove(dict);
+			}
+
+			mergedDictionaries.Add(new SongListTemplates());
+		}
 
 		public static readonly Guid _hpId = new("34a040ab-be52-48e8-a9ad-aad422ca6cff");
 
