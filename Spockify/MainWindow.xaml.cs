@@ -13,6 +13,8 @@ namespace Spockify
 	/// </summary>
 	public sealed partial class MainWindow : Window
 	{
+
+		public bool IsClosing;
 		public MainWindow()
 		{
 			InitializeComponent();
@@ -32,6 +34,7 @@ namespace Spockify
 
 		private void AppWindow_Closing(AppWindow sender, AppWindowClosingEventArgs args)
 		{
+			IsClosing = true;
 			App.GetService<PlayerControlViewModel>()._player._mediaPlayer.Stop();
 		}
 	}
