@@ -16,7 +16,10 @@ namespace Spockify.Helpers
 
 		public readonly MediaPlayer _mediaPlayer;
 
+		private bool _isUpdatingVolumeFromPlayer;
+
 		private Stream? _streamCache;
+
 		private StreamMediaInput? _streamMedia;
 
 		public event PropertyChangedEventHandler? PropertyChanged;
@@ -34,7 +37,17 @@ namespace Spockify.Helpers
 
 		public VLCState State { get => _mediaPlayer.Media?.State ?? VLCState.NothingSpecial; }
 
-		public int Volume { get; set => SetProperty(ref field, value, () => _mediaPlayer?.Volume = value); }
+		public int Volume
+		{
+			get;
+			set => SetProperty(ref field, value, () =>
+			{
+				if (!_isUpdatingVolumeFromPlayer)
+				{
+					_mediaPlayer?.Volume = value;
+				}
+			});
+		}
 
 		public AppPlayer()
 		{
@@ -50,7 +63,16 @@ namespace Spockify.Helpers
 		private void _mediaPlayer_VolumeChanged(object? sender, MediaPlayerVolumeChangedEventArgs e)
 		{
 			if (e.Volume == -1) return;
-			Volume = Convert.ToInt32(e.Volume * 100);
+
+			_isUpdatingVolumeFromPlayer = true;
+			try
+			{
+				Volume = Convert.ToInt32(e.Volume * 100);
+			}
+			finally
+			{
+				_isUpdatingVolumeFromPlayer = false;
+			}
 		}
 
 		private void _mediaPlayer_PositionChanged(object? sender, MediaPlayerPositionChangedEventArgs e)
