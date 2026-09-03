@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.CompilerServices;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Spockify.Helpers
@@ -49,6 +50,10 @@ namespace Spockify.Helpers
 			});
 		}
 
+		private bool _volumePanding;
+
+		public int SourceVolume;
+
 		public AppPlayer()
 		{
 			_libvlc = new();
@@ -58,21 +63,31 @@ namespace Spockify.Helpers
 			_mediaPlayer.LengthChanged += _mediaPlayer_LengthChanged;
 			_mediaPlayer.PositionChanged += _mediaPlayer_PositionChanged;
 			_mediaPlayer.VolumeChanged += _mediaPlayer_VolumeChanged;
+			_mediaPlayer.MediaChanged += _mediaPlayer_MediaChanged;
+		}
+
+
+		private void _mediaPlayer_MediaChanged(object? sender, MediaPlayerMediaChangedEventArgs e)
+		{
+			e.Media.StateChanged += Media_StateChanged;
 		}
 
 		private void _mediaPlayer_VolumeChanged(object? sender, MediaPlayerVolumeChangedEventArgs e)
 		{
-			if (e.Volume == -1) return;
+			if (e.Volume == -1 || _volumePanding) return;
 
-			_isUpdatingVolumeFromPlayer = true;
-			try
+			ThreadPool.QueueUserWorkItem(_ =>
 			{
-				Volume = Convert.ToInt32(e.Volume * 100);
-			}
-			finally
-			{
-				_isUpdatingVolumeFromPlayer = false;
-			}
+				_isUpdatingVolumeFromPlayer = true;
+				try
+				{
+					Volume = Convert.ToInt32(e.Volume * 100);
+				}
+				finally
+				{
+					_isUpdatingVolumeFromPlayer = false;
+				}
+			});
 		}
 
 		private void _mediaPlayer_PositionChanged(object? sender, MediaPlayerPositionChangedEventArgs e)
@@ -103,28 +118,34 @@ namespace Spockify.Helpers
 				_mediaPlayer.Play();
 		}
 
-		public async Task SetSourceStream(Stream stream, bool autoPlayMedia = true)
+		public async Task ReleaseResources()
 		{
-			var oldmedia = _mediaPlayer.Media;
-			oldmedia?.StateChanged -= Media_StateChanged;
+			var media = _mediaPlayer.Media;
+			if (media != null)
+				media.StateChanged -= Media_StateChanged;
 
-			_streamCache?.Dispose();
-			_streamCache = stream;
+			await Task.Run(() => _mediaPlayer.Stop());
+			EnqueuePropChanged(nameof(State));
+			//_mediaPlayer.TimeChanged += _mediaPlayer_TimeChanged;
+
+			_mediaPlayer.Media = null;
+
+
 			_streamMedia?.Dispose();
+			_streamCache?.Dispose();
+			_streamMedia = null;
+			_streamCache = null;
+
+			media?.Dispose();
+		}
+
+		public async Task SetSourceStream(Stream stream)
+		{
+			_streamCache = stream;
 			_streamMedia = new StreamMediaInput(_streamCache);
 
 			Media media = new(_libvlc, _streamMedia, ":no-video");
-			media.StateChanged += Media_StateChanged;
-
-			_mediaPlayer.Media = null;
-			Duration = TimeSpan.Zero;
-
-			oldmedia?.Dispose();
-
-			_mediaPlayer.Media = media;
-
-			if (autoPlayMedia)
-				_mediaPlayer.Play();
+			_mediaPlayer.Play(media);
 		}
 
 		private VLCState currentState = VLCState.NothingSpecial;
@@ -138,7 +159,19 @@ namespace Spockify.Helpers
 			{
 				Duration = TimeSpan.Zero;
 				EnqueuePropChanged(nameof(Postion));
+				_volumePanding = true;
 			}
+
+			if (e.State == VLCState.Playing && _volumePanding)
+			{
+				ThreadPool.QueueUserWorkItem(async _ =>
+				{
+					await Task.Delay(200);
+					_mediaPlayer.Volume = Volume;
+					_volumePanding = false;
+				});
+			}
+
 			EnqueuePropChanged(nameof(State));
 			EnqueuePropChanged(nameof(IsPlaying));
 		}

@@ -36,8 +36,8 @@ namespace Spockify.ViewModels
 			if (e.PropertyName == nameof(AppPlayer.State))
 			{
 				SongListManager.SelectedEntity?.MediaButtonState = PlayerStatusWrapper(_player.State);
-				SongListManager.Playlist?.IsPlaying = 
-				_player.State == VLCState.Playing 
+				SongListManager.Playlist?.IsPlaying =
+				_player.State == VLCState.Playing
 				|| _player.State == VLCState.Opening
 				|| _player.State == VLCState.Stopped
 				? true : false;
@@ -81,11 +81,14 @@ namespace Spockify.ViewModels
 		{
 			return state switch
 			{
-				VLCState.Buffering => MediaButtonState.Buffering,
 				VLCState.Playing => MediaButtonState.Playing,
+				VLCState.Buffering => MediaButtonState.Buffering,
 				VLCState.Opening => MediaButtonState.Buffering,
+				VLCState.Stopped => MediaButtonState.Buffering,
+				VLCState.NothingSpecial => MediaButtonState.Buffering,
 				VLCState.Paused => MediaButtonState.Idle,
 				VLCState.Ended => MediaButtonState.Idle,
+				VLCState.Error => MediaButtonState.Idle,
 				_ => MediaButtonState.Idle
 			};
 		}
@@ -119,8 +122,9 @@ namespace Spockify.ViewModels
 
 			try
 			{
-				
-				_player._mediaPlayer.Stop();
+
+				await _player.ReleaseResources();
+				//_player._mediaPlayer.Stop();
 				_player.PropertyChanged -= PlayerStatusChanged;
 
 				var stream = await songCaching.GetCache(SongListManager.SelectedEntity.VideoId, _cts.Token);

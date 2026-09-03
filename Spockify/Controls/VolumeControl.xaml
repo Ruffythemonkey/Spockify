@@ -54,6 +54,7 @@
 			</AppBarButton>
 		</CommandBar>
 
+		<!--#region JumpList-->
 		<TeachingTip
 			x:Name="PreviewTechingTip"
 			MaxHeight="500"
@@ -66,6 +67,7 @@
 				ItemTemplate="{StaticResource JumpListTemplate}"
 				ItemsSource="{x:Bind ViewModel.SongListManager.JumpList, Mode=OneWay}" />
 		</TeachingTip>
+		<!--#endregion-->
 
 		<!--#region VolumeCtrl-->
 		<Grid Grid.Row="1">
