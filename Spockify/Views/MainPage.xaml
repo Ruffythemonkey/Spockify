@@ -4,8 +4,8 @@
 	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-	xmlns:i="using:Microsoft.Xaml.Interactivity"
 	xmlns:escb="using:escsoft.Behaviors"
+	xmlns:i="using:Microsoft.Xaml.Interactivity"
 	xmlns:local="using:Spockify.Views"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	xmlns:template="using:Spockify.Templates"
@@ -79,15 +79,15 @@
 						Opacity="0"
 						Style="{StaticResource ButtonRevealStyle}">
 						<i:Interaction.Behaviors>
-							<escb:CursorBehavior CursorShape="Hand"/>
+							<escb:CursorBehavior CursorShape="Hand" />
 						</i:Interaction.Behaviors>
 						<con:MediaButton
 							VerticalAlignment="Center"
 							Foreground="White"
 							IsHitTestVisible="False"
-							ParentFocus="True"
-							SongSource="{x:Bind}"
-							State="{x:Bind MediaButtonState, Mode=OneWay}" />
+							ShowNumbers="False"
+							SongEntityState="{x:Bind State, Mode=OneWay}"
+							SongSource="{x:Bind}" />
 						<Button.Resources>
 							<SolidColorBrush
 								x:Key="ButtonRevealBackground"

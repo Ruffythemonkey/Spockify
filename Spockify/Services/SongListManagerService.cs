@@ -1,4 +1,5 @@
 ﻿using Microsoft.UI.Dispatching;
+using Spockify.Enums;
 using Spockify.Extensions;
 using Spockify.Helpers;
 using Spockify.Interfaces;
@@ -78,7 +79,7 @@ namespace Spockify.Services
 			_dispatcher
 					.TryEnqueue(() =>
 					{
-						SelectedEntity?.MediaButtonState = Controls.MediaButton.MediaButtonState.Buffering;
+						SelectedEntity?.State = SongEntityState.Buffering;
 						JumplistChanged();
 					});
 
@@ -87,7 +88,7 @@ namespace Spockify.Services
 
 		private void OldEntityChanged()
 			=> _dispatcher
-			.TryEnqueue(() => OldSongEntity?.MediaButtonState = Controls.MediaButton.MediaButtonState.Idle);
+			.TryEnqueue(() => OldSongEntity?.State = SongEntityState.Idle);
 
 		private void SelectedEntityChangeing()
 			=> OldSongEntity = SelectedEntity;

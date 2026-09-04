@@ -1,4 +1,5 @@
 ﻿using Spockify.Controls.MediaButton;
+using Spockify.Enums;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Spockify.Models.DBEntity
@@ -16,6 +17,6 @@ namespace Spockify.Models.DBEntity
 		/// Media Status Projection on Item
 		/// </summary>
 		[NotMapped]
-		public MediaButtonState MediaButtonState { get; set => SetProperty(ref field, value); }
+		public SongEntityState State { get; set => SetProperty(ref field, value); }
 	}
 }

@@ -56,7 +56,7 @@
 		<Grid>
 			<FontIcon
 				x:Name="GlyphMediaStatus"
-				Glyph="{x:Bind SongSource.MediaButtonState, Converter={StaticResource GlyphCalc}, Mode=OneWay}"
+				Glyph="{x:Bind SongSource.State, Converter={StaticResource GlyphCalc}, Mode=OneWay}"
 				Visibility="{x:Bind State, Mode=OneWay, Converter={StaticResource StateConverter}, ConverterParameter=Focused}" />
 			<TextBlock
 				x:Name="TextIndex"

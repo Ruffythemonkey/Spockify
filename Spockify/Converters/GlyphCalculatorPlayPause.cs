@@ -1,5 +1,5 @@
 ﻿using Microsoft.UI.Xaml.Data;
-using Spockify.Controls.MediaButton;
+using Spockify.Enums;
 using System;
 
 namespace Spockify.Converters
@@ -13,11 +13,11 @@ namespace Spockify.Converters
 				return "\uE768";
 			}
 
-			if (value is MediaButtonState state)
+			if (value is SongEntityState state)
 			{
-				return state == MediaButtonState.Playing ? "\uE769" : "\uE768";
+				return state == SongEntityState.Playing ? "\uE769" : "\uE768";
 			}
-			throw new InvalidCastException($"value type: {value.GetType().Name} cannot cast to MediaButtonState");
+			throw new InvalidCastException($"value type: {value.GetType().Name} cannot cast to SongEntityState");
 		}
 
 		public object ConvertBack(object value, Type targetType, object parameter, string language)

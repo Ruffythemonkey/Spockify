@@ -4,7 +4,6 @@ using CommunityToolkit.WinUI;
 using LibVLCSharp.Shared;
 using LibVLCSharp.Shared.Structures;
 using SkiaSharp;
-using Spockify.Controls.MediaButton;
 using Spockify.Enums;
 using Spockify.Extensions;
 using Spockify.Helpers;
@@ -35,7 +34,7 @@ namespace Spockify.ViewModels
 		{
 			if (e.PropertyName == nameof(AppPlayer.State))
 			{
-				SongListManager.SelectedEntity?.MediaButtonState = PlayerStatusWrapper(_player.State);
+				SongListManager.SelectedEntity?.State = PlayerStatusWrapper(_player.State);
 				SongListManager.Playlist?.IsPlaying =
 				_player.State == VLCState.Playing
 				|| _player.State == VLCState.Opening
@@ -77,19 +76,19 @@ namespace Spockify.ViewModels
 
 		}
 
-		private MediaButtonState PlayerStatusWrapper(VLCState state)
+		private SongEntityState PlayerStatusWrapper(VLCState state)
 		{
 			return state switch
 			{
-				VLCState.Playing => MediaButtonState.Playing,
-				VLCState.Buffering => MediaButtonState.Buffering,
-				VLCState.Opening => MediaButtonState.Buffering,
-				VLCState.Stopped => MediaButtonState.Buffering,
-				VLCState.NothingSpecial => MediaButtonState.Buffering,
-				VLCState.Paused => MediaButtonState.Idle,
-				VLCState.Ended => MediaButtonState.Idle,
-				VLCState.Error => MediaButtonState.Idle,
-				_ => MediaButtonState.Idle
+				VLCState.Playing => SongEntityState.Playing,
+				VLCState.Buffering => SongEntityState.Buffering,
+				VLCState.Opening => SongEntityState.Buffering,
+				VLCState.Stopped => SongEntityState.Buffering,
+				VLCState.NothingSpecial => SongEntityState.Buffering,
+				VLCState.Paused => SongEntityState.Idle,
+				VLCState.Ended => SongEntityState.Idle,
+				VLCState.Error => SongEntityState.Idle,
+				_ => SongEntityState.Idle
 			};
 		}
 
@@ -144,7 +143,7 @@ namespace Spockify.ViewModels
 			{
 				ex.UiErrorMessage();
 				_dispatcher.TryEnqueue(() =>
-				SongListManager.SelectedEntity.MediaButtonState = MediaButtonState.Idle);
+				SongListManager.SelectedEntity.State = SongEntityState.Idle);
 			}
 		}
 

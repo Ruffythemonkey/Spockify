@@ -56,7 +56,7 @@
 			</AppBarButton>
 			<AppBarButton Command="{x:Bind ViewModel.PlayPauseCommand}">
 				<AppBarButton.Icon>
-					<FontIcon Glyph="{x:Bind ViewModel.SongListManager.SelectedEntity.MediaButtonState, Converter={StaticResource GlyphCalc}, Mode=OneWay, FallbackValue=&#xE768;}" />
+					<FontIcon Glyph="{x:Bind ViewModel.SongListManager.SelectedEntity.State, Converter={StaticResource GlyphCalc}, Mode=OneWay, FallbackValue=&#xE768;}" />
 				</AppBarButton.Icon>
 				<i:Interaction.Behaviors>
 					<esc:CursorBehavior CursorShape="Hand" />

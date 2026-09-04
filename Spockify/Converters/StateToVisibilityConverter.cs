@@ -1,6 +1,6 @@
 ﻿using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Data;
-using Spockify.Controls.MediaButton;
+using Spockify.Enums;
 using System;
 using System.Collections.Generic;
 using System.Text;
