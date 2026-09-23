@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Spockify.Extensions;
-using Spockify.Helpers;
 using Spockify.Models.DBEntity;
 using System;
 using System.Collections.Generic;
@@ -42,7 +41,7 @@ namespace Spockify.Services
 		public async Task<HashSet<string>> AllSongEntitiesVIdAsync()
 		{
 			using var db = await dbFactory.CreateDbContextAsync();
-			return await db.SongEntities.Select(x=> x.VideoId).ToHashSetAsync();
+			return await db.SongEntities.Select(x => x.VideoId).ToHashSetAsync();
 		}
 
 	}

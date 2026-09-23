@@ -1,8 +1,6 @@
 ﻿using LibVLCSharp.Shared;
-using Spockify.Extensions;
 using System;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Threading;

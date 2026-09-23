@@ -1,17 +1,16 @@
-using System;
-using System.IO;
+using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.WinUI;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
-using System.ComponentModel;
 using Microsoft.Windows.Storage.Pickers;
-using CommunityToolkit.WinUI;
-using System.Linq;
-using Spockify.Services;
-using System.Collections.Generic;
-using Microsoft.EntityFrameworkCore;
 using Spockify.Models.DBEntity;
-using CommunityToolkit.Mvvm.Input;
+using Spockify.Services;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
 using System.Threading.Tasks;
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.

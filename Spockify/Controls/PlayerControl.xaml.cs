@@ -89,8 +89,8 @@ namespace Spockify.Controls
 
 		private void TrackSlider_PointerExited(object sender, PointerRoutedEventArgs e)
 		{
-			if(!_isSeeking)
-			Animations.Animations.OpacityFade(0, TrackThumb);
+			if (!_isSeeking)
+				Animations.Animations.OpacityFade(0, TrackThumb);
 		}
 	}
 }

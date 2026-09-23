@@ -38,7 +38,7 @@ namespace Spockify.Views
 			Animations.Animations.OpacityFade(0, x, TimeSpan.FromMilliseconds(200));
 		}
 
-		private  void PlayGrid_Click(object sender, RoutedEventArgs e)
+		private void PlayGrid_Click(object sender, RoutedEventArgs e)
 		{
 			if (sender is Button button && button.DataContext is SongEntity entity)
 			{

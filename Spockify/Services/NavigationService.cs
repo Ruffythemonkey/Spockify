@@ -5,7 +5,6 @@ using Spockify.Extensions;
 using Spockify.Views;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace Spockify.Services
 {

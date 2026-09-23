@@ -1,13 +1,13 @@
 ﻿using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Spockify.Extensions;
 using Spockify.Interfaces;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
 using Spockify.Views;
 using System;
-using System.Threading.Tasks;
-using Spockify.Extensions;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace Spockify.Templates
 {
@@ -107,7 +107,7 @@ namespace Spockify.Templates
 				App.GetService<SongListManagerService>().MediaButtonExchange(entity);
 			}
 		}
-    }
+	}
 
 	public class SongListDataTemplateSelcetor : DataTemplateSelector
 	{

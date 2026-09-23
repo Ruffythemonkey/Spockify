@@ -1,8 +1,6 @@
 ﻿using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Spockify.Services
 {
@@ -55,14 +53,14 @@ namespace Spockify.Services
 		}
 
 		public void Close() => _infoB?.IsOpen = false;
-		
+
 		public void Open() => _infoB?.IsOpen = true;
 
 		public InfoBar GetInfoBar() => _infoB!;
 
 		public void SetInfoBar(InfoBar infoBar)
 		{
-				_infoB = infoBar;
+			_infoB = infoBar;
 		}
 
 	}

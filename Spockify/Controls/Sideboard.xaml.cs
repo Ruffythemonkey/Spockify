@@ -1,7 +1,9 @@
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.WinUI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Spockify.ContentDialogs;
+using Spockify.Extensions;
 using Spockify.Helpers;
 using Spockify.Interfaces;
 using Spockify.Models.DBEntity;
@@ -12,8 +14,6 @@ using System.Collections.ObjectModel;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.DataTransfer;
-using Spockify.Extensions;
-using CommunityToolkit.WinUI;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.

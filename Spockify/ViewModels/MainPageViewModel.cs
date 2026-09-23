@@ -1,11 +1,9 @@
-﻿using escsoft.YoutubeMusic.Data;
-using Spockify.Extensions;
+﻿using Spockify.Extensions;
 using Spockify.Helpers;
 using Spockify.Interfaces;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
 using System;
-using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace Spockify.ViewModels

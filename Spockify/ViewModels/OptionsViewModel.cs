@@ -1,14 +1,11 @@
-﻿using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Media.Imaging;
+﻿using Microsoft.UI.Xaml.Media.Imaging;
 using Spockify.Extensions;
-using Spockify.Models;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
 using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
-using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -47,7 +44,8 @@ namespace Spockify.ViewModels
 			catch (Exception ex)
 			{
 				ex.UiErrorMessage();
-			}finally{ _diskSlim.Release(); }
+			}
+			finally { _diskSlim.Release(); }
 		}
 
 		private async Task GetAnalyticsAsync()
@@ -55,7 +53,7 @@ namespace Spockify.ViewModels
 			try
 			{
 				var data = await App.Analytics.GetAnalyticsAsync();
-				_dispatcher.TryEnqueue(() => 
+				_dispatcher.TryEnqueue(() =>
 				{
 					AnalitycsCount = data.Sum(x => x.Count);
 					Analytics.ClearAndAddRange(data);

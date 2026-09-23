@@ -12,7 +12,7 @@ namespace Spockify.Helpers
 		{
 			App.GetService<SongListManagerService>().ExchangeView();
 		}
-		
+
 		public void AddRange(IEnumerable<SongEntity> datas)
 		{
 			foreach (var item in datas)

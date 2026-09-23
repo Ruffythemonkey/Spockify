@@ -1,18 +1,15 @@
-using System;
-using System.IO;
+using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.WinUI;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
-using System.ComponentModel;
 using Microsoft.Windows.Storage.Pickers;
-using CommunityToolkit.WinUI;
-using System.Linq;
-using Spockify.Services;
-using System.Collections.Generic;
-using Microsoft.EntityFrameworkCore;
-using Windows.Graphics.Printing.PrintSupport;
 using Spockify.Models.DBEntity;
-using CommunityToolkit.Mvvm.Input;
+using Spockify.Services;
+using System;
+using System.ComponentModel;
+using System.Linq;
 using System.Threading.Tasks;
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -33,10 +30,10 @@ public sealed partial class EditPlaylistContentControl : Page, INotifyPropertyCh
 	private async Task PlaylistNameDuplicatesCorrection()
 	{
 		var names = await App.GetService<IDbContextFactory<SpockifyDbContext>>().CreateDbContext()
-		.Playlists.Select(x=> new {x.Id,x.Name}).ToHashSetAsync();
+		.Playlists.Select(x => new { x.Id, x.Name }).ToHashSetAsync();
 
 
-		if (names.Any(x=> (x.Name == _playlist.Name && x.Id != _playlist.Id)))
+		if (names.Any(x => (x.Name == _playlist.Name && x.Id != _playlist.Id)))
 		{
 			var x = 1;
 			while (names.Any(x => x.Name == $"{_playlist.Name}_{x}"))
@@ -64,7 +61,7 @@ public sealed partial class EditPlaylistContentControl : Page, INotifyPropertyCh
 		var service = App.GetService<PlaylistService>();
 		await PlaylistNameDuplicatesCorrection();
 		await service.UpdatePlaylistAsync(_playlist);
-		App.MainWindow.DispatcherQueue.TryEnqueue(() => 
+		App.MainWindow.DispatcherQueue.TryEnqueue(() =>
 		{
 			_binPlaylist.Name = _playlist.Name;
 			_binPlaylist.Description = _playlist.Description;

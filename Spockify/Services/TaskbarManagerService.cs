@@ -13,11 +13,11 @@ namespace Spockify.Services
 		private readonly PlayerControlViewModel player;
 		private TaskbarManager _taskbarManager = null!;
 
-	
+
 
 		public TaskbarManagerService(PlayerControlViewModel player)
 		{
-			
+
 			this.player = player;
 			player._player.PropertyChanged += _player_PropertyChanged;
 			CreateIconDict();

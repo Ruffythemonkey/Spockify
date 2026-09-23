@@ -1,7 +1,6 @@
 ﻿using CommunityToolkit.WinUI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.Globalization;
 using Spockify.Enums;
 using Spockify.Extensions;
@@ -42,10 +41,10 @@ namespace Spockify.Models
 
 		public string SelectedLanguage { get; set => SetProperty(ref field, value, onChanged: SwitchLanguage); } = ApplicationLanguages.Languages.FirstOrDefault()!;
 
-		public UpdateTime CheckforUpdate { get; set => SetProperty(ref field, value, onChanged: UpdateChanged); } 
+		public UpdateTime CheckforUpdate { get; set => SetProperty(ref field, value, onChanged: UpdateChanged); }
 		= UpdateTime.Daily;
 
-		public DateTime LastUpdate { get; set => SetProperty(ref field, value, onChanged: UpdateChanged); } 
+		public DateTime LastUpdate { get; set => SetProperty(ref field, value, onChanged: UpdateChanged); }
 		= DateTime.MinValue;
 
 		[JsonIgnore]
@@ -103,7 +102,7 @@ namespace Spockify.Models
 			ApplicationLanguages.PrimaryLanguageOverride = SelectedLanguage;
 			App.ReloadResources();
 			ShellPage page = new();
-			
+
 			App.MainWindow.Content = null;
 			App.MainWindow.Content = page;
 			ChangeTheme();

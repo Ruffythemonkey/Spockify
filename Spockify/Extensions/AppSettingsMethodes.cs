@@ -1,9 +1,9 @@
-﻿using Spockify.Models;
+﻿using Spockify.Enums;
+using Spockify.Models;
 using Spockify.Services;
 using System;
-using System.Threading.Tasks;
-using Spockify.Enums;
 using System.IO;
+using System.Threading.Tasks;
 
 namespace Spockify.Extensions
 {
@@ -20,7 +20,7 @@ namespace Spockify.Extensions
 			public async Task UpdateCheck(bool forceCheck = false)
 			{
 				await ActivationService.isReady.Task;
-				
+
 				if (_settings.LastUpdate == DateTime.MinValue
 					|| DateTime.Now >= _settings.LastUpdate.Add(_settings.CheckforUpdate.GetTimeSpan())
 					|| !File.Exists(LocalDataAppPath.LocalDataFile("yt-dlp.exe"))

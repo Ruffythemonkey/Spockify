@@ -1,5 +1,4 @@
-﻿using Microsoft.UI.Xaml;
-using Spockify.Interfaces;
+﻿using Spockify.Interfaces;
 using Spockify.ViewModels;
 using System;
 using System.ComponentModel;

@@ -3,22 +3,16 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
-using Microsoft.Windows.Globalization;
 using Spockify.Extensions;
 using Spockify.Helpers;
-using Spockify.Interfaces;
 using Spockify.Models;
-using Spockify.Models.DBEntity;
 using Spockify.Services;
 using Spockify.Templates;
 using Spockify.ViewModels;
 using Spockify.Views;
 using System;
-using System.Diagnostics;
-using System.IO;
 using System.Linq;
 using System.Net.Http;
-using System.Reflection;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.

@@ -1,13 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Microsoft.UI.Xaml;
-using Spockify.ContentDialogs;
-using Spockify.Interfaces;
-using Spockify.Models;
 using Spockify.Services;
 using Spockify.Views;
-using System;
-using System.Threading.Tasks;
 
 namespace Spockify.ViewModels
 {

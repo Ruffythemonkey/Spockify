@@ -1,6 +1,4 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
-using Spockify.Enums;
-using Spockify.Extensions;
 using Spockify.Helpers;
 using Spockify.Interfaces;
 using Spockify.Models.DBEntity;
@@ -22,7 +20,7 @@ namespace Spockify.ViewModels
 
 		public override void OnNavigatedTo(object? parameter)
 		{
-				_ = FetchFullPlaylist((parameter as Playlist)!);
+			_ = FetchFullPlaylist((parameter as Playlist)!);
 		}
 
 		public async Task FetchFullPlaylist(Playlist value)

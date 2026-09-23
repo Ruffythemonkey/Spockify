@@ -1,6 +1,5 @@
 ﻿using Spockify.Helpers;
 using Spockify.Models.DBEntity;
-using System.Collections.Generic;
 
 namespace Spockify.Interfaces
 {

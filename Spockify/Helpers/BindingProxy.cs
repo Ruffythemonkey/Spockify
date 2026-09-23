@@ -1,8 +1,5 @@
 ﻿using Microsoft.UI.Xaml;
 using Spockify.Models.DBEntity;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Spockify.Helpers
 {

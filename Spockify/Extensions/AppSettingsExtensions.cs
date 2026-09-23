@@ -1,5 +1,5 @@
-﻿using System.IO;
-using Spockify.Models;
+﻿using Spockify.Models;
+using System.IO;
 
 namespace Spockify.Extensions
 {
@@ -17,7 +17,7 @@ namespace Spockify.Extensions
 		/// <param name="settings"></param>
 		public static void Save(this AppSettings settings)
 		{
-			if(_instance is not null)
+			if (_instance is not null)
 				LocalDataAppPath.Save<AppSettings>(settings);
 		}
 

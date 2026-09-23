@@ -29,10 +29,10 @@ namespace Spockify.Views
 
 		private void ListView_ItemClick(object sender, ItemClickEventArgs e)
 		{
-			
+
 			if (e.ClickedItem is Enums.Sortings se)
 			{
-	
+
 				Playlist pll = ViewModel.SelectedPlaylist;
 
 				//TODO: hier muss noch mal drüber gefahren werden
@@ -45,7 +45,7 @@ namespace Spockify.Views
 				//set data for Database
 				pll.SortDirection = sd;
 				pll.Sorting = se;
-				
+
 			}
 		}
 
@@ -55,7 +55,7 @@ namespace Spockify.Views
 			if (args.DropResult == Windows.ApplicationModel.DataTransfer.DataPackageOperation.Move)
 			{
 				ViewModel.SongEntities.SetOnReorderItems(ViewModel.SelectedPlaylist.SortDirection);
-				
+
 				//Reorder Cannont dected by 
 				ViewModel.SongListManager.ExchangeView();
 				_ = ViewModel.SongEntityService.UpdateSortOrder(ViewModel.SongEntities);

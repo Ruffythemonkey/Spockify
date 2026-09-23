@@ -1,7 +1,6 @@
 ﻿using escsoft.YoutubeMusic.Data;
 using Microsoft.EntityFrameworkCore;
 using Spockify.Extensions;
-using Spockify.Models;
 using Spockify.Models.DBEntity;
 using System;
 using System.Collections.Generic;

@@ -84,7 +84,7 @@ namespace Spockify.Controls
 		{
 			if (ViewModel.SongListManager.SelectedEntity is SongEntity)
 			{
-				PreviewTechingTip.IsOpen = true; 
+				PreviewTechingTip.IsOpen = true;
 			}
 		}
 	}

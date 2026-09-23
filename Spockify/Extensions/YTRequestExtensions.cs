@@ -13,14 +13,14 @@ namespace Spockify.Extensions
 		/// <returns></returns>
 		public static SongEntity SongEntity(this YTMusicRequest yTMusic)
 			=> new(yTMusic);
-		
+
 		/// <summary>
 		/// Create new SongEntity and Set ItemIndex
 		/// </summary>
 		/// <param name="yTMusic"></param>
 		/// <returns></returns>
-		public static SongEntity SongEntity(this YTMusicRequest yTMusic,int ItemIndex)
-			=> new(yTMusic){ ItemIndex = ItemIndex};
+		public static SongEntity SongEntity(this YTMusicRequest yTMusic, int ItemIndex)
+			=> new(yTMusic) { ItemIndex = ItemIndex };
 
 	}
 }

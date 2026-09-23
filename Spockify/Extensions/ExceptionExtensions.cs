@@ -8,7 +8,7 @@ namespace Spockify.Extensions
 		public static void UiErrorMessage(this Exception ex)
 		{
 			App.MainWindow.DispatcherQueue
-			.TryEnqueue(() 
+			.TryEnqueue(()
 			=> App.AppInfo.Message("Error", ex.Message, InfoBarSeverity.Error));
 		}
 	}

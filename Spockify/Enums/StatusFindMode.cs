@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Spockify.Enums
+﻿namespace Spockify.Enums
 {
 	public enum StatusFindMode
 	{

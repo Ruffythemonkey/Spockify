@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Spockify.Models.DBEntity
+﻿namespace Spockify.Models.DBEntity
 {
 	public class Analytics : Base<Analytics>
 	{

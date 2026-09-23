@@ -31,7 +31,7 @@ namespace Spockify.Controls
 			set {
 				if (value != null)
 					sourceImage.Source = Converter(value);
-		
+
 				SetValue(ByteSourceProperty, value);
 				SwitchVisiblity();
 			}
