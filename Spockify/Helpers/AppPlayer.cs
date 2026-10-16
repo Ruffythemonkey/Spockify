@@ -34,6 +34,8 @@ namespace Spockify.Helpers
 				 : TimeSpan.FromTicks((long)(Duration.Ticks * _mediaPlayer.Position));
 		}
 
+		public TimeSpan LoadingPosition { get; set => SetProperty(ref field, value); }
+
 		public VLCState State { get => _mediaPlayer.Media?.State ?? VLCState.NothingSpecial; }
 
 		public int Volume
@@ -62,6 +64,7 @@ namespace Spockify.Helpers
 			_mediaPlayer.PositionChanged += _mediaPlayer_PositionChanged;
 			_mediaPlayer.VolumeChanged += _mediaPlayer_VolumeChanged;
 			_mediaPlayer.MediaChanged += _mediaPlayer_MediaChanged;
+
 		}
 
 
@@ -160,6 +163,7 @@ namespace Spockify.Helpers
 				_volumePanding = true;
 			}
 
+			//fix Volume Change
 			if (e.State == VLCState.Playing && _volumePanding)
 			{
 				ThreadPool.QueueUserWorkItem(async _ =>
@@ -167,6 +171,17 @@ namespace Spockify.Helpers
 					await Task.Delay(200);
 					_mediaPlayer.Volume = Volume;
 					_volumePanding = false;
+				});
+			}
+
+			//Start Postion for auto loading
+			if (e.State == VLCState.Playing && LoadingPosition != TimeSpan.Zero)
+			{
+				App.MainWindow.DispatcherQueue.TryEnqueue(() =>
+				{
+					SetMediaPostion(LoadingPosition);
+					_mediaPlayer.Pause();
+					LoadingPosition = TimeSpan.Zero;
 				});
 			}
 

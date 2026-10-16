@@ -229,4 +229,6 @@ public class PlaylistService
 		await task;
 	}
 
+	public Playlist? GetPlaylistById(Guid id)
+	=> Playlists.FirstOrDefault(x => x.Id == id);
 }
