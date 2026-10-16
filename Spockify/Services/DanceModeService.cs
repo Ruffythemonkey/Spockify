@@ -1,5 +1,5 @@
-﻿using Spockify.Interfaces;
-using Spockify.ViewModels;
+﻿using Spockify.Helpers;
+using Spockify.Interfaces;
 using System;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -20,8 +20,8 @@ namespace Spockify.Services
 		public DanceModeService()
 		{
 			App.Settings.PropertyChanged += Settings_PropertyChanged;
-			App.GetService<PlayerControlViewModel>()._player._mediaPlayer.Paused += (_, _) => IsPlaying = false;
-			App.GetService<PlayerControlViewModel>()._player._mediaPlayer.Playing += (_, _) => IsPlaying = true;
+			App.GetService<AppPlayer>()._mediaPlayer.Paused += (_, _) => IsPlaying = false;
+			App.GetService<AppPlayer>()._mediaPlayer.Playing += (_, _) => IsPlaying = true;
 			App.GetService<NavigationService>().OnNavigated += DanceModeService_OnNavigated;
 		}
 

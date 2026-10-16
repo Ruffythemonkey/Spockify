@@ -18,10 +18,9 @@ namespace Spockify.ViewModels
 	public partial class PlayerControlViewModel(SongCachingService songCaching) : BaseViewModel
 	{
 
-		public readonly AppPlayer _player = new();
+		public readonly AppPlayer _player = App.GetService<AppPlayer>();
 
 		private CancellationTokenSource _cts = new();
-
 
 		public ObservableCollection<SongEntity> VirtualSequenz = new();
 
@@ -68,7 +67,6 @@ namespace Spockify.ViewModels
 		{
 			_player.Volume = Data.Volume;
 			_player._mediaPlayer.SetOutputDevice(App.Settings.AudioOutputDevice);
-
 		}
 
 		private SongEntityState PlayerStatusWrapper(VLCState state)

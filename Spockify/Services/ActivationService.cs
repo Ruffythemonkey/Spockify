@@ -37,6 +37,7 @@ namespace Spockify.Services
 			((Page)sender).Loaded -= WinIsReady;
 			isReady.SetResult(true);
 			App.GetService<TaskbarManagerService>();
+			App.GetService<LastPlayedService>().Init();
 		}
 
 		private void LanguageSwitch()

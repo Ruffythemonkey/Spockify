@@ -1,4 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.UI.Xaml;
+using Spockify.Helpers;
 using Spockify.Models.DBEntity;
 using System;
 using System.Linq;
@@ -6,17 +8,54 @@ using System.Threading.Tasks;
 
 namespace Spockify.Services
 {
-	public class LastPlayedService(IDbContextFactory<SpockifyDbContext> dbContext)
+	public class LastPlayedService
 	{
 		private static readonly Guid SingletonId = new("d0e19f0a-00dc-40a2-bf4f-955637293ee6");
+		private IDbContextFactory<SpockifyDbContext> dbContext = App.GetService<IDbContextFactory<SpockifyDbContext>>();
+		private SongListManagerService songListManager = App.GetService<SongListManagerService>();
+		private AppPlayer player = App.GetService<AppPlayer>();
+		private DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(5) };
 
-		public async Task<bool> IsEmptyAsync()
+		public void Init()
 		{
-			await using SpockifyDbContext db = await dbContext.CreateDbContextAsync();
-			return await db.LastPlayeds.AnyAsync(x => x.SongEntity != null && !string.IsNullOrWhiteSpace(x.SongEntity.VideoId));
+
+			this.songListManager.PropertyChanged += SongListManager_PropertyChanged;
+			_timer.Tick += _timer_Tick;
+			_ = StartupTask();
+			_timer.Start();
 		}
 
-		public async Task SetSongAsync(SongEntity entity)
+		private void _timer_Tick(object? sender, object e)
+		{
+			if (songListManager.SelectedEntity.State is Enums.SongEntityState.Playing)
+			{
+				_ = UpdateTimeStampAsync(player.Postion);
+			}
+		}
+
+		private async Task StartupTask()
+		{
+			var query = await GetLastPlayedAsync();
+			if (query.SongEntity is SongEntity entity && !string.IsNullOrWhiteSpace(entity.VideoId))
+			{
+				//check Playlist
+				await songListManager.SetVirtualPlaylistByIdAsync(query.SongEntity.PlaylistId);
+				//set Player StartTime
+				player.LoadingPosition = query.PlayeredTime;
+				//set actual Object
+				songListManager.SelectedEntity = entity;
+			}
+		}
+
+		private async void SongListManager_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+		{
+			if (e.PropertyName == nameof(SongListManagerService.SelectedEntity))
+			{
+				await SetSongAsync(songListManager.SelectedEntity);
+			}
+		}
+
+		private async Task SetSongAsync(SongEntity entity)
 		{
 			await using var db = await dbContext.CreateDbContextAsync();
 			var lp = await GetOrCreateAsync(db);
@@ -36,13 +75,13 @@ namespace Spockify.Services
 			await db.SaveChangesAsync();
 		}
 
-		public async Task<LastPlayed> GetLastPlayedAsync()
+		private async Task<LastPlayed> GetLastPlayedAsync()
 		{
 			await using SpockifyDbContext db = await dbContext.CreateDbContextAsync();
 			return await GetOrCreateAsync(db);
 		}
 
-		public async Task UpdateTimeStampAsync(TimeSpan time)
+		private async Task UpdateTimeStampAsync(TimeSpan time)
 		{
 			await using var db = await dbContext.CreateDbContextAsync();
 			var rows = await db.LastPlayeds
@@ -64,5 +103,7 @@ namespace Spockify.Services
 			}
 			return ret;
 		}
+
+
 	}
 }

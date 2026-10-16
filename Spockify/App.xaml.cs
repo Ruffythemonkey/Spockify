@@ -123,6 +123,8 @@ namespace Spockify
 			services.AddSingleton<SongListManagerService>();
 			services.AddSingleton<DataCacheService>();
 			services.AddSingleton<TaskbarManagerService>();
+			services.AddSingleton<LastPlayedService>();
+			services.AddSingleton<AppPlayer>();
 			services.AddHttpClient("default", e =>
 			{
 				e.DefaultRequestHeaders.Add("user-agent", AppPaths.UserAgent);
@@ -142,7 +144,7 @@ namespace Spockify
 			services.AddSingleton<MainPage>();
 			services.AddSingleton<MainPageViewModel>();
 			services.AddSingleton<PlayerControlViewModel>();
-			services.AddSingleton<LastPlayedService>();
+
 
 
 			//DatabaseContext Entity

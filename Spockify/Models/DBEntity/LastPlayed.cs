@@ -1,7 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Riok.Mapperly.Abstractions;
 using System;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Spockify.Models.DBEntity
 {
@@ -14,7 +13,7 @@ namespace Spockify.Models.DBEntity
 	}
 
 	[Owned]
-	public class SongSnapshot : SongEntity {}
+	public class SongSnapshot : SongEntity { }
 
 	public class LastPlayed : Base<LastPlayed>
 	{

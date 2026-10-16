@@ -1,5 +1,4 @@
 ﻿using Microsoft.UI.Dispatching;
-using Microsoft.UI.Xaml;
 using Spockify.Enums;
 using Spockify.Extensions;
 using Spockify.Helpers;
@@ -27,15 +26,6 @@ namespace Spockify.Services
 		private int Jumplistlength = 30;
 
 		private PlayerControlViewModel _playerControl = App.GetService<PlayerControlViewModel>();
-
-		/// <summary>
-		/// Intervall für den Timer.
-		/// </summary>
-		/// <remarks>Standardwert ist 5.</remarks>
-		private int _timerInterval = 5;
-		private DispatcherTimer _timer;
-
-		private LastPlayedService _lastPlayedService = App.GetService<LastPlayedService>();
 
 		private PlaylistService _playlistService = App.GetService<PlaylistService>();
 
@@ -87,20 +77,13 @@ namespace Spockify.Services
 		#region PropertyMethodes
 		private void SelectedEntityChanged()
 		{
-
-
-
 			_dispatcher
 					.TryEnqueue(() =>
 					{
 						SelectedEntity?.State = SongEntityState.Buffering;
 						JumplistChanged();
 					});
-
-			//Set new Song in LastPlaered db
-			_ = _lastPlayedService.SetSongAsync(SelectedEntity);
 			_ = _playerControl.SetSourceAsync();
-
 		}
 
 		private void OldEntityChanged()
@@ -201,40 +184,14 @@ namespace Spockify.Services
 		{
 			InfoServiceCopyExtension.CopyToExchahged += InfoServiceCopyExtension_CopyToExchahged;
 			App.Settings.PropertyChanged += Settings_PropertyChanged;
-
-			//init timer
-			_timer = new() { Interval = TimeSpan.FromSeconds(_timerInterval) };
-			_timer.Tick += _timer_Tick;
-			_timer.Start();
-
-			//start last playable song
-			_ = StartupLastPlayered();
 		}
 
-		private async Task StartupLastPlayered()
+		public async Task SetVirtualPlaylistByIdAsync(Guid playlistId)
 		{
-			var song = await _lastPlayedService.GetLastPlayedAsync();
-			if (!string.IsNullOrWhiteSpace(song?.SongEntity?.VideoId))
+			if (_playlistService.GetPlaylistById(playlistId) is Playlist playlist)
 			{
-				if (_playlistService.GetPlaylistById(song.SongEntity.PlaylistId) is Playlist playlist)
-				{
-					Playlist = playlist;
-					var songs = await VirtualSortetSongList(playlist);
-					SongEntities.ClearAndAddRange(songs);
-				}
-				_playerControl._player.LoadingPosition = song.PlayeredTime;
-			
-				SelectedEntity = song!.SongEntity;
-
-			}
-		}
-
-		//Timer for Update lastplayerd Time
-		private void _timer_Tick(object? sender, object e)
-		{
-			if (SelectedEntity?.State == SongEntityState.Playing)
-			{
-				_ = _lastPlayedService.UpdateTimeStampAsync(_playerControl._player.Postion);
+				Playlist = playlist;
+				SongEntities = await VirtualSortetSongList(playlist);
 			}
 		}
 
