@@ -67,7 +67,6 @@ namespace Spockify.Helpers
 
 		}
 
-
 		private void _mediaPlayer_MediaChanged(object? sender, MediaPlayerMediaChangedEventArgs e)
 		{
 			e.Media.StateChanged += Media_StateChanged;
@@ -150,6 +149,7 @@ namespace Spockify.Helpers
 		}
 
 		private VLCState currentState = VLCState.NothingSpecial;
+
 		private void Media_StateChanged(object? sender, MediaStateChangedEventArgs e)
 		{
 			if (e.State == VLCState.NothingSpecial || e.State == currentState) return;

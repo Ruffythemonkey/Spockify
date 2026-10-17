@@ -2,6 +2,8 @@ using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Spockify.Helpers;
+using Spockify.Services;
+using System;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -15,6 +17,7 @@ namespace Spockify
 	{
 
 		public bool IsClosing;
+
 		public MainWindow()
 		{
 			InitializeComponent();
@@ -35,6 +38,9 @@ namespace Spockify
 		private void AppWindow_Closing(AppWindow sender, AppWindowClosingEventArgs args)
 		{
 			IsClosing = true;
+			//update TimeStamp on closing
+			App.GetService<LastPlayedService>().UpdateTimeStamp();
+			//unload AppPlayer
 			App.GetService<AppPlayer>()._mediaPlayer.Stop();
 		}
 	}

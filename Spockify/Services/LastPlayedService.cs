@@ -12,14 +12,14 @@ namespace Spockify.Services
 	{
 		private static readonly Guid SingletonId = new("d0e19f0a-00dc-40a2-bf4f-955637293ee6");
 		private IDbContextFactory<SpockifyDbContext> dbContext = App.GetService<IDbContextFactory<SpockifyDbContext>>();
-		private SongListManagerService songListManager = App.GetService<SongListManagerService>();
-		private AppPlayer player = App.GetService<AppPlayer>();
+		private SongListManagerService _songListManager = App.GetService<SongListManagerService>();
+		private AppPlayer _player = App.GetService<AppPlayer>();
 		private DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(5) };
 
 		public void Init()
 		{
 
-			this.songListManager.PropertyChanged += SongListManager_PropertyChanged;
+			this._songListManager.PropertyChanged += SongListManager_PropertyChanged;
 			_timer.Tick += _timer_Tick;
 			_ = StartupTask();
 			_timer.Start();
@@ -27,9 +27,9 @@ namespace Spockify.Services
 
 		private void _timer_Tick(object? sender, object e)
 		{
-			if (songListManager.SelectedEntity.State is Enums.SongEntityState.Playing)
+			if (_songListManager.SelectedEntity.State is Enums.SongEntityState.Playing)
 			{
-				_ = UpdateTimeStampAsync(player.Postion);
+				_ = UpdateTimeStampAsync(_player.Postion);
 			}
 		}
 
@@ -39,11 +39,11 @@ namespace Spockify.Services
 			if (query.SongEntity is SongEntity entity && !string.IsNullOrWhiteSpace(entity.VideoId))
 			{
 				//check Playlist
-				await songListManager.SetVirtualPlaylistByIdAsync(query.SongEntity.PlaylistId);
+				await _songListManager.SetVirtualPlaylistByIdAsync(query.SongEntity.PlaylistId);
 				//set Player StartTime
-				player.LoadingPosition = query.PlayeredTime;
+				_player.LoadingPosition = query.PlayeredTime;
 				//set actual Object
-				songListManager.SelectedEntity = entity;
+				_songListManager.SelectedEntity = entity;
 			}
 		}
 
@@ -51,7 +51,23 @@ namespace Spockify.Services
 		{
 			if (e.PropertyName == nameof(SongListManagerService.SelectedEntity))
 			{
-				await SetSongAsync(songListManager.SelectedEntity);
+				await SetSongAsync(_songListManager.SelectedEntity);
+			}
+		}
+
+
+		/// <summary>
+		/// Aktualisiert den Zeitstempel basierend auf der aktuellen Wiedergabeposition; ist die Position ungleich
+		/// TimeSpan.Zero, wird UpdateTimeStampAsync synchron ausgeführt und bis zum Abschluss blockiert.
+		/// </summary>
+		/// <remarks>Blockiert den aufrufenden Thread durch GetAwaiter().GetResult(), was zu Deadlocks führen kann. In
+		/// asynchronen Kontexten UpdateTimeStampAsync direkt awaiten; in der asynchronen Implementierung ggf.
+		/// ConfigureAwait(false) verwenden.</remarks>
+		public void UpdateTimeStamp()
+		{
+			if (_player.Postion != TimeSpan.Zero)
+			{
+				UpdateTimeStampAsync(_player.Postion).GetAwaiter().GetResult();
 			}
 		}
 
@@ -103,7 +119,6 @@ namespace Spockify.Services
 			}
 			return ret;
 		}
-
 
 	}
 }
