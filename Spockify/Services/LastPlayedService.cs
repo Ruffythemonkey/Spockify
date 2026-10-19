@@ -55,14 +55,6 @@ namespace Spockify.Services
 			}
 		}
 
-
-		/// <summary>
-		/// Aktualisiert den Zeitstempel basierend auf der aktuellen Wiedergabeposition; ist die Position ungleich
-		/// TimeSpan.Zero, wird UpdateTimeStampAsync synchron ausgeführt und bis zum Abschluss blockiert.
-		/// </summary>
-		/// <remarks>Blockiert den aufrufenden Thread durch GetAwaiter().GetResult(), was zu Deadlocks führen kann. In
-		/// asynchronen Kontexten UpdateTimeStampAsync direkt awaiten; in der asynchronen Implementierung ggf.
-		/// ConfigureAwait(false) verwenden.</remarks>
 		public void UpdateTimeStamp()
 		{
 			if (_player.Postion != TimeSpan.Zero)
