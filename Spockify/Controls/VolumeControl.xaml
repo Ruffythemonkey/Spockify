@@ -14,6 +14,16 @@
 	<UserControl.Resources>
 		<MenuFlyout x:Key="Devices" Opening="MenuFlyout_Opening" />
 		<c:JumpListConverter x:Key="JumplistConverter" />
+		<MenuFlyout
+			x:Key="RadioSender"
+			x:Name="RadioSenderMenu"
+			Opening="RadioSenderMenu_Opening">
+			<!--<MenuFlyoutItem x:Name="AddRadioSenderItem" x:Uid="RadioSenderAdd">
+				<MenuFlyoutItem.Icon>
+					<FontIcon Glyph="&#xE710;" />
+				</MenuFlyoutItem.Icon>
+			</MenuFlyoutItem>-->
+		</MenuFlyout>
 	</UserControl.Resources>
 
 	<Grid RowSpacing="0">
@@ -22,6 +32,16 @@
 			<RowDefinition Height="*" />
 		</Grid.RowDefinitions>
 		<CommandBar OverflowButtonVisibility="Collapsed">
+
+			<!--  RadioSender  -->
+			<AppBarButton Width="48" Flyout="{StaticResource RadioSender}">
+				<AppBarButton.Icon>
+					<FontIcon Glyph="&#xEC05;" />
+				</AppBarButton.Icon>
+				<i:Interaction.Behaviors>
+					<esc:CursorBehavior CursorShape="Hand" />
+				</i:Interaction.Behaviors>
+			</AppBarButton>
 
 			<AppBarToggleButton Width="48" IsChecked="{x:Bind ViewModel.Data.DanceMode, Mode=TwoWay}">
 				<AppBarToggleButton.Icon>
@@ -32,6 +52,7 @@
 				</i:Interaction.Behaviors>
 			</AppBarToggleButton>
 
+			<!--  JumpList  -->
 			<AppBarButton
 				x:Name="JumplistButton"
 				Width="48"
@@ -44,6 +65,7 @@
 				</i:Interaction.Behaviors>
 			</AppBarButton>
 
+			<!--  DeviceSelector  -->
 			<AppBarButton Width="48" Flyout="{StaticResource Devices}">
 				<AppBarButton.Icon>
 					<FontIcon Glyph="&#xEBDE;" />

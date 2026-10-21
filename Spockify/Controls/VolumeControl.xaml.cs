@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.WinUI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -5,6 +6,7 @@ using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Spockify.Models.DBEntity;
 using Spockify.ViewModels;
+using Spockify.Views;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -15,11 +17,29 @@ namespace Spockify.Controls
 	{
 
 		private Thumb? TrackThumb { get; set; }
+
+		[RelayCommand]
+		public void NavigateRadioStation() => App.NavigationService.Navigate<RadioPage>();
+
+		private MenuFlyoutItem AddRadioSender = null!;
+		
 		public PlayerControlViewModel ViewModel { get; }
+		
 		public VolumeControl()
 		{
 			ViewModel = App.GetService<PlayerControlViewModel>();
 			InitializeComponent();
+			CreateCBControls();
+		}
+
+		private void CreateCBControls()
+		{
+			AddRadioSender = new MenuFlyoutItem
+			{
+				Text = "RadioSenderAdd".GetLocalized(),
+				Icon = new FontIcon { Glyph = "\uE710" },
+				Command = NavigateRadioStationCommand
+			};
 		}
 
 		public static string VolumeIconByDouble(double value)
@@ -86,6 +106,12 @@ namespace Spockify.Controls
 			{
 				PreviewTechingTip.IsOpen = true;
 			}
+		}
+
+		private void RadioSenderMenu_Opening(object sender, object e)
+		{
+			RadioSenderMenu.Items.Clear();
+			RadioSenderMenu.Items.Add(AddRadioSender);
 		}
 	}
 }

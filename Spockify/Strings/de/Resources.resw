@@ -240,4 +240,7 @@
   <data name="Language.Header" xml:space="preserve">
     <value>Sprache</value>
   </data>
+  <data name="RadioSenderAdd" xml:space="preserve">
+    <value>Neuen Radiosender hinzufügen</value>
+  </data>
 </root>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+	x:Class="Spockify.Views.RadioPage"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:local="using:Spockify.Views"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:t="using:Spockify.Models.DBEntity"
+	NavigationCacheMode="Enabled"
+	mc:Ignorable="d">
+
+	<Page.Resources>
+		<DataTemplate x:Key="RadioStationsTemplate" x:DataType="t:SongEntity">
+			<StackPanel Orientation="Horizontal" Spacing="12">
+				<!--<Image Width="64" Source="{x:Bind Thumbnail}" />-->
+				<TextBlock Text="{x:Bind Title}" />
+			</StackPanel>
+		</DataTemplate>
+	</Page.Resources>
+
+	<Grid RowSpacing="12">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="auto" />
+			<RowDefinition Height="auto" />
+			<RowDefinition Height="auto" />
+		</Grid.RowDefinitions>
+		<AutoSuggestBox
+			Height="32"
+			PlaceholderText="Finde Radio Sender beim Namen..."
+			QueryIcon="Find"
+			Text="{x:Bind ViewModel.RadioName, Mode=TwoWay}" />
+		<StackPanel
+			Grid.Row="1"
+			Orientation="Horizontal"
+			Spacing="12">
+			<ComboBox
+				Width="200"
+				IsEditable="True"
+				PlaceholderText="Land"
+				SelectedValue="{x:Bind ViewModel.Country, Mode=TwoWay}">
+				<x:String>Germany</x:String>
+				<x:String>England</x:String>
+			</ComboBox>
+			<ComboBox
+				Width="200"
+				PlaceholderText="Tag"
+				SelectedValue="{x:Bind ViewModel.Tag, Mode=TwoWay}" />
+			<ComboBox
+				Width="200"
+				IsEditable="True"
+				PlaceholderText="Sprache"
+				SelectedValue="{x:Bind ViewModel.Speaking, Mode=TwoWay}" />
+			<Button
+				Width="200"
+				Command="{x:Bind ViewModel.SearchRadionStationsCommand}"
+				Content="Suche starten"
+				Style="{ThemeResource AccentButtonStyle}" />
+		</StackPanel>
+
+		<ListView
+			Grid.Row="3"
+			ItemTemplate="{StaticResource RadioStationsTemplate}"
+			ItemsSource="{x:Bind ViewModel.Finds}">
+			<ListView.ItemsPanel>
+				<ItemsPanelTemplate>
+					<StackPanel Spacing="12" />
+				</ItemsPanelTemplate>
+			</ListView.ItemsPanel>
+		</ListView>
+
+	</Grid>
+</Page>

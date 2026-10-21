@@ -45,6 +45,7 @@
 		<None Remove="Templates\SongListTemplates.xaml" />
 		<None Remove="Views\MainPage.xaml" />
 		<None Remove="Views\PlaylistPage.xaml" />
+		<None Remove="Views\RadioPage.xaml" />
 		<None Remove="Views\SearchPage.xaml" />
 	</ItemGroup>
 	<ItemGroup>
@@ -110,6 +111,7 @@
 		<PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.4.0" />
 		<PackageReference Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="3.0.1" />
 		<PackageReference Include="nodeprovider" Version="0.0.0.1" />
+		<PackageReference Include="RadioBrowserApi" Version="1.0.1" />
 		<PackageReference Include="Riok.Mapperly" Version="4.3.1" />
 		<PackageReference Include="sqlitepclraw.bundle_e_sqlite3" Version="3.0.5" />
 		<PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.23.1" />
@@ -192,6 +194,14 @@
 
 	<ItemGroup>
 		<Folder Include="Behavior\" />
+	</ItemGroup>
+
+
+
+	<ItemGroup>
+	  <Page Update="Views\RadioPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </Page>
 	</ItemGroup>
 
 	<!--

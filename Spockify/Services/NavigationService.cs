@@ -21,6 +21,7 @@ namespace Spockify.Services
 			{nameof(OptionsPage),typeof(OptionsPage)},
 			{nameof(PlaylistPage),typeof(PlaylistPage)},
 			{nameof(MainPage),typeof(MainPage)},
+			{nameof(RadioPage),typeof(RadioPage)},
 		};
 
 		public NavigationService()

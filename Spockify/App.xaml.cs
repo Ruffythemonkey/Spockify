@@ -144,6 +144,7 @@ namespace Spockify
 			services.AddSingleton<MainPage>();
 			services.AddSingleton<MainPageViewModel>();
 			services.AddSingleton<PlayerControlViewModel>();
+			services.AddSingleton<RadioViewModel>();
 
 
 
