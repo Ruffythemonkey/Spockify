@@ -7,23 +7,61 @@
 	xmlns:local="using:Spockify.Views"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	xmlns:t="using:Spockify.Models.DBEntity"
+	xmlns:vms="using:Spockify.ViewModels"
 	NavigationCacheMode="Enabled"
 	mc:Ignorable="d">
 
 	<Page.Resources>
-		<DataTemplate x:Key="RadioStationsTemplate" x:DataType="t:SongEntity">
+		<StandardUICommand x:Key="RemoveCommand" Command="{x:Bind ViewModel.RemoveStationCommand}" />
+		<StandardUICommand x:Key="AddCommand" Command="{x:Bind ViewModel.AddStationCommand}" />
+
+		<DataTemplate x:Key="AddStation" x:DataType="t:SongEntity">
 			<StackPanel Orientation="Horizontal" Spacing="12">
-				<!--<Image Width="64" Source="{x:Bind Thumbnail}" />-->
-				<TextBlock Text="{x:Bind Title}" />
+				<Button
+					x:Name="AddButton"
+					Command="{StaticResource AddCommand}"
+					CommandParameter="{Binding ElementName=AddButton}">
+					<StackPanel Orientation="Horizontal" Spacing="12">
+						<FontIcon Foreground="GreenYellow" Glyph="&#xE710;" />
+						<TextBlock Text="Hinzufügen" />
+					</StackPanel>
+				</Button>
+				<TextBlock
+					VerticalAlignment="Center"
+					Style="{StaticResource BodyStrongTextBlockStyle}"
+					Text="{x:Bind Title}" />
 			</StackPanel>
 		</DataTemplate>
+
+		<DataTemplate x:Key="RemoveStation" x:DataType="t:SongEntity">
+			<StackPanel Orientation="Horizontal" Spacing="12">
+				<Button
+					x:Name="RemoveButton"
+					Command="{StaticResource RemoveCommand}"
+					CommandParameter="{Binding ElementName=RemoveButton}">
+					<StackPanel Orientation="Horizontal" Spacing="12">
+						<FontIcon Foreground="Red" Glyph="&#xE894;" />
+						<TextBlock Text="Löschen" />
+					</StackPanel>
+				</Button>
+				<TextBlock
+					VerticalAlignment="Center"
+					Style="{StaticResource BodyStrongTextBlockStyle}"
+					Text="{x:Bind Title}" />
+			</StackPanel>
+		</DataTemplate>
+
+		<local:RadioStationTemplateSelector
+			x:Key="StationTemplateSelector"
+			AddStation="{StaticResource AddStation}"
+			RemoveStation="{StaticResource RemoveStation}" />
 	</Page.Resources>
 
 	<Grid RowSpacing="12">
 		<Grid.RowDefinitions>
 			<RowDefinition Height="auto" />
 			<RowDefinition Height="auto" />
-			<RowDefinition Height="auto" />
+			<RowDefinition Height="*" />
 		</Grid.RowDefinitions>
 		<AutoSuggestBox
 			Height="32"
@@ -59,9 +97,11 @@
 		</StackPanel>
 
 		<ListView
+			x:Name="ListViewStations"
 			Grid.Row="3"
-			ItemTemplate="{StaticResource RadioStationsTemplate}"
-			ItemsSource="{x:Bind ViewModel.Finds}">
+			ItemTemplateSelector="{StaticResource StationTemplateSelector}"
+			ItemsSource="{x:Bind ViewModel.Finds}"
+			Loaded="ListViewStations_Loaded">
 			<ListView.ItemsPanel>
 				<ItemsPanelTemplate>
 					<StackPanel Spacing="12" />

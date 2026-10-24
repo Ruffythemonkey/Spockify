@@ -102,7 +102,7 @@ namespace Spockify.Services
 			using var db = await _dbAsync;
 
 			//cached Analytics
-			if ((await db.SongEntities.Where(x => x.PlaylistId == App._hpId).ToListAsync()) is var dbList
+			if ((await db.SongEntities.Where(x => x.PlaylistId == AppIds._hpId).ToListAsync()) is var dbList
 			&& dbList.Count > 0)
 			{
 				for (int i = 0; i < dbList.Count; i++)
@@ -118,7 +118,7 @@ namespace Spockify.Services
 			else
 			{
 				await HiddenGenerateAsync();
-				dbList = await db.SongEntities.Where(x => x.PlaylistId == App._hpId).ToListAsync();
+				dbList = await db.SongEntities.Where(x => x.PlaylistId == AppIds._hpId).ToListAsync();
 
 				for (int i = 0; i < dbList.Count; i++)
 				{
@@ -136,14 +136,14 @@ namespace Spockify.Services
 			try
 			{
 				using var db = await _dbAsync;
-				var dbList = db.SongEntities.Where(x => x.PlaylistId == App._hpId);
+				var dbList = db.SongEntities.Where(x => x.PlaylistId == AppIds._hpId);
 				db.SongEntities.RemoveRange(dbList);
 				await db.SaveChangesAsync();
 
 				var reqList = await GetMoastWantedAsync();
 				foreach (var item in reqList)
 				{
-					item.PlaylistId = App._hpId;
+					item.PlaylistId = AppIds._hpId;
 				}
 				await db.SongEntities.AddRangeAsync(reqList);
 				await db.SaveChangesAsync();

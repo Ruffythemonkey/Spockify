@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Spockify.Models.DBEntity;
+using Spockify.Services;
 using Spockify.ViewModels;
 using Spockify.Views;
 
@@ -21,10 +22,16 @@ namespace Spockify.Controls
 		[RelayCommand]
 		public void NavigateRadioStation() => App.NavigationService.Navigate<RadioPage>();
 
+		[RelayCommand]
+		private void RadioItemClick(SongEntity entity)
+		{
+
+		}
+
 		private MenuFlyoutItem AddRadioSender = null!;
-		
+
 		public PlayerControlViewModel ViewModel { get; }
-		
+
 		public VolumeControl()
 		{
 			ViewModel = App.GetService<PlayerControlViewModel>();
@@ -108,10 +115,33 @@ namespace Spockify.Controls
 			}
 		}
 
-		private void RadioSenderMenu_Opening(object sender, object e)
+		private async void RadioSenderMenu_Opening(object sender, object e)
 		{
 			RadioSenderMenu.Items.Clear();
+			var _radioService = App.GetService<RadioDataService>();
+
+			foreach (var item in _radioService.RadioStations)
+			{
+				DispatcherQueue.TryEnqueue(() => RadioSenderMenu.Items.Add(CreateFromSongEntity(item)));
+			}
+
+			if (_radioService.RadioStations.Count > 0)
+			{
+				RadioSenderMenu.Items.Add(new MenuFlyoutSeparator());
+			}
 			RadioSenderMenu.Items.Add(AddRadioSender);
+
+		}
+
+		private MenuFlyoutItem CreateFromSongEntity(SongEntity entity)
+		{
+			return new MenuFlyoutItem()
+			{
+				Text = entity.Title,
+				DataContext = entity,
+				Command = RadioItemClickCommand,
+				CommandParameter = entity
+			};
 		}
 	}
 }

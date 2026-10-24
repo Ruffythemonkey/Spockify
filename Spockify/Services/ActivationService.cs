@@ -38,6 +38,7 @@ namespace Spockify.Services
 			isReady.SetResult(true);
 			App.GetService<TaskbarManagerService>();
 			App.GetService<LastPlayedService>().Init();
+			_ = App.GetService<RadioDataService>().LoadRadiosFromDbAsync();
 		}
 
 		private void LanguageSwitch()

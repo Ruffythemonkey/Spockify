@@ -8,7 +8,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Spockify.Models.DBEntity
 {
-	[Index(nameof(Name), IsUnique = true)]
 	public class Playlist : ViewPlaylist<Playlist>
 	{
 

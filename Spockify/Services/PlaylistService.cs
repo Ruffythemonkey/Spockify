@@ -205,7 +205,10 @@ public class PlaylistService
 		using var db = await dbFactory.CreateDbContextAsync();
 
 		var p = await db.Playlists.OrderBy(x => x.SortOrder)
-		.Where(x => x.Id != App._hpId)
+		//detach Analytics
+		.Where(x => x.Id != AppIds._hpId)
+		//detach Radio Stations
+		.Where(x => x.Id != AppIds._radioId)
 		.ToListAsync();
 
 		//missing

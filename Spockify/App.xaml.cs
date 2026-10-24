@@ -41,7 +41,6 @@ namespace Spockify
 			mergedDictionaries.Add(new SongListTemplates());
 		}
 
-		public static readonly Guid _hpId = new("34a040ab-be52-48e8-a9ad-aad422ca6cff");
 
 		private static Window? _window;
 
@@ -125,6 +124,7 @@ namespace Spockify
 			services.AddSingleton<TaskbarManagerService>();
 			services.AddSingleton<LastPlayedService>();
 			services.AddSingleton<AppPlayer>();
+			services.AddSingleton<RadioDataService>();
 			services.AddHttpClient("default", e =>
 			{
 				e.DefaultRequestHeaders.Add("user-agent", AppPaths.UserAgent);
@@ -165,12 +165,13 @@ namespace Spockify
 			using var db = Host.Services.GetService<IDbContextFactory<SpockifyDbContext>>()!.CreateDbContext();
 			if (db.Database.EnsureCreated())
 			{
-				db.Playlists.Add(new() { Id = _hpId });
+				db.Playlists.Add(new() { Id = AppIds._hpId });
+				db.Playlists.Add(new() { Id = AppIds._radioId });
 				db.SaveChanges();
 			}
 
-
 		}
+
 
 		/// <summary>
 		/// Invoked when the application is launched.

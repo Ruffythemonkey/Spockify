@@ -27,7 +27,7 @@ namespace Spockify.Services
 
 		private void _timer_Tick(object? sender, object e)
 		{
-			if (_songListManager.SelectedEntity.State is Enums.SongEntityState.Playing)
+			if (_songListManager?.SelectedEntity?.State is Enums.SongEntityState.Playing)
 			{
 				_ = UpdateTimeStampAsync(_player.Postion);
 			}
@@ -77,7 +77,7 @@ namespace Spockify.Services
 
 			//set Playlist if empty
 			if (entity.PlaylistId == Guid.Empty && lp.SongEntity != null)
-				lp.SongEntity.PlaylistId = App._hpId;
+				lp.SongEntity.PlaylistId = AppIds._hpId;
 
 			db.LastPlayeds.Update(lp);
 			await db.SaveChangesAsync();

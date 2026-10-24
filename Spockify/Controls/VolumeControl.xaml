@@ -14,16 +14,11 @@
 	<UserControl.Resources>
 		<MenuFlyout x:Key="Devices" Opening="MenuFlyout_Opening" />
 		<c:JumpListConverter x:Key="JumplistConverter" />
+
 		<MenuFlyout
 			x:Key="RadioSender"
 			x:Name="RadioSenderMenu"
-			Opening="RadioSenderMenu_Opening">
-			<!--<MenuFlyoutItem x:Name="AddRadioSenderItem" x:Uid="RadioSenderAdd">
-				<MenuFlyoutItem.Icon>
-					<FontIcon Glyph="&#xE710;" />
-				</MenuFlyoutItem.Icon>
-			</MenuFlyoutItem>-->
-		</MenuFlyout>
+			Opening="RadioSenderMenu_Opening" />
 	</UserControl.Resources>
 
 	<Grid RowSpacing="0">

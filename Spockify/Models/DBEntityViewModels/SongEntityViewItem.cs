@@ -1,4 +1,5 @@
-﻿using Spockify.Enums;
+﻿using Microsoft.UI.Xaml;
+using Spockify.Enums;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Spockify.Models.DBEntity
@@ -17,5 +18,6 @@ namespace Spockify.Models.DBEntity
 		/// </summary>
 		[NotMapped]
 		public SongEntityState State { get; set => SetProperty(ref field, value); }
+
 	}
 }

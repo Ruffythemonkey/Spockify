@@ -1,23 +1,36 @@
 ﻿using CommunityToolkit.Mvvm.Input;
-using Spockify.Extensions;
-using System.Net.Http;
-using System.Threading.Tasks;
+using CommunityToolkit.WinUI;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 using RadioBrowserApi;
 using RadioBrowserApi.Models;
-using System.Collections.ObjectModel;
+using Spockify.Extensions;
 using Spockify.Models.DBEntity;
+using Spockify.Services;
+using Spockify.Views;
+using System.Collections.ObjectModel;
 using System.Linq;
+using System.Net.Http;
+using System.Threading.Tasks;
 
 namespace Spockify.ViewModels
 {
 	public partial class RadioViewModel : BaseViewModel
 	{
 
+		private bool IsEol;
 		public string? Country { get; set; }
 		public string? Tag { get; set; }
 		public string? Speaking { get; set; }
 		public string RadioName { get; set; } = string.Empty;
 		public SearchQuery SearchQuery = new();
+		public readonly RadioDataService dataService;
+
+		public RadioViewModel(RadioDataService dataService)
+		{
+			this.dataService = dataService;
+		}
+
 		public ObservableCollection<SongEntity> Finds { get; set; } = new();
 
 
@@ -25,8 +38,40 @@ namespace Spockify.ViewModels
 		public async Task SearchRadionStations()
 		{
 			SetSearchQueryData();
+			_dispatcher.TryEnqueue(() => Finds.Clear());
 			await InternalSearching();
 		}
+
+		[RelayCommand]
+		public async Task AddStation(Button entity)
+		{
+			if (entity.DataContext is SongEntity song)
+			{
+				await dataService.AddRadioToDbAsync(song);
+				var lvi = entity.FindAscendant<ListViewItem>();
+				if (lvi?.ContentTemplateSelector is RadioStationTemplateSelector selector)
+				{
+					lvi.ContentTemplate = selector.RemoveStation;
+				}
+			}
+		}
+
+		[RelayCommand]
+		public async Task RemoveStation(Button entity)
+		{
+			if (entity.DataContext is SongEntity song)
+			{
+				await dataService.RemoveRadioFromDbAsync(song);
+				var lvi = entity.FindAscendant<ListViewItem>();
+				if (lvi?.ContentTemplateSelector is RadioStationTemplateSelector selector)
+				{
+					lvi.ContentTemplate = selector.AddStation;
+				}
+			}
+		}
+
+		[RelayCommand]
+		public void GetFavoriteStations() => Finds.ClearAndAddRange(dataService.RadioStations);
 
 		private async Task InternalSearching()
 		{
@@ -34,10 +79,12 @@ namespace Spockify.ViewModels
 			{
 				using HttpClient http = App.Http();
 				var data = await RadioBrowserClient.SearchAsync(SearchQuery, http);
-
-				var query = data.Select(StationDtoToSongEntity).ToList();
+				
+				//switch for repeat seraching
+				IsEol = data.Count == 0;
+				
 				//dispatch and clear and add to finds
-				_dispatcher.TryEnqueue(() =>Finds.ClearAndAddRange(query));
+				_dispatcher.TryEnqueue(() =>Finds.AddRange(data.ToSongEntityList()));
 
 			}
 			catch (System.Exception ex)
@@ -48,19 +95,13 @@ namespace Spockify.ViewModels
 
 		public async Task ScrollSearchRadioStations()
 		{
+			if (IsEol)
+				return;
+
 			SearchQuery.Offset += SearchQuery.Limit + 1;
 			await InternalSearching();
 		}
 
-		private SongEntity StationDtoToSongEntity(StationDto dto)
-		{
-			return new SongEntity()
-			{
-				Thumbnail = dto.Logo ?? "",
-				Title = dto.Name,
-				VideoId = dto.Url
-			};
-		}
 
 		private void SetSearchQueryData()
 		{
@@ -70,7 +111,9 @@ namespace Spockify.ViewModels
 			SearchQuery.Name = RadioName;
 			SearchQuery.Tag = Tag;
 			SearchQuery.Language = Speaking;
+			IsEol = false;
 		}
+
 
 	}
 }
