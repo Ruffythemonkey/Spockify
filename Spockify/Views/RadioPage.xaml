@@ -94,6 +94,10 @@
 				Command="{x:Bind ViewModel.SearchRadionStationsCommand}"
 				Content="Suche starten"
 				Style="{ThemeResource AccentButtonStyle}" />
+			<Button
+				Width="200"
+				Command="{x:Bind ViewModel.GetFavoriteStationsCommand}"
+				Content="Favorieten" />
 		</StackPanel>
 
 		<ListView

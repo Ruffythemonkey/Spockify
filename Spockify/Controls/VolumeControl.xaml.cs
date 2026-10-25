@@ -25,7 +25,7 @@ namespace Spockify.Controls
 		[RelayCommand]
 		private void RadioItemClick(SongEntity entity)
 		{
-
+			App.GetService<SongListManagerService>().RadioButtonExcange(entity);
 		}
 
 		private MenuFlyoutItem AddRadioSender = null!;
@@ -122,7 +122,7 @@ namespace Spockify.Controls
 
 			foreach (var item in _radioService.RadioStations)
 			{
-				DispatcherQueue.TryEnqueue(() => RadioSenderMenu.Items.Add(CreateFromSongEntity(item)));
+				await DispatcherQueue.EnqueueAsync(() => RadioSenderMenu.Items.Add(CreateFromSongEntity(item)));
 			}
 
 			if (_radioService.RadioStations.Count > 0)

@@ -4,8 +4,6 @@ using Microsoft.UI.Xaml.Controls;
 using Spockify.Models.DBEntity;
 using Spockify.Services;
 using Spockify.ViewModels;
-using System.Collections.Generic;
-using System.Linq;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -19,8 +17,6 @@ namespace Spockify.Views
 	{
 
 		public RadioViewModel ViewModel { get; set; }
-
-		private RadioDataService _dataService = App.GetService<RadioDataService>();
 
 		private bool isLazyLoading;
 
@@ -42,39 +38,23 @@ namespace Spockify.Views
 			if (sender is ScrollViewer sv && sv.VerticalOffset >= sv.ScrollableHeight - 300)
 			{
 				isLazyLoading = true;
-				await ViewModel.ScrollSearchRadioStations();
+				await ViewModel.ScrollSearchRadioStationsAsync();
 				isLazyLoading = false;
 			}
 		}
 
-		private void AddButton_Click(object sender, RoutedEventArgs e)
-		{
-
-		}
-
-		private void RemoveButton_Click(object sender, RoutedEventArgs e)
-		{
-
-		}
 	}
 
 	public class RadioStationTemplateSelector : DataTemplateSelector
 	{
 		public DataTemplate AddStation { get; set; } = null!;
 		public DataTemplate RemoveStation { get; set; } = null!;
-
-
 		protected override DataTemplate SelectTemplateCore(object item, DependencyObject container)
 		{
 			if (item is SongEntity entity && container is ListViewItem listViewItem)
 			{
-				//entity.PropertyChanged += (s,e)=>
-				//{
-				//	listViewItem.ContentTemplate = App.GetService<RadioDataService>().IsItemExist(entity) ? RemoveStation : AddStation;
-				//};
 				return App.GetService<RadioDataService>().IsItemExist(entity) ? RemoveStation : AddStation;
 			}
-
 			throw new("Template is not type SongEntity");
 		}
 

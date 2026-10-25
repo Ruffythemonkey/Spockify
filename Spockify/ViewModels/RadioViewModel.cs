@@ -33,13 +33,12 @@ namespace Spockify.ViewModels
 
 		public ObservableCollection<SongEntity> Finds { get; set; } = new();
 
-
 		[RelayCommand]
 		public async Task SearchRadionStations()
 		{
 			SetSearchQueryData();
 			_dispatcher.TryEnqueue(() => Finds.Clear());
-			await InternalSearching();
+			await InternalSearchingAsync();
 		}
 
 		[RelayCommand]
@@ -73,7 +72,7 @@ namespace Spockify.ViewModels
 		[RelayCommand]
 		public void GetFavoriteStations() => Finds.ClearAndAddRange(dataService.RadioStations);
 
-		private async Task InternalSearching()
+		private async Task InternalSearchingAsync()
 		{
 			try
 			{
@@ -93,15 +92,14 @@ namespace Spockify.ViewModels
 			}
 		}
 
-		public async Task ScrollSearchRadioStations()
+		public async Task ScrollSearchRadioStationsAsync()
 		{
 			if (IsEol)
 				return;
 
 			SearchQuery.Offset += SearchQuery.Limit + 1;
-			await InternalSearching();
+			await InternalSearchingAsync();
 		}
-
 
 		private void SetSearchQueryData()
 		{
@@ -113,7 +111,6 @@ namespace Spockify.ViewModels
 			SearchQuery.Language = Speaking;
 			IsEol = false;
 		}
-
 
 	}
 }

@@ -146,7 +146,7 @@ public sealed partial class Sideboard : UserControl
 	private async void PlayButton_Click(object sender, RoutedEventArgs e)
 	{
 		if (sender is FrameworkElement element && element.DataContext is Playlist playlist)
-			await SongListManager.PlaylistButtonExchange(playlist);
+			await SongListManager.PlaylistButtonExchangeAsync(playlist);
 	}
 
 	private void FullListViewItem_PointerEntered(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)

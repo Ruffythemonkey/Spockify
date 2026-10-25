@@ -11,6 +11,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
+using Windows.Devices.Radios;
 
 namespace Spockify.Services
 {
@@ -124,7 +125,7 @@ namespace Spockify.Services
 			}
 		}
 
-		public async Task PlaylistButtonExchange(Playlist playlist)
+		public async Task PlaylistButtonExchangeAsync(Playlist playlist)
 		{
 
 			if (!playlist.HasItems) return;
@@ -147,6 +148,12 @@ namespace Spockify.Services
 					SelectedEntity = SongEntities.First();
 				}
 			}
+		}
+
+		public void RadioButtonExcange(SongEntity entity)
+		{
+			Playlist = null;
+			SelectedEntity = entity;
 		}
 
 		public void ExchangeView()

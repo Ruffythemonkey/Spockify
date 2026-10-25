@@ -104,39 +104,55 @@ namespace Spockify.ViewModels
 
 		public async Task SetSourceAsync()
 		{
-			await PlayerInitialisation();
-		}
-
-		private async Task PlayerInitialisation()
-		{
 			await _cts.CancelAsync();
 			_cts = new();
-
+			
 			try
 			{
-
 				await _player.ReleaseResources();
-				//_player._mediaPlayer.Stop();
 				_player.PropertyChanged -= PlayerStatusChanged;
 
-				var stream = await songCaching.GetCache(SongListManager.SelectedEntity.VideoId, _cts.Token);
+				if (!await PlayerInitUrlAsync())
+					await PlayerInitStreamAsync();
 
-				await _player.SetSourceStream(stream);
 				_player.PropertyChanged += PlayerStatusChanged;
-
-				//Analitycs
-				await App.Analytics.AddAnalysticsCountAsync(SongListManager.SelectedEntity.Artist);
-
-
 			}
-			catch (OperationCanceledException)
-			{
-			}
-			catch (Exception ex)
+			catch (Exception ex) when (ex is not OperationCanceledException)
 			{
 				ex.UiErrorMessage();
 				_dispatcher.TryEnqueue(() =>
 				SongListManager.SelectedEntity.State = SongEntityState.Idle);
+			}
+		}
+
+		private async Task<bool> PlayerInitUrlAsync()
+		{
+			try
+			{
+				if (Uri.TryCreate(SongListManager.SelectedEntity.VideoId, UriKind.Absolute, out var url))
+					await _player.SetSourceUrlAsync(url);
+
+				 return url is not null;
+			}
+			catch (Exception)
+			{
+				throw;
+			}
+		}
+
+		private async Task PlayerInitStreamAsync()
+		{
+			try
+			{
+				var stream = await songCaching.GetCache(SongListManager.SelectedEntity.VideoId, _cts.Token);
+				await _player.SetSourceStreamAsync(stream);
+
+				//Analitycs
+				await App.Analytics.AddAnalysticsCountAsync(SongListManager.SelectedEntity.Artist);
+			}
+			catch (Exception)
+			{
+				throw;
 			}
 		}
 

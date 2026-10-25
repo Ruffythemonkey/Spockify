@@ -96,28 +96,6 @@ namespace Spockify.Helpers
 		private void _mediaPlayer_LengthChanged(object? sender, MediaPlayerLengthChangedEventArgs e)
 		 => Duration = TimeSpan.FromMilliseconds(e.Length);
 
-		public async Task SetSource(string url, bool autoPlayMedia = true)
-		{
-			var oldmedia = _mediaPlayer.Media;
-			oldmedia?.StateChanged -= Media_StateChanged;
-
-
-			Media media = new(_libvlc, new Uri(url));
-			media.StateChanged += Media_StateChanged;
-
-			//await media.Parse(MediaParseOptions.ParseNetwork);
-
-			_mediaPlayer.Stop();
-			_mediaPlayer.Media = null;
-			Duration = TimeSpan.Zero;
-
-			oldmedia?.Dispose();
-			_mediaPlayer.Media = media;
-
-			if (autoPlayMedia)
-				_mediaPlayer.Play();
-		}
-
 		public async Task ReleaseResources()
 		{
 			var media = _mediaPlayer.Media;
@@ -126,7 +104,6 @@ namespace Spockify.Helpers
 
 			await Task.Run(() => _mediaPlayer.Stop());
 			EnqueuePropChanged(nameof(State));
-			//_mediaPlayer.TimeChanged += _mediaPlayer_TimeChanged;
 
 			_mediaPlayer.Media = null;
 
@@ -139,12 +116,19 @@ namespace Spockify.Helpers
 			media?.Dispose();
 		}
 
-		public async Task SetSourceStream(Stream stream)
+		public async Task SetSourceStreamAsync(Stream stream)
 		{
 			_streamCache = stream;
 			_streamMedia = new StreamMediaInput(_streamCache);
 
 			Media media = new(_libvlc, _streamMedia, ":no-video");
+			_mediaPlayer.Play(media);
+		}
+
+		public async Task SetSourceUrlAsync(Uri url)
+		{
+			//await ReleaseResources();
+			Media media = new(_libvlc, url, ":no-video");
 			_mediaPlayer.Play(media);
 		}
 
