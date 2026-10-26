@@ -1,5 +1,4 @@
-﻿using Microsoft.UI.Xaml;
-using Spockify.Enums;
+﻿using Spockify.Enums;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Spockify.Models.DBEntity

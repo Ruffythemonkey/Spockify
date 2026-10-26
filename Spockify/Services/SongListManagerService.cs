@@ -11,7 +11,6 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
-using Windows.Devices.Radios;
 
 namespace Spockify.Services
 {
@@ -46,7 +45,7 @@ namespace Spockify.Services
 
 		public SongEntity SelectedEntity
 		{
-			get;private set => SetProperty(ref field, value,
+			get; private set => SetProperty(ref field, value,
 						beforeAction: SelectedEntityChangeing,
 						propChangedAction: SelectedEntityChanged);
 		} = null!;

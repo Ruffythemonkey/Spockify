@@ -5,7 +5,6 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace Spockify.Services
@@ -73,7 +72,7 @@ namespace Spockify.Services
 				var item = await db.SongEntities.FirstOrDefaultAsync(x => x.VideoId == entity.VideoId);
 				if (item is null) return;
 
-				 db.SongEntities.Remove(item);
+				db.SongEntities.Remove(item);
 				await db.SaveChangesAsync();
 				App.MainWindow.DispatcherQueue.TryEnqueue(() => RadioStations.Remove(item));
 			}

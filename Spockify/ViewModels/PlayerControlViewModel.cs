@@ -106,7 +106,7 @@ namespace Spockify.ViewModels
 		{
 			await _cts.CancelAsync();
 			_cts = new();
-			
+
 			try
 			{
 				await _player.ReleaseResources();
@@ -132,7 +132,7 @@ namespace Spockify.ViewModels
 				if (Uri.TryCreate(SongListManager.SelectedEntity.VideoId, UriKind.Absolute, out var url))
 					await _player.SetSourceUrlAsync(url);
 
-				 return url is not null;
+				return url is not null;
 			}
 			catch (Exception)
 			{

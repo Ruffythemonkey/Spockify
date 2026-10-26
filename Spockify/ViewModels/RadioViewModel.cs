@@ -1,6 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.WinUI;
-using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using RadioBrowserApi;
 using RadioBrowserApi.Models;
@@ -9,7 +8,6 @@ using Spockify.Models.DBEntity;
 using Spockify.Services;
 using Spockify.Views;
 using System.Collections.ObjectModel;
-using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
 
@@ -78,12 +76,12 @@ namespace Spockify.ViewModels
 			{
 				using HttpClient http = App.Http();
 				var data = await RadioBrowserClient.SearchAsync(SearchQuery, http);
-				
+
 				//switch for repeat seraching
 				IsEol = data.Count == 0;
-				
+
 				//dispatch and clear and add to finds
-				_dispatcher.TryEnqueue(() =>Finds.AddRange(data.ToSongEntityList()));
+				_dispatcher.TryEnqueue(() => Finds.AddRange(data.ToSongEntityList()));
 
 			}
 			catch (System.Exception ex)
