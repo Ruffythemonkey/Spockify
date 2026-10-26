@@ -3,6 +3,7 @@
 	x:Class="Spockify.Views.MainPage"
 	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:c="using:Spockify.Controls"
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 	xmlns:escb="using:escsoft.Behaviors"
 	xmlns:i="using:Microsoft.Xaml.Interactivity"
@@ -48,7 +49,7 @@
 						BorderBrush="{StaticResource CardStrokeColorDefaultBrush}"
 						BorderThickness="1"
 						CornerRadius="8">
-						<Image
+						<c:CoverImage
 							Width="128"
 							Height="128"
 							Source="{x:Bind Thumbnail}" />

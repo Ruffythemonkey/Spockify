@@ -43,7 +43,7 @@ namespace Spockify.Services
 				//set Player StartTime
 				_player.LoadingPosition = query.PlayeredTime;
 				//set actual Object
-				_songListManager.SelectedEntity = entity;
+				_songListManager.MediaButtonExchange(entity);
 			}
 		}
 

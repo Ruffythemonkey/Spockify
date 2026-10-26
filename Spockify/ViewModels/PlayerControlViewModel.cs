@@ -59,7 +59,7 @@ namespace Spockify.ViewModels
 						.ElementAtOrDefault(idx + next);
 				}
 
-				if (item is SongEntity song) SongListManager.SelectedEntity = song;
+				if (item is SongEntity song) SongListManager.MediaButtonExchange(song);
 			}
 		}
 

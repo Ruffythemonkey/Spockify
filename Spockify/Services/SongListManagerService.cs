@@ -46,7 +46,7 @@ namespace Spockify.Services
 
 		public SongEntity SelectedEntity
 		{
-			get; set => SetProperty(ref field, value,
+			get;private set => SetProperty(ref field, value,
 						beforeAction: SelectedEntityChangeing,
 						propChangedAction: SelectedEntityChanged);
 		} = null!;
