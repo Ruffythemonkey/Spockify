@@ -44,8 +44,18 @@ namespace Spockify.Services
 			.Where(x => x.PlaylistId == AppIds._radioId)
 			.ToListAsync();
 
-			App.MainWindow.DispatcherQueue.TryEnqueue(() => RadioStations.AddRange(ret));
+			App.MainWindow.DispatcherQueue.TryEnqueue(() => Add(ret));
 		}
+
+		private void Add(List<SongEntity> songs)
+		{
+			foreach (var item in songs)
+				if (StringsUrl.Add(item.VideoId))
+					RadioStations.Add(item);
+		}
+
+		private void Add(SongEntity entity)
+		=> Add([entity]);
 
 		public async Task AddRadioToDbAsync(SongEntity entity)
 		{
@@ -55,7 +65,7 @@ namespace Spockify.Services
 
 				await db.AddAsync(entity);
 				await db.SaveChangesAsync();
-				App.MainWindow.DispatcherQueue.TryEnqueue(() => RadioStations.Add(entity));
+				App.MainWindow.DispatcherQueue.TryEnqueue(() => Add(entity));
 
 			}
 			catch (Exception ex)
@@ -74,7 +84,7 @@ namespace Spockify.Services
 
 				db.SongEntities.Remove(item);
 				await db.SaveChangesAsync();
-				App.MainWindow.DispatcherQueue.TryEnqueue(() => RadioStations.Remove(item));
+				App.MainWindow.DispatcherQueue.TryEnqueue(() => Remove(item));
 			}
 			catch (Exception ex)
 			{
@@ -82,8 +92,18 @@ namespace Spockify.Services
 			}
 		}
 
-		public bool IsItemExist(SongEntity entity)
-			=> RadioStations.Any(x => Equals(x.VideoId, entity.VideoId));
+		private void Remove(SongEntity item)
+		{
+			if (StringsUrl.Remove(item.VideoId))
+			{
+				RadioStations.Remove(item);
+			}
+		}
 
+		public bool IsItemExist(SongEntity entity)
+			=> IsItemExist(entity.VideoId);
+
+		public bool IsItemExist(string url)
+			=> StringsUrl.Contains(url);
 	}
 }

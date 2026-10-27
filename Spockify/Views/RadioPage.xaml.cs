@@ -18,7 +18,7 @@ namespace Spockify.Views
 
 		public RadioViewModel ViewModel { get; set; }
 
-		private bool isLazyLoading;
+		private bool _isLazyLoading;
 
 		public RadioPage()
 		{
@@ -33,16 +33,25 @@ namespace Spockify.Views
 
 		private async void RadioPage_ViewChanged(object? sender, ScrollViewerViewChangedEventArgs e)
 		{
-			if (isLazyLoading || ViewModel.Finds.Count == 0) return;
+			if (_isLazyLoading || ViewModel.Finds.Count == 0) return;
 
 			if (sender is ScrollViewer sv && sv.VerticalOffset >= sv.ScrollableHeight - 300)
 			{
-				isLazyLoading = true;
+				_isLazyLoading = true;
 				await ViewModel.ScrollSearchRadioStationsAsync();
-				isLazyLoading = false;
+				_isLazyLoading = false;
 			}
 		}
 
+		private async void FindRadioStation_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
+		{
+			await ViewModel.SearchRadionStationsCommand.ExecuteAsync(null);
+		}
+
+		private void FavButton_Click(object sender, RoutedEventArgs e)
+		{
+			FindRadioStation.ItemsSource = ViewModel.dataService.RadioStations;
+		}
 	}
 
 	public class RadioStationTemplateSelector : DataTemplateSelector

@@ -8,6 +8,7 @@ using Spockify.Models.DBEntity;
 using Spockify.Services;
 using Spockify.Views;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
 
@@ -15,8 +16,7 @@ namespace Spockify.ViewModels
 {
 	public partial class RadioViewModel : BaseViewModel
 	{
-
-		private bool IsEol;
+		private bool _isEol;
 		public string? Country { get; set; }
 		public string? Tag { get; set; }
 		public string? Speaking { get; set; }
@@ -34,6 +34,9 @@ namespace Spockify.ViewModels
 		[RelayCommand]
 		public async Task SearchRadionStations()
 		{
+			if (string.IsNullOrWhiteSpace(RadioName))
+				return;
+
 			SetSearchQueryData();
 			_dispatcher.TryEnqueue(() => Finds.Clear());
 			await InternalSearchingAsync();
@@ -77,8 +80,10 @@ namespace Spockify.ViewModels
 				using HttpClient http = App.Http();
 				var data = await RadioBrowserClient.SearchAsync(SearchQuery, http);
 
+				//data = data.Where(x => !dataService.IsItemExist(x.Url)).ToList();
+
 				//switch for repeat seraching
-				IsEol = data.Count == 0;
+				_isEol = data.Count == 0;
 
 				//dispatch and clear and add to finds
 				_dispatcher.TryEnqueue(() => Finds.AddRange(data.ToSongEntityList()));
@@ -92,7 +97,7 @@ namespace Spockify.ViewModels
 
 		public async Task ScrollSearchRadioStationsAsync()
 		{
-			if (IsEol)
+			if (_isEol)
 				return;
 
 			SearchQuery.Offset += SearchQuery.Limit + 1;
@@ -107,7 +112,7 @@ namespace Spockify.ViewModels
 			SearchQuery.Name = RadioName;
 			SearchQuery.Tag = Tag;
 			SearchQuery.Language = Speaking;
-			IsEol = false;
+			_isEol = false;
 		}
 
 	}
