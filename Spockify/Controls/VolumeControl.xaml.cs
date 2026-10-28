@@ -17,6 +17,7 @@ namespace Spockify.Controls
 	public sealed partial class VolumeControl : UserControl
 	{
 
+		private SongListManagerService _songManager = App.GetService<SongListManagerService>();
 		private Thumb? TrackThumb { get; set; }
 
 		[RelayCommand]
@@ -25,7 +26,7 @@ namespace Spockify.Controls
 		[RelayCommand]
 		private void RadioItemClick(SongEntity entity)
 		{
-			App.GetService<SongListManagerService>().RadioButtonExcange(entity);
+			_songManager.RadioButtonExcange(entity);
 		}
 
 		private MenuFlyoutItem AddRadioSender = null!;
@@ -45,7 +46,7 @@ namespace Spockify.Controls
 			{
 				Text = "RadioSenderAdd".GetLocalized(),
 				Icon = new FontIcon { Glyph = "\uE710" },
-				Command = NavigateRadioStationCommand
+				Command = NavigateRadioStationCommand,
 			};
 		}
 
@@ -122,7 +123,8 @@ namespace Spockify.Controls
 
 			foreach (var item in _radioService.RadioStations)
 			{
-				await DispatcherQueue.EnqueueAsync(() => RadioSenderMenu.Items.Add(CreateFromSongEntity(item)));
+				await DispatcherQueue.EnqueueAsync(() => AddRadioStationRadioMenuItem(item));
+
 			}
 
 			if (_radioService.RadioStations.Count > 0)
@@ -133,9 +135,16 @@ namespace Spockify.Controls
 
 		}
 
-		private MenuFlyoutItem CreateFromSongEntity(SongEntity entity)
+		private void AddRadioStationRadioMenuItem(SongEntity station)
 		{
-			return new MenuFlyoutItem()
+			var item = CreateFromSongEntity(station);
+			RadioSenderMenu.Items.Add(item);
+			item.IsChecked = Equals(_songManager.SelectedEntity.VideoId, station.VideoId);
+		}
+
+		private RadioMenuFlyoutItem CreateFromSongEntity(SongEntity entity)
+		{
+			return new RadioMenuFlyoutItem()
 			{
 				Text = entity.Title,
 				DataContext = entity,
