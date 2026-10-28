@@ -4,97 +4,163 @@ using dlpprovider.Extensions;
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Threading;
 using System.Threading.Tasks;
-
 
 namespace Spockify.Services
 {
 	public class SongCachingService
 	{
-		const int maxRetries = 50;
+		private const int MaxRetries = 10;
+		private const int InitialWaitMs = 2000;
+		private const int MaxWaitMs = 20000;
+		private readonly HttpClient _client = App.Http();
+
+		private static bool _tmpCleaned;
+		private static readonly object _cleanLock = new();
 
 		private string SourceString(string vID) => $"https://music.youtube.com/watch?v={vID}";
 
 		public async Task<Stream> GetCache(string vID, CancellationToken token)
 		{
+			CleanupTempFiles();
+
 			string file = Path.Combine(AppPaths.FolderSongCaching, $"{vID}.cache");
-			if (File.Exists(file))
+
+			var info = new FileInfo(file);
+			if (info.Exists)
 			{
-				return File.OpenRead(file);
+				if (info.Length > 0)
+					return new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read);
+
+				// corrupt / empty cache file
+				try { info.Delete(); } catch { }
 			}
 
-			string req = await FetchSourceUrl(vID, token);
-			return new RangeCachedStream(req, file, App.Http(), token);
+			DlpArgs args = BuildArgs(vID);
+			string url = await FetchSourceUrl(args, token);
+
+			return await RangeCachedStream.CreateAsync(
+				url,
+				file,
+				_client,
+				urlRefresher: ct => FetchSourceUrlInternal(args, ct),
+				cancellationToken: token);
 		}
 
-		private async Task<string> CheckFileAsync(string req, DlpArgs args, CancellationToken token)
+		/// <summary>Removes leftovers of interrupted cache writes (once per app run).</summary>
+		private static void CleanupTempFiles()
 		{
-			using HttpClient httpClient = App.Http();
-			int waitingTime = 4000;
-
-			for (int i = 0; i < maxRetries; i++)
+			lock (_cleanLock)
 			{
-				if (i > 0 && i % 3 == 0)
-				{
-					req = await FetchSourceUrlInternal(args, token);
-				}
-				using var resp = await httpClient.GetAsync(
-					req,
-					HttpCompletionOption.ResponseHeadersRead,
-					token);
-
-				if (resp.IsSuccessStatusCode)
-					return req;
-
-				await Task.Delay(waitingTime, token);
-				waitingTime += 4000;
+				if (_tmpCleaned) return;
+				_tmpCleaned = true;
 			}
-			throw new HttpRequestException("Server is not releasing the song");
-		}
-
-		private async Task<string> FetchSourceUrl(string vID, CancellationToken token)
-		{
-			DlpArgs args = new DlpArgs().BestAudio().GetUrl().NoWarnings().UseNodeJs().QuiteMode()
-			.UserArgs($"--user-agent \"{AppPaths.UserAgent}\"")
-			.DownloadUrl(SourceString(vID));
 
 			try
 			{
-				var ret = await FetchSourceUrlInternal(args, token);
-				ret = await CheckFileAsync(ret, args, token);
-				return ret;
-			}
-			catch (DlpException ex)
-			{
-				if (ex.Message.Contains("--cookies") && !string.IsNullOrEmpty(App.Settings.CookieBrowserProfile))
+				if (!Directory.Exists(AppPaths.FolderSongCaching)) return;
+
+				foreach (var f in Directory.EnumerateFiles(AppPaths.FolderSongCaching, "*.tmp"))
 				{
-					args.CookieFromBrowser(App.Settings.CookieBrowserProfile);
-					var req = await FetchSourceUrlInternal(args, token);
-					req = await CheckFileAsync(req, args, token);
-					return req;
-				}
-				else
-				{
-					throw;
+					try { File.Delete(f); } catch { }
 				}
 			}
-			catch (Exception)
+			catch
 			{
-				throw;
+				// best effort
 			}
+		}
+
+		private DlpArgs BuildArgs(string vID)
+		{
+			return new DlpArgs()
+				.BestAudio()
+				.GetUrl()
+				.NoWarnings()
+				.UseNodeJs()
+				.QuiteMode()
+				.UserArgs($"--user-agent \"{AppPaths.UserAgent}\"")
+				.DownloadUrl(SourceString(vID));
+		}
+
+		private async Task<string> FetchSourceUrl(DlpArgs args, CancellationToken token)
+		{
+			try
+			{
+				string url = await FetchSourceUrlInternal(args, token);
+				return await CheckFileAsync(url, args, token);
+			}
+			catch (DlpException ex) when (
+				ex.Message.Contains("--cookies") &&
+				!string.IsNullOrEmpty(App.Settings.CookieBrowserProfile))
+			{
+				args.CookieFromBrowser(App.Settings.CookieBrowserProfile);
+				string url = await FetchSourceUrlInternal(args, token);
+				return await CheckFileAsync(url, args, token);
+			}
+		}
+
+		/// <summary>
+		/// Waits until the server actually serves the file (YouTube sometimes needs a moment).
+		/// Uses a 1 byte range request so no real data is transferred.
+		/// </summary>
+		private async Task<string> CheckFileAsync(string url, DlpArgs args, CancellationToken token)
+		{
+			HttpClient httpClient = _client; // shared client, must not be disposed here
+			int waitingTime = InitialWaitMs;
+
+			for (int i = 0; i < MaxRetries; i++)
+			{
+				token.ThrowIfCancellationRequested();
+
+				if (i > 0 && i % 3 == 0)
+					url = await FetchSourceUrlInternal(args, token);
+
+				try
+				{
+					using var req = new HttpRequestMessage(HttpMethod.Get, url);
+					req.Headers.Range = new RangeHeaderValue(0, 0);
+
+					using var resp = await httpClient.SendAsync(
+						req,
+						HttpCompletionOption.ResponseHeadersRead,
+						token);
+
+					if (resp.IsSuccessStatusCode)
+						return url;
+				}
+				catch (HttpRequestException)
+				{
+					// network hiccup, retry
+				}
+
+				await Task.Delay(waitingTime, token);
+				waitingTime = Math.Min(waitingTime + 2000, MaxWaitMs);
+			}
+
+			throw new HttpRequestException("Server is not releasing the song");
 		}
 
 		private async Task<string> FetchSourceUrlInternal(DlpArgs args, CancellationToken token)
 		{
-			var d = DateTime.Now;
-			var str = await dlpprovider.DlpProvider.Console(args, token);
-			str = str.Split(Environment.NewLine)[0];
-			var x = DateTime.Now - d;
-			Debug.WriteLine(x.ToString());
-			Debug.WriteLine(str);
-			return str;
+			var sw = Stopwatch.StartNew();
+			string output = await dlpprovider.DlpProvider.Console(args, token);
+			sw.Stop();
+
+			string url = output
+				.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+				.FirstOrDefault() ?? string.Empty;
+
+			if (string.IsNullOrWhiteSpace(url))
+				throw new InvalidOperationException("yt-provider returned no URL.");
+
+			Debug.WriteLine($"yt-provider resolved URL in {sw.Elapsed}");
+			Debug.WriteLine(url);
+			return url;
 		}
 	}
 }

@@ -49,7 +49,7 @@
 						BorderBrush="{StaticResource CardStrokeColorDefaultBrush}"
 						BorderThickness="1"
 						CornerRadius="8">
-						<c:CoverImage
+						<Image
 							Width="128"
 							Height="128"
 							Source="{x:Bind Thumbnail}" />

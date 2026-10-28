@@ -4,7 +4,10 @@
 	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 	xmlns:c="using:CommunityToolkit.WinUI.Converters"
+	xmlns:con="using:Spockify.Controls"
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:e="using:escsoft.Behaviors"
+	xmlns:i="using:Microsoft.Xaml.Interactivity"
 	xmlns:local="using:Spockify.Views"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	xmlns:t="using:Spockify.Models.DBEntity"
@@ -19,14 +22,21 @@
 
 		<DataTemplate x:Key="AddStation" x:DataType="t:SongEntity">
 			<StackPanel Orientation="Horizontal" Spacing="12">
+				<con:CoverImage
+					Width="{StaticResource PlaylistCoverSize}"
+					Height="{StaticResource PlaylistCoverSize}"
+					Source="{x:Bind Thumbnail}" />
 				<Button
 					x:Name="AddButton"
 					Command="{StaticResource AddCommand}"
 					CommandParameter="{Binding ElementName=AddButton}">
 					<StackPanel Orientation="Horizontal" Spacing="12">
 						<FontIcon Foreground="GreenYellow" Glyph="&#xE710;" />
-						<TextBlock Text="Hinzufügen" />
+						<TextBlock x:Uid="Add" />
 					</StackPanel>
+					<i:Interaction.Behaviors>
+						<e:CursorBehavior CursorShape="Hand" />
+					</i:Interaction.Behaviors>
 				</Button>
 				<TextBlock
 					VerticalAlignment="Center"
@@ -37,14 +47,21 @@
 
 		<DataTemplate x:Key="RemoveStation" x:DataType="t:SongEntity">
 			<StackPanel Orientation="Horizontal" Spacing="12">
+				<con:CoverImage
+					Width="{StaticResource PlaylistCoverSize}"
+					Height="{StaticResource PlaylistCoverSize}"
+					Source="{x:Bind Thumbnail}" />
 				<Button
 					x:Name="RemoveButton"
 					Command="{StaticResource RemoveCommand}"
 					CommandParameter="{Binding ElementName=RemoveButton}">
 					<StackPanel Orientation="Horizontal" Spacing="12">
 						<FontIcon Foreground="Red" Glyph="&#xE894;" />
-						<TextBlock Text="Löschen" />
+						<TextBlock x:Uid="Remove" VerticalAlignment="Center" />
 					</StackPanel>
+					<i:Interaction.Behaviors>
+						<e:CursorBehavior CursorShape="Hand" />
+					</i:Interaction.Behaviors>
 				</Button>
 				<TextBlock
 					VerticalAlignment="Center"
@@ -99,6 +116,18 @@
 					<StackPanel Spacing="12" />
 				</ItemsPanelTemplate>
 			</ListView.ItemsPanel>
+			<ListView.Resources>
+				<SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="Transparent" />
+				<SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="Transparent" />
+				<SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="Transparent" />
+				<SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="Transparent" />
+				<SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="Transparent" />
+				<!--  Selektionsindikator  -->
+				<SolidColorBrush x:Key="ListViewItemSelectionIndicatorBrush" Color="Transparent" />
+				<SolidColorBrush x:Key="ListViewItemSelectionIndicatorPointerOverBrush" Color="Transparent" />
+				<SolidColorBrush x:Key="ListViewItemSelectionIndicatorPressedBrush" Color="Transparent" />
+				<SolidColorBrush x:Key="ListViewItemSelectionIndicatorDisabledBrush" Color="Transparent" />
+			</ListView.Resources>
 		</ListView>
 
 	</Grid>

@@ -243,4 +243,7 @@
   <data name="RadioSenderAdd" xml:space="preserve">
     <value>Add new Radiostation</value>
   </data>
+  <data name="Add.Text" xml:space="preserve">
+    <value>Add</value>
+  </data>
 </root>
