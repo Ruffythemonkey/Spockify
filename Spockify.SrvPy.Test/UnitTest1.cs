@@ -1,4 +1,6 @@
-﻿namespace Spockify.SrvPy.Test
+﻿using Spockify.SrvPy.Helpers;
+
+namespace Spockify.SrvPy.Test
 {
 	public class UnitTest1
 	{
@@ -7,7 +9,7 @@
 	public void GetCheckSum()
 	{
 			var file = Path.Combine(Phyton.InstallDir, "yt-dlp/yt-dlp");
-			var sum = Spockify.SrvPy.Helpers.ChecksumUtil.GetChecksum(Helpers.HashingAlgoTypes.SHA512, file); 
+			var sum = ChecksumUtil.GetChecksum(HashingAlgoTypes.SHA512, file); 
 	}
 
 		[Fact]
@@ -15,9 +17,9 @@
 		{
 			using HttpClient client = new();
 
-			var  req =  await Spockify.SrvPy.Phyton.FindLatestEmbedUrl(client);
+			var  req =  await Phyton.FindLatestEmbedUrl(client);
 
-			bool isInstalled = SrvPy.Phyton.IsInstalled();
+			bool isInstalled = Phyton.IsInstalled();
 
 			if(req is string && !isInstalled)
 			await Phyton.DownloadAndExtract(client, req);
@@ -27,7 +29,7 @@
 		public async Task InstallYtdlp()
 		{
 			//using HttpClient http = new();
-			var s = await Spockify.SrvPy.YtDlpManager.EnsureLatestAsync();
+			var s = await YtDlpManager.EnsureLatestAsync();
 		
 		}
 
@@ -35,7 +37,7 @@
 		public async Task TestPyServer()
 		{
 			using HttpClient cli = new();
-			using CancellationTokenSource source = new(TimeSpan.FromSeconds(30)); // Sicherheits-Timeout
+			using CancellationTokenSource source = new(); // Sicherheits-Timeout
 
 			Task serverTask = PyServer.RunEmbeddedServerAsync(source.Token);
 

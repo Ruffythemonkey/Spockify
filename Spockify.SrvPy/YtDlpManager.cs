@@ -38,8 +38,8 @@ namespace Spockify.SrvPy
 
 			if (latest.TryGetValue("yt-dlp", out var shaStr)
 			&& File.Exists(exePath)
-			&& Helpers.ChecksumUtil
-			.GetChecksum(Helpers.HashingAlgoTypes.SHA512, exePath) == shaStr)
+			&& ChecksumUtil
+			.GetChecksum(HashingAlgoTypes.SHA512, exePath) == shaStr)
 			{
 				return false;
 			}
