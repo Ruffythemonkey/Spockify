@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Spockify.SrvPy.Helpers
+﻿namespace Spockify.SrvPy.Helpers
 {
 	public static class ChecksumUtil
 	{

@@ -7,8 +7,26 @@ namespace Spockify.SrvPy
 	public class PyServer
 	{
 
-		public static async Task RunEmbeddedServerAsync(CancellationToken ct = default)
+		private static CancellationTokenSource? _closeServer;
+
+		public static bool IsServerRunning { get => _closeServer is not null; }
+
+		public static async Task StopEmbeddedServer()
 		{
+			if (_closeServer is not null)
+				await _closeServer.CancelAsync();
+			_closeServer = null;
+		}
+
+		public static async Task RunEmbeddedServerAsync(CancellationToken ct = default, HttpClient? client = null)
+		{
+
+			if (IsServerRunning)
+				await StopEmbeddedServer();
+
+			_closeServer = CancellationTokenSource.CreateLinkedTokenSource(ct);
+
+			var token = _closeServer.Token;
 
 			var asm = Assembly.GetExecutingAssembly();
 			using Stream res = asm.GetManifestResourceStream("Spockify.SrvPy.srv.py")
@@ -17,11 +35,14 @@ namespace Spockify.SrvPy
 
 			if (!YtDlpManager.IsInstalled())
 			{
-				await YtDlpManager.EnsureLatestAsync(ct);
+				await Helpers.Client.WithClient<bool>(client, async cli =>
+				{
+					return await YtDlpManager.EnsureLatestAsync(cli, ct);
+				});
 			}
 
-			var pythonFile = Path.Combine(SrvPy.Phyton.InstallDir, "python.exe");
-			var workingDir = SrvPy.Phyton.InstallDir;
+			var pythonFile = Path.Combine(Phyton.InstallDir, "python.exe");
+			var workingDir = Phyton.InstallDir;
 
 
 
@@ -39,16 +60,18 @@ namespace Spockify.SrvPy
 
 			try
 			{
-				await res.CopyToAsync(proc.StandardInput.BaseStream, ct);
+				await res.CopyToAsync(proc.StandardInput.BaseStream, token);
 				proc.StandardInput.Close();         // EOF, sonst wartet Python ewig
 
-				
-				await proc.WaitForExitSafeAsync(ct);
+
+				await proc.WaitForExitSafeAsync(token);
 			}
 			finally
 			{
 				if (!proc.HasExited)
 					proc.Kill(entireProcessTree: true);
+
+				_closeServer = null;
 			}
 		}
 	}

@@ -26,6 +26,7 @@
 		[Fact]
 		public async Task InstallYtdlp()
 		{
+			//using HttpClient http = new();
 			var s = await Spockify.SrvPy.YtDlpManager.EnsureLatestAsync();
 		
 		}

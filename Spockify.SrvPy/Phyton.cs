@@ -1,4 +1,5 @@
-﻿using System.IO.Compression;
+﻿using Spockify.SrvPy.Helpers;
+using System.IO.Compression;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
@@ -18,9 +19,15 @@ public class Phyton
 		File.Exists(Path.Combine(InstallDir, "python.exe")) &&
 		Directory.EnumerateFiles(InstallDir, "python*.dll").Any();
 
-	public static async Task<string?> FindLatestEmbedUrl(HttpClient http)
+	public static async Task<string?> FindLatestEmbedUrl(HttpClient? http = null)
 	{
-		var json = await http.GetStringAsync(FullUrl);
+		var json = await Client.WithClient<string>(http, async client =>
+		{
+			var req = await client.GetAsync(FullUrl);
+			req.EnsureSuccessStatusCode();
+			return await req.Content.ReadAsStringAsync();
+		});
+
 		using var doc = JsonDocument.Parse(json);
 
 		return doc.RootElement.GetProperty("versions")
@@ -38,13 +45,21 @@ public class Phyton
 			.LastOrDefault()?.Url;
 	}
 
-	public static async Task DownloadAndExtract(HttpClient http, string? url = null)
+	public static async Task DownloadAndExtract(HttpClient? http = null, string? url = null)
 	{
-		url ??= await FindLatestEmbedUrl(http);
+		//if url null search auto latest
+		url ??= await FindLatestEmbedUrl(http) ?? throw new InvalidOperationException("Keine Embed-URL gefunden.");
 		var tempZip = Path.Combine(Path.GetTempPath(), $"python-embed-{Guid.NewGuid():N}.zip");
+
 		try
 		{
-			await using (var net = await http.GetStreamAsync(url))
+			await using var net = await Client.WithClient<Stream>(http, async client =>
+			{
+				var req = await client.GetAsync(url);
+				req.EnsureSuccessStatusCode();
+				return await req.Content.ReadAsStreamAsync();
+			});
+
 			await using (var file = File.Create(tempZip))
 				await net.CopyToAsync(file);
 
@@ -63,7 +78,7 @@ public class Phyton
 			Directory.Delete(InstallDir, true);
 	}
 
-	public static async Task ReInstall(HttpClient client, string? url = null)
+	public static async Task ReInstall(HttpClient? client = null, string? url = null)
 	{
 		Remove();
 		await DownloadAndExtract(client, url);
