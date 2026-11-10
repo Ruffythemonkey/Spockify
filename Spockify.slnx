@@ -5,6 +5,8 @@
     <Platform Name="x86" />
   </Configurations>
   <Project Path="Spockify.Image/Spockify.Image.csproj" Id="36f3c2bf-2955-4450-80b9-9b3ec763147e" />
+  <Project Path="Spockify.SrvPy.Test/Spockify.SrvPy.Test.csproj" Id="d245b05d-a606-4d1b-ab47-9a27178e20ad" />
+  <Project Path="Spockify.SrvPy/Spockify.SrvPy.csproj" Id="32a78a98-37d2-47dd-a0ab-1343ad961116" />
   <Project Path="Spockify/Spockify.csproj">
     <Platform Solution="*|ARM64" Project="ARM64" />
     <Platform Solution="*|x64" Project="x64" />
