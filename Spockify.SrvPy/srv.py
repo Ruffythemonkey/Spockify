@@ -168,7 +168,7 @@ def pick_stream(info):
 
 def extract(video_id, fmt, cookies_browser, cookies_file, user_agent, js,
             validate=DEFAULT_VALIDATE, wait=DEFAULT_WAIT):
-    url = f"https://www.youtube.com/watch?v={video_id}"
+    url = f"https://music.youtube.com/watch?v={video_id}"
     opts = build_opts(fmt, cookies_browser, cookies_file, user_agent, js)
 
     with YoutubeDL(opts) as ydl:

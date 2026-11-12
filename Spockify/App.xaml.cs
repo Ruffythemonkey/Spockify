@@ -125,6 +125,7 @@ namespace Spockify
 			services.AddSingleton<LastPlayedService>();
 			services.AddSingleton<AppPlayer>();
 			services.AddSingleton<RadioDataService>();
+			services.AddSingleton<EmbeddedServerService>();
 			services.AddHttpClient("default", e =>
 			{
 				e.DefaultRequestHeaders.Add("user-agent", AppPaths.UserAgent);

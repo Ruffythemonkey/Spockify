@@ -19,7 +19,14 @@ namespace Spockify.Extensions
 			/// <returns></returns>
 			public async Task UpdateCheck(bool forceCheck = false)
 			{
+				var server = App.GetService<EmbeddedServerService>();
+				if (!server.IsServerIsRunning)
+				{
+					await server.RunServer();
+				}
+
 				await ActivationService.isReady.Task;
+
 
 				if (_settings.LastUpdate == DateTime.MinValue
 					|| DateTime.Now >= _settings.LastUpdate.Add(_settings.CheckforUpdate.GetTimeSpan())

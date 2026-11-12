@@ -121,6 +121,7 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\Spockify.Image\Spockify.Image.csproj" />
+		<ProjectReference Include="..\Spockify.SrvPy\Spockify.SrvPy.csproj" />
 	</ItemGroup>
 
 

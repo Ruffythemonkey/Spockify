@@ -48,9 +48,9 @@ public sealed partial class EnviromentLoadingContentDialog : Page, IDisposable
 		{
 			_contentDialog!.Content = this;
 			_ = _contentDialog!.ShowAsync();
-			EnviromentsService service = App.GetService<EnviromentsService>();
-			await service.YtDlpForceUpdateAsync();
-			await service.UpgradeNodeJs();
+			EmbeddedServerService service = App.GetService<EmbeddedServerService>();
+			await service.UpdateServerEnviroments();
+			//await service.UpgradeNodeJs();
 			return true;
 		}
 		catch (Exception ex)

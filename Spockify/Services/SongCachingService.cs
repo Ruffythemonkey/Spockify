@@ -7,8 +7,11 @@ using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Text.Encodings.Web;
+using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Web;
 
 namespace Spockify.Services
 {
@@ -40,15 +43,36 @@ namespace Spockify.Services
 				try { info.Delete(); } catch { }
 			}
 
-			DlpArgs args = BuildArgs(vID);
-			string url = await FetchSourceUrl(args, token);
+			//DlpArgs args = BuildArgs(vID);
+			string url = await GetUrlFromServer(vID, token); //await GetUrlFromServer(token); //await FetchSourceUrl(args, token);
 
 			return await RangeCachedStream.CreateAsync(
 				url,
 				file,
 				_client,
-				urlRefresher: ct => FetchSourceUrlInternal(args, ct),
+				urlRefresher: ct => GetUrlFromServer(vID, ct),
 				cancellationToken: token);
+		}
+
+		private async Task<string> GetUrlFromServer(string vId, CancellationToken token)
+		{
+			try
+			{
+				string option = $"http://127.0.0.1:29128/?id={vId}";
+				option = string.IsNullOrWhiteSpace(App.Settings.CookieBrowserProfile)
+				? option
+				: option + $"&cookies={App.Settings.CookieBrowserProfile}";
+				var req = await _client.GetAsync(option);
+				req.EnsureSuccessStatusCode();
+				var jsonString = await req.Content.ReadAsStringAsync();
+				var node = JsonNode.Parse(jsonString);
+				return node?["url"]?.GetValue<string>() ?? "";
+			}
+			catch (Exception)
+			{
+
+				throw;
+			}
 		}
 
 		/// <summary>Removes leftovers of interrupted cache writes (once per app run).</summary>

@@ -25,7 +25,6 @@ namespace Spockify.SrvPy
 				await StopEmbeddedServer();
 
 			_closeServer = CancellationTokenSource.CreateLinkedTokenSource(ct);
-
 			var token = _closeServer.Token;
 
 			var asm = Assembly.GetExecutingAssembly();
