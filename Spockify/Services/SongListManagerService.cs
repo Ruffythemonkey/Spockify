@@ -204,7 +204,7 @@ namespace Spockify.Services
 
 		private void Settings_PropertyChanged(object? sender, PropertyChangedEventArgs e)
 		{
-			if (e.PropertyName == nameof(App.Settings.LoopPlay) || e.PropertyName == nameof(App.Settings.RandomPlay))
+			if (e.PropertyName is nameof(App.Settings.LoopPlay) or nameof(App.Settings.RandomPlay))
 			{
 				if (SelectedEntity is SongEntity)
 				{
