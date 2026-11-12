@@ -15,7 +15,7 @@ namespace Spockify.Services
 	public class SongCachingService
 	{
 		private const int MaxRetries = 10;
-		private const int InitialWaitMs = 2000;
+		private const int InitialWaitMs = 1650;
 		private const int MaxWaitMs = 20000;
 		private readonly HttpClient _client = App.Http();
 
@@ -138,8 +138,9 @@ namespace Spockify.Services
 					// network hiccup, retry
 				}
 
+				Debug.WriteLine($"waitTimer: {waitingTime}");
 				await Task.Delay(waitingTime, token);
-				waitingTime = Math.Min(waitingTime + 2000, MaxWaitMs);
+				waitingTime = Math.Min(waitingTime + InitialWaitMs, MaxWaitMs);
 			}
 
 			throw new HttpRequestException("Server is not releasing the song");

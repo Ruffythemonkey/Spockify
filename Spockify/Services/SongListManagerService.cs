@@ -23,7 +23,9 @@ namespace Spockify.Services
 		#region Fields
 		private DispatcherQueue _dispatcher = DispatcherQueue.GetForCurrentThread();
 
-		private int Jumplistlength = 30;
+		private IReadOnlyList<SongEntity> _jumpList = Array.Empty<SongEntity>();
+
+		private int JumpListLength = 30;
 
 		private PlayerControlViewModel _playerControl = App.GetService<PlayerControlViewModel>();
 
@@ -52,25 +54,23 @@ namespace Spockify.Services
 
 		//nur für den Player
 		public List<SongEntity> SongEntities { get; set; } = new();
+	
+		public IReadOnlyList<SongEntity> JumpList => _jumpList;
 
-		public IEnumerable<SongEntity> JumpList
+		private IReadOnlyList<SongEntity> BuildJumpList()
 		{
-			get {
+			var index = SongEntities.IndexOf(SelectedEntity);
+			if (index < 0) return Array.Empty<SongEntity>();
 
-				var index = SongEntities.IndexOf(SelectedEntity);
+			if (App.Settings.RandomPlay)
+				return SongEntities.Where(x => !Equals(x, SelectedEntity))
+								   .Shuffle().Take(JumpListLength).ToList();
 
-				if (App.Settings.RandomPlay)
-				{
-					return SongEntities.Shuffle().Take(Jumplistlength);
-				}
-				if (App.Settings.LoopPlay)
-				{
-					var s = SongEntities.Skip(index + 1);
-					var t = SongEntities.Take(index).Take(Jumplistlength);
-					return s.Concat(t);
-				}
-				return SongEntities.Skip(index + 1).Take(Jumplistlength);
-			}
+			var after = SongEntities.Skip(index + 1);
+			if (App.Settings.LoopPlay)
+				after = after.Concat(SongEntities.Take(index));
+
+			return after.Take(JumpListLength).ToList();
 		}
 		#endregion
 
@@ -152,6 +152,7 @@ namespace Spockify.Services
 		public void RadioButtonExcange(SongEntity entity)
 		{
 			Playlist = null;
+			SongEntities.Clear();
 			SelectedEntity = entity;
 		}
 
@@ -242,7 +243,11 @@ namespace Spockify.Services
 		private static async Task<List<SongEntity>> VirtualSortetSongList(Playlist e)
 			=> await App.GetService<SongEntityService>().SortedSongEntitiesAsync(e);
 
-		private void JumplistChanged() => PropertyChanged?.Invoke(this, new(nameof(JumpList)));
+		private void JumplistChanged()
+		{
+			_jumpList = BuildJumpList();
+			PropertyChanged?.Invoke(this, new(nameof(JumpList)));
+		}
 		#endregion
 	}
 }
