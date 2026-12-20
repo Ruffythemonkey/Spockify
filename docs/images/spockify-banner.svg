@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">Spockify - Dein Sound. Dein Moment.</title>
+  <desc id="desc">Violette Titelgrafik mit einer abstrakten Schallplatte und einer Klangwelle auf dunklem Hintergrund.</desc>
+  <defs>
+	<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10101c"/><stop offset="1" stop-color="#25133e"/></linearGradient>
+	<linearGradient id="accent" x2="1" y2="1"><stop stop-color="#bda1ff"/><stop offset="1" stop-color="#8a2be2"/></linearGradient>
+	<radialGradient id="glow"><stop stop-color="#8a2be2" stop-opacity=".35"/><stop offset="1" stop-color="#8a2be2" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="400" rx="24" fill="url(#bg)"/>
+  <circle cx="960" cy="205" r="260" fill="url(#glow)"/>
+  <g fill="none" stroke="#c9adff" stroke-opacity=".08">
+	<path d="M0 320H1200M0 352H1200M0 384H1200M720 0V400M784 0V400M848 0V400M912 0V400M976 0V400M1040 0V400M1104 0V400M1168 0V400"/>
+  </g>
+  <rect x="64" y="57" width="196" height="30" rx="15" fill="#322047" stroke="#68438c"/>
+  <text x="162" y="77" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" letter-spacing="2" fill="#ddcaff">MUSIC MEETS DESKTOP</text>
+  <text x="60" y="175" font-family="Segoe UI,Arial,sans-serif" font-size="82" font-weight="700" letter-spacing="-3" fill="#faf7ff">Spockify</text>
+  <text x="64" y="233" font-family="Segoe UI,Arial,sans-serif" font-size="32" fill="#ddcaff">Dein Sound. Dein Moment.</text>
+  <text x="64" y="278" font-family="Segoe UI,Arial,sans-serif" font-size="19" fill="#b8abc9">Musik entdecken. Playlists gestalten. Radio erleben.</text>
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#e4daef" text-anchor="middle">
+	<rect x="64" y="318" width="116" height="32" rx="8" fill="#ffffff" fill-opacity=".06"/><text x="122" y="339">Windows x64</text>
+	<rect x="192" y="318" width="88" height="32" rx="8" fill="#ffffff" fill-opacity=".06"/><text x="236" y="339">WinUI 3</text>
+	<rect x="292" y="318" width="108" height="32" rx="8" fill="#ffffff" fill-opacity=".06"/><text x="346" y="339">C# / .NET 11</text>
+  </g>
+  <g transform="translate(955 194)">
+	<circle r="139" fill="#11101b" stroke="#69448f" stroke-width="2"/>
+	<g fill="none" stroke="#bda1ff" stroke-opacity=".13"><circle r="123"/><circle r="109"/><circle r="95"/><circle r="81"/></g>
+	<circle r="58" fill="url(#accent)"/>
+	<circle r="13" fill="#171020"/>
+	<path d="M-98 46V18M-80 61V2M-62 40V22M62-21V-55M80-4V-72M98-24V-52" stroke="#d7c2ff" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <text x="955" y="370" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" letter-spacing="4" fill="#b49acb">PRESS PLAY. FEEL AT HOME.</text>
+</svg>

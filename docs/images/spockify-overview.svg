@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740" role="img" aria-labelledby="title desc">
+  <title id="title">Spockify - illustrierte App-Ansicht</title>
+  <desc id="desc">Schematische Darstellung mit Suchfeld, Playlist-Seitenleiste, Musiktiteln und Player. Kein Screenshot; alle Titel und Inhalte sind erfundene Beispiele.</desc>
+  <defs>
+	<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#181322"/><stop offset="1" stop-color="#0e111c"/></linearGradient>
+	<linearGradient id="cover" x2="1" y2="1"><stop stop-color="#ad74ff"/><stop offset="1" stop-color="#43316d"/></linearGradient>
+	<linearGradient id="blue" x2="1" y2="1"><stop stop-color="#4a9bb7"/><stop offset="1" stop-color="#293058"/></linearGradient>
+	<linearGradient id="rose" x2="1" y2="1"><stop stop-color="#d17da4"/><stop offset="1" stop-color="#614078"/></linearGradient>
+  </defs>
+  <rect width="1200" height="740" rx="24" fill="url(#bg)"/>
+  <g font-family="Segoe UI,Arial,sans-serif">
+	<text x="48" y="49" fill="#f6f1ff" font-size="23" font-weight="700">Ein Platz fuer deinen Sound.</text>
+	<text x="1152" y="47" text-anchor="end" fill="#ac98c8" font-size="12" letter-spacing="2">ILLUSTRATION / KEIN SCREENSHOT</text>
+	<rect x="40" y="76" width="1120" height="606" rx="16" fill="#18171f" stroke="#58416f"/>
+	<path d="M56 76H242V130H40V92Q40 76 56 76" fill="#512d79"/>
+	<text x="66" y="111" fill="#fff" font-size="21" font-weight="700">Spockify</text>
+	<rect x="386" y="90" width="448" height="32" rx="8" fill="#292631" stroke="#48404f"/>
+	<circle cx="405" cy="104" r="6" fill="none" stroke="#c4b4d7" stroke-width="2"/><path d="M410 109L415 114" stroke="#c4b4d7" stroke-width="2"/>
+	<text x="429" y="111" fill="#b6aabd" font-size="13">Musik suchen ...</text>
+	<g stroke="#a195ae"><path d="M1052 103H1064M1092 98H1103V109H1092ZM1130 98L1141 109M1141 98L1130 109"/></g>
+	<rect x="54" y="144" width="218" height="405" rx="12" fill="#201d29" stroke="#443153"/>
+	<text x="74" y="177" fill="#f2ebff" font-size="16" font-weight="600">Deine Bibliothek</text>
+	<text x="74" y="211" fill="#c4b6d3" font-size="14">Radio entdecken</text>
+	<path d="M72 231H252" stroke="#39303f"/>
+	<text x="74" y="261" fill="#a594b7" font-size="11" letter-spacing="2">PLAYLISTS</text>
+	<rect x="66" y="278" width="194" height="60" rx="8" fill="#38264e"/>
+	<rect x="76" y="288" width="40" height="40" rx="6" fill="url(#cover)"/>
+	<path d="M85 315L94 297L107 315Z" fill="none" stroke="#e4d7ff"/>
+	<text x="127" y="312" fill="#f5eeff" font-size="14">After Hours</text>
+	<rect x="76" y="352" width="40" height="40" rx="6" fill="url(#blue)"/><circle cx="96" cy="372" r="11" fill="none" stroke="#b5e6f1"/>
+	<text x="127" y="376" fill="#c9bfd5" font-size="14">Deep Focus</text>
+	<rect x="76" y="416" width="40" height="40" rx="6" fill="url(#rose)"/><path d="M82 443L92 430L101 440L110 425" fill="none" stroke="#ffd3e6"/>
+	<text x="127" y="440" fill="#c9bfd5" font-size="14">Weekend Drive</text>
+	<rect x="286" y="144" width="860" height="405" rx="12" fill="#201c29" stroke="#443153"/>
+	<rect x="310" y="168" width="126" height="126" rx="12" fill="url(#cover)"/>
+	<circle cx="373" cy="231" r="42" fill="none" stroke="#e2caff" stroke-opacity=".6"/><circle cx="373" cy="231" r="25" fill="none" stroke="#e2caff" stroke-opacity=".4"/><circle cx="373" cy="231" r="7" fill="#e2caff"/>
+	<text x="462" y="190" fill="#b79acb" font-size="11" letter-spacing="3">DEINE PLAYLIST</text>
+	<text x="459" y="237" fill="#faf6ff" font-size="42" font-weight="700">After Hours</text>
+	<text x="462" y="268" fill="#b9aac9" font-size="15">Leise Gedanken. Grosse Klaenge.</text>
+	<g fill="#95859f" font-size="11" letter-spacing="1"><text x="316" y="329">#</text><text x="358" y="329">TITEL</text><text x="788" y="329">KUENSTLER</text><text x="1064" y="329">ZEIT</text></g>
+	<path d="M310 342H1122" stroke="#3b3048"/>
+	<rect x="302" y="351" width="828" height="52" rx="8" fill="#38234f"/>
+	<g font-size="15">
+	  <text x="316" y="383" fill="#c69bff">01</text><text x="358" y="383" fill="#e3caff">Violet Skyline</text><text x="788" y="383" fill="#c5b1d7">Lunar Avenue</text><text x="1064" y="383" fill="#c5b1d7">3:42</text>
+	  <text x="316" y="439" fill="#9e8aaf">02</text><text x="358" y="439" fill="#e4dce9">Slow Orbit</text><text x="788" y="439" fill="#b4a4c1">Velvet Signals</text><text x="1064" y="439" fill="#b4a4c1">4:08</text>
+	  <text x="316" y="495" fill="#9e8aaf">03</text><text x="358" y="495" fill="#e4dce9">Quiet Frequency</text><text x="788" y="495" fill="#b4a4c1">Echo District</text><text x="1064" y="495" fill="#b4a4c1">3:16</text>
+	</g>
+	<rect x="106" y="566" width="988" height="96" rx="14" fill="#26202f" stroke="#543568"/>
+	<rect x="122" y="581" width="64" height="64" rx="8" fill="url(#cover)"/>
+	<circle cx="154" cy="613" r="21" fill="none" stroke="#e2caff"/><circle cx="154" cy="613" r="5" fill="#e2caff"/>
+	<text x="202" y="608" fill="#f5eaff" font-size="15" font-weight="600">Violet Skyline</text><text x="202" y="632" fill="#b3a1c2" font-size="12">Lunar Avenue</text>
+	<circle cx="600" cy="598" r="20" fill="#a765ef"/><path d="M595 591V605M605 591V605" stroke="#fff" stroke-width="4"/>
+	<path d="M555 592L546 598L555 604ZM645 592L654 598L645 604Z" fill="#dac8e8"/>
+	<path d="M466 635H734" stroke="#51445e" stroke-width="4" stroke-linecap="round"/><path d="M466 635H567" stroke="#b380fa" stroke-width="4" stroke-linecap="round"/><circle cx="567" cy="635" r="5" fill="#e4cdff"/>
+	<text x="423" y="639" fill="#ac99ba" font-size="11">1:24</text><text x="751" y="639" fill="#ac99ba" font-size="11">3:42</text>
+	<text x="888" y="618" fill="#bdadca" font-size="12">Volume</text><path d="M948 614H1064" stroke="#51445e" stroke-width="4" stroke-linecap="round"/><path d="M948 614H1035" stroke="#b380fa" stroke-width="4" stroke-linecap="round"/>
+	<text x="600" y="714" text-anchor="middle" fill="#a796b8" font-size="13">Schematische Visualisierung mit frei erfundenen Beispielinhalten. Die echte Oberflaeche kann abweichen.</text>
+  </g>
+</svg>
