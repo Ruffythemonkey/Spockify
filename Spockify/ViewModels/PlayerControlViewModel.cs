@@ -87,7 +87,15 @@ namespace Spockify.ViewModels
 
 
 		[RelayCommand]
-		private void PlayPause() => _player.TogglePlay();
+		private void PlayPause()
+		{
+			if(SongListManager?.SelectedEntity?.State == SongEntityState.Idle
+			&& Uri.TryCreate(SongListManager.SelectedEntity.VideoId,UriKind.Absolute,out _))
+			{
+				_ = PlayerInitUrlAsync();
+			}else
+			_player.TogglePlay();
+		}
 
 		[RelayCommand]
 		private void UiNextPlay() => NextPlay();
