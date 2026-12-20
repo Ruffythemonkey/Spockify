@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
-  <title id="title">Spockify - Dein Sound. Dein Moment.</title>
-  <desc id="desc">Violette Titelgrafik mit einer abstrakten Schallplatte und einer Klangwelle auf dunklem Hintergrund.</desc>
+	<title id="title">Spockify - Your sound. Your moment.</title>
+  <desc id="desc">Violet banner featuring an abstract vinyl record and sound wave on a dark background.</desc>
   <defs>
 	<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10101c"/><stop offset="1" stop-color="#25133e"/></linearGradient>
 	<linearGradient id="accent" x2="1" y2="1"><stop stop-color="#bda1ff"/><stop offset="1" stop-color="#8a2be2"/></linearGradient>
@@ -14,8 +14,8 @@
   <rect x="64" y="57" width="196" height="30" rx="15" fill="#322047" stroke="#68438c"/>
   <text x="162" y="77" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" letter-spacing="2" fill="#ddcaff">MUSIC MEETS DESKTOP</text>
   <text x="60" y="175" font-family="Segoe UI,Arial,sans-serif" font-size="82" font-weight="700" letter-spacing="-3" fill="#faf7ff">Spockify</text>
-  <text x="64" y="233" font-family="Segoe UI,Arial,sans-serif" font-size="32" fill="#ddcaff">Dein Sound. Dein Moment.</text>
-  <text x="64" y="278" font-family="Segoe UI,Arial,sans-serif" font-size="19" fill="#b8abc9">Musik entdecken. Playlists gestalten. Radio erleben.</text>
+	<text x="64" y="233" font-family="Segoe UI,Arial,sans-serif" font-size="32" fill="#ddcaff">Your sound. Your moment.</text>
+  <text x="64" y="278" font-family="Segoe UI,Arial,sans-serif" font-size="19" fill="#b8abc9">Discover music. Create playlists. Explore radio.</text>
   <g font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#e4daef" text-anchor="middle">
 	<rect x="64" y="318" width="116" height="32" rx="8" fill="#ffffff" fill-opacity=".06"/><text x="122" y="339">Windows x64</text>
 	<rect x="192" y="318" width="88" height="32" rx="8" fill="#ffffff" fill-opacity=".06"/><text x="236" y="339">WinUI 3</text>

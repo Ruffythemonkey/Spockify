@@ -1,145 +1,145 @@
 <div align="center">
 
-![Spockify – Dein Sound. Dein Moment.](docs/images/spockify-banner.svg)
+![Spockify – Your sound. Your moment.](docs/images/spockify-banner.svg)
 
 # Spockify
 
-**Dein Sound. Dein Moment. Dein Windows-Player.**
+**Your sound. Your moment. Your Windows player.**
 
-Musik entdecken, persönliche Playlists gestalten und Internetradio genießen – in einer nativen Desktop-App mit violettem Charakter.
+Discover music, create personal playlists, and enjoy internet radio – all in a native desktop app with a distinctive violet touch.
 
-**Windows x64** · **WinUI 3** · **C# / .NET 11** · **Deutsch & English** · **MIT-Lizenz**
+**Windows x64** · **WinUI 3** · **C# / .NET 11** · **German & English** · **MIT License**
 
-[Über Spockify](#über-spockify) · [Einblicke](#einblicke) · [Funktionen](#funktionen) · [Loslegen](#loslegen) · [Entwicklung](#entwicklung)
+[About](#about-spockify) · [Preview](#preview) · [Features](#features) · [Getting started](#getting-started) · [Development](#development)
 
 </div>
 
-## Über Spockify
+## About Spockify
 
-Manchmal braucht es nur den richtigen Song, damit aus einem gewöhnlichen Augenblick etwas Besonderes wird. **Spockify** bringt Musiksuche, Playlists und Internetradio an einen gemeinsamen Ort – direkt auf deinen Windows-Desktop.
+Sometimes, the right song is all it takes to turn an ordinary moment into something special. **Spockify** brings music discovery, playlists, and internet radio together in one place – right on your Windows desktop.
 
-Ob konzentriertes Arbeiten, ein entspannter Abend oder der Soundtrack fürs Wochenende: Suche nach Musik über die YouTube-Music-Anbindung, stelle deine eigenen Playlists zusammen oder entdecke Radiosender aus unterschiedlichen Ländern und Genres. Ein durchgängiger Player hält die Wiedergabe im Blick, während du weiterstöberst.
+Whether you are focusing on work, winding down for the evening, or finding your weekend soundtrack, you can search for music through the YouTube Music integration, build your own playlists, or explore radio stations across countries and genres. A persistent player keeps playback within reach while you browse.
 
-Die mit **WinUI 3** entwickelte Oberfläche verbindet abgerundete Bereiche, transparente Hintergründe und violette Akzente. Helles Design, dunkles Design oder die Systemeinstellung: Spockify passt sich deinem Desktop an.
+Built with **WinUI 3**, the interface combines rounded panels, translucent backgrounds, and violet accents. Choose a light theme, a dark theme, or follow your system settings to make Spockify feel at home on your desktop.
 
-## Einblicke
+## Preview
 
-![Illustrierte Spockify-Ansicht mit Bibliothek, Playlist und Player](docs/images/spockify-overview.svg)
+![Illustrated Spockify interface showing the library, a playlist, and playback controls](docs/images/spockify-overview.svg)
 
-> **Illustration, kein Screenshot:** Die Grafik veranschaulicht den Aufbau der App. Musiktitel, Künstlernamen und Playlists darin sind frei erfunden; die tatsächliche Oberfläche kann abweichen.
+> **Illustration, not a screenshot:** This graphic shows the general layout of the app. All track titles, artist names, and playlists shown are fictional examples; the actual interface may differ.
 
-![Die drei Bereiche Musiksuche, Playlists und Internetradio](docs/images/spockify-features.svg)
+![Three ways to enjoy Spockify: music discovery, personal playlists, and internet radio](docs/images/spockify-features.svg)
 
-## Funktionen
+## Features
 
-| Bereich | Das steckt drin |
+| Feature | What you can do |
 | :--- | :--- |
-| **Musik entdecken** | Musiksuche über die YouTube-Music-Anbindung mit nachladbaren Ergebnissen. |
-| **Eigene Playlists** | Playlists erstellen, bearbeiten und löschen; mit Namen, Beschreibung und Cover gestalten. |
-| **Ordnung nach deinem Geschmack** | Songs zu Playlists hinzufügen, Einträge sortieren und Playlists per Drag-and-drop umordnen. |
-| **Internetradio** | Sender über Radio Browser suchen, nach Land, Sprache und Tags filtern und als Favoriten speichern. |
-| **Wiedergabe** | Play/Pause, vorheriger und nächster Titel, Zufallswiedergabe, Wiederholung und Lautstärkeregelung. |
-| **Audioausgabe** | Verfügbare Audio-Ausgabegeräte direkt in der App auswählen. |
-| **Windows-Integration** | Wiedergabesteuerung über die Taskleiste. |
-| **Persönlicher Musikmix** | Startseitenauswahl anhand von Hörstatistiken und ausgewählten Musik-Tags. |
-| **Lokale Datenhaltung** | Playlists, Senderfavoriten und Hörstatistiken in SQLite; zusätzlicher Cache für Musikdaten. |
-| **Dein Look, deine Sprache** | Helles, dunkles und systemgesteuertes Design sowie deutsche und englische Oberfläche. |
-| **Ein kleines Extra** | Ein zuschaltbarer Dance Mode bringt Bewegung in die Oberfläche. |
+| **Music discovery** | Search through the YouTube Music integration and load more results as you browse. |
+| **Personal playlists** | Create, edit, and delete playlists, complete with a name, description, and cover image. |
+| **Your music, organized** | Add songs to playlists, sort tracks, and reorder playlists with drag and drop. |
+| **Internet radio** | Find stations through Radio Browser, filter by country, language, and tags, and save your favorites. |
+| **Playback controls** | Play/pause, previous and next track, shuffle, repeat, and volume control. |
+| **Audio output** | Select an available audio output device directly in the app. |
+| **Windows integration** | Control playback from the Windows taskbar. |
+| **A personal music mix** | Explore a home-page selection based on listening statistics and your chosen music tags. |
+| **Local storage** | Keep playlists, favorite stations, and listening statistics in SQLite, with an additional cache for music data. |
+| **Your look, your language** | Choose light, dark, or system themes and a German or English interface. |
+| **A little extra** | Turn on Dance Mode to add some movement to the interface. |
 
-## Loslegen
+## Getting started
 
-### Voraussetzungen
+### Requirements
 
-- **Windows x64.** Das Projekt deklariert Windows 10 Version 1809 als technische Mindestversion; die tatsächliche Unterstützung hängt zusätzlich von den eingesetzten .NET- und Windows-App-SDK-Versionen ab.
-- **Internetverbindung** für Musiksuche, Online-Wiedergabe, Radio und die Aktualisierung externer Hilfsprogramme.
-- Für die aktuelle, **frameworkabhängige Veröffentlichung**: die passende **.NET-11-Runtime** und gegebenenfalls die vom Windows App SDK benötigte Laufzeit auf dem Zielgerät. Die Veröffentlichung bringt .NET derzeit nicht selbst mit.
+- **Windows x64.** The project declares Windows 10 version 1809 as its technical minimum; actual compatibility also depends on the .NET and Windows App SDK versions in use.
+- An **internet connection** for music searches, online playback, radio, and updates to external helper tools.
+- For the current **framework-dependent deployment**, the matching **.NET 11 runtime** and, where required, the Windows App SDK runtime must be installed on the target device. The published app does not currently bundle .NET.
 
-### Erster Start
+### First launch
 
-1. Starte `Spockify.exe` aus dem vollständigen Veröffentlichungsordner. Kopiere nicht nur die EXE, sondern behalte auch die zugehörigen Dateien und Unterordner.
-2. Suche über das Suchfeld nach Musik oder öffne den Radiobereich.
-3. Erstelle eigene Playlists und füge passende Titel hinzu.
-4. Wähle in den Einstellungen Sprache, Design und deine bevorzugten Musik-Tags.
+1. Run `Spockify.exe` from the complete publish folder. Keep the accompanying files and subfolders – do not copy just the EXE.
+2. Use the search box to find music, or open the radio section.
+3. Create your own playlists and add tracks you enjoy.
+4. Open Settings to choose your language, theme, and preferred music tags.
 
-Spockify bindet **yt-dlp** und **Node.js** über Provider ein. In den Einstellungen lässt sich die Aktualisierung dieser Hilfsprogramme steuern und manuell anstoßen. Ein Browserprofil für Cookies kann dort bei Bedarf ebenfalls hinterlegt werden. Teile keine Cookies oder privaten Profildaten in Issues oder Screenshots.
+Spockify integrates **yt-dlp** and **Node.js** through providers. You can manage their update schedule and trigger updates manually in Settings. You can also specify a browser profile for cookies if needed. Never share cookies or private profile data in issues or screenshots.
 
-> **Hinweis zu Online-Diensten:** Suchergebnisse und Wiedergabe hängen von der Erreichbarkeit und den Bedingungen der jeweiligen Anbieter ab. Der Cache ist kein Versprechen vollständiger Offline-Nutzung.
+> **Online services:** Search results and playback depend on the availability and terms of the respective providers. The cache does not guarantee full offline functionality.
 
-## Entwicklung
+## Development
 
-### Werkzeugkasten
+### Tech stack
 
-| Baustein | Technologie |
+| Component | Technology |
 | :--- | :--- |
-| Desktop-Oberfläche | WinUI 3 / Windows App SDK |
-| Sprache & Plattform | C# mit Preview-Sprachfeatures / .NET 11 |
-| Anwendungsstruktur | MVVM mit CommunityToolkit.Mvvm, Dependency Injection und Hosting |
-| Audiowiedergabe | LibVLCSharp / LibVLC |
-| Datenbank | Entity Framework Core / SQLite |
-| Bildverarbeitung | SkiaSharp im Projekt `Spockify.Image` |
-| Musik & Radio | `escsoft.ytmusic`, yt-dlp-/Node.js-Provider und RadioBrowserApi |
+| Desktop UI | WinUI 3 / Windows App SDK |
+| Language & platform | C# with preview language features / .NET 11 |
+| Application architecture | MVVM with CommunityToolkit.Mvvm, dependency injection, and hosting |
+| Audio playback | LibVLCSharp / LibVLC |
+| Database | Entity Framework Core / SQLite |
+| Image processing | SkiaSharp in the `Spockify.Image` project |
+| Music & radio | `escsoft.ytmusic`, yt-dlp/Node.js providers, and RadioBrowserApi |
 
-### Lokal bauen
+### Build locally
 
-Benötigt werden eine Visual-Studio-Version mit Unterstützung für **.NET 11**, die **WinUI-/Windows-App-SDK-Entwicklungswerkzeuge** und das zum Zielframework passende **Windows SDK 10.0.26100.0**. Die konkreten Paketversionen stehen in den Projektdateien.
+You will need a version of Visual Studio that supports **.NET 11**, the **WinUI / Windows App SDK development tools**, and **Windows SDK 10.0.26100.0** to match the target framework. Refer to the project files for exact package versions.
 
-1. Repository lokal bereitstellen und `Spockify.slnx` in Visual Studio öffnen.
-2. **x64** als Plattform auswählen und die NuGet-Pakete wiederherstellen lassen.
-3. **Spockify** als Startprojekt festlegen und die App starten.
+1. Clone the repository and open `Spockify.slnx` in Visual Studio.
+2. Select the **x64** platform and allow NuGet packages to restore.
+3. Set **Spockify** as the startup project and launch the app.
 
-Alternativ im Repository-Stamm mit PowerShell bauen:
+Alternatively, build from the repository root using PowerShell:
 
 ```powershell
 dotnet build .\Spockify\Spockify.csproj -c Debug -p:Platform=x64
 ```
 
-### Veröffentlichen
+### Publish
 
-Das vorhandene Profil `win-x64` erzeugt eine frameworkabhängige Ordnerveröffentlichung für Windows x64:
+The included `win-x64` profile creates a framework-dependent folder deployment for Windows x64:
 
 ```powershell
 dotnet publish .\Spockify\Spockify.csproj -c Release -p:Platform=x64 -p:PublishProfile=win-x64
 ```
 
-Die Ausgabe liegt laut aktuellem Profil unter:
+The current profile writes the output to:
 
 ```text
 Spockify\bin\win-x64\publish\win-x64\
 ```
 
-In Visual Studio steht dasselbe Profil unter **Veröffentlichen → win-x64** bereit. **Trimming ist deaktiviert**, da die aktuelle frameworkabhängige Bereitstellung keine Assembly-Größenoptimierung unterstützt.
+In Visual Studio, the same profile is available under **Publish → win-x64**. **Trimming is disabled** because the current framework-dependent deployment does not support assembly trimming.
 
-### Projektaufbau
+### Project structure
 
 ```text
 Spockify.slnx
-Spockify\                 Windows-App und Einstiegspunkt
-  Controls\               Player, Lautstärke, Cover und Seitenleiste
-  Views\                  Startseite, Suche, Playlists, Radio und Einstellungen
-  ViewModels\             Präsentationslogik und Commands
-  Services\               Navigation, Playlists, Radio, Cache und Statistiken
-  Models\                 Einstellungen und Datenbankmodelle
-  Strings\                Deutsche und englische Ressourcen
-Spockify.Image\           Bildverarbeitung
-docs\images\              Grafiken für diese README
+Spockify\                 Windows app and entry point
+  Controls\               Player, volume, cover images, and sidebar
+  Views\                  Home, search, playlists, radio, and settings
+  ViewModels\             Presentation logic and commands
+  Services\               Navigation, playlists, radio, caching, and statistics
+  Models\                 Settings and database models
+  Strings\                German and English resources
+Spockify.Image\           Image processing
+docs\images\              Graphics for this README
 ```
 
-## Mitmachen
+## Contributing
 
-Ideen, nachvollziehbare Fehlerberichte und gezielte Pull Requests sind willkommen. Beschreibe bei einem Fehler bitte die Schritte zum Reproduzieren, deine Windows-Version und das tatsächliche sowie erwartete Verhalten. Screenshots und relevante Fehlermeldungen helfen – bitte ohne persönliche Daten oder Zugangsinformationen.
+Ideas, reproducible bug reports, and focused pull requests are welcome. When reporting a bug, please include steps to reproduce it, your Windows version, and the expected and actual behavior. Screenshots and relevant error messages are helpful – just make sure to remove personal data and credentials.
 
-## Lizenz & Hinweise
+## License & notices
 
-Spockify steht unter der [MIT-Lizenz](LICENSE.txt). Für eingebundene Bibliotheken, Laufzeiten und Hilfsprogramme gelten zusätzlich deren jeweilige Lizenzen.
+Spockify is available under the [MIT License](LICENSE.txt). Bundled libraries, runtimes, and helper tools remain subject to their respective licenses.
 
-Spockify ist kein offizieller Client von Spotify, YouTube oder YouTube Music. Die genannten Marken gehören ihren jeweiligen Inhabern. Nutze Inhalte nur im Rahmen der geltenden Rechte und Nutzungsbedingungen der jeweiligen Dienste.
+Spockify is not an official client of Spotify, YouTube, or YouTube Music. All trademarks belong to their respective owners. Only use content in accordance with applicable rights and each service's terms of use.
 
 ---
 
 <div align="center">
 
-**Weniger wechseln. Mehr hören.**
+**Less switching. More listening.**
 
-Spockify · Entwickelt von Daniel Schimmelpfennig
+Spockify · Developed by Daniel Schimmelpfennig
 
 </div>
