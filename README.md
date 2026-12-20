@@ -24,9 +24,9 @@ Built with **WinUI 3**, the interface combines rounded panels, translucent backg
 
 ## Preview
 
-![Illustrated Spockify interface showing the library, a playlist, and playback controls](docs/images/spockify-overview.svg)
+![Spockify screenshot showing the playlist library, track list, and playback controls in the dark theme](docs/images/spockify-preview.png)
 
-> **Illustration, not a screenshot:** This graphic shows the general layout of the app. All track titles, artist names, and playlists shown are fictional examples; the actual interface may differ.
+*Spockify in action: a personal playlist in the dark theme, with the German interface selected.*
 
 ![Three ways to enjoy Spockify: music discovery, personal playlists, and internet radio](docs/images/spockify-features.svg)
 
