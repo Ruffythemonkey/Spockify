@@ -18,7 +18,6 @@
 		<WindowsPackageType>None</WindowsPackageType>
 		<JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
 		<LangVersion>preview</LangVersion>
-		<PublishTrimmed>true</PublishTrimmed>
 	</PropertyGroup>
 	<ItemGroup>
 		<Content Remove="Assets\back.ico" />
@@ -217,8 +216,8 @@
 	<PropertyGroup>
 		<PublishReadyToRun Condition="'$(Configuration)' == 'Debug'">False</PublishReadyToRun>
 		<PublishReadyToRun Condition="'$(Configuration)' != 'Debug'">True</PublishReadyToRun>
-		<PublishTrimmed Condition="'$(Configuration)' == 'Debug'">False</PublishTrimmed>
-		<PublishTrimmed Condition="'$(Configuration)' != 'Debug'">True</PublishTrimmed>
+		<!-- Framework-dependent publishing does not support trimming. -->
+		<PublishTrimmed>false</PublishTrimmed>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		<ApplicationIcon>Spockify.ico</ApplicationIcon>
 	</PropertyGroup>
