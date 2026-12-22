@@ -140,6 +140,6 @@ Spockify is not an official client of Spotify, YouTube, or YouTube Music. All tr
 
 **Less switching. More listening.**
 
-Spockify · Developed by Daniel Schimmelpfennig
+Spockify · Developed by Ruffythemonkey
 
 </div>
